@@ -30,6 +30,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  /**
+   * 초안 미리보기(netlify deploy, --prod 없음) 전용 색인 차단(2026-11-30).
+   * 빌드할 때 NEWSJEOUL_PREVIEW_NOINDEX=1 일 때만 모든 응답에 noindex 를 붙인다 —
+   * 본 사이트 빌드(환경변수 없음)에는 아무 영향이 없다.
+   */
+  async headers() {
+    if (process.env.NEWSJEOUL_PREVIEW_NOINDEX !== "1") return [];
+    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  },
 };
 
 export default nextConfig;
