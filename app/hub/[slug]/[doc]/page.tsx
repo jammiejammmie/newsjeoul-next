@@ -189,10 +189,12 @@ export default async function HubDocPage(
           <p style={{ margin: '0 0 6px', font: '500 15px/1.75 Pretendard', color: 'var(--body)' }}>{document.lead}</p>
         )}
 
-        {/* 자동 생성물임을 숨기지 않는다. 독자가 어느 정도로 신뢰할지 스스로 판단할 근거를 준다. */}
+        {/* 2026-11-30(사용자 지적): 작성자 줄은 «필명 · 갱신일»만. «AI 도구로 정리»·«편집부 필명» 문구는 화면에서 뺀다 —
+            필명·AI 도구 사용 고지는 /editors 한 곳(이름 링크)과 화면 밖 구조 데이터에 둔다. */}
         <div style={{ font: '500 11.5px/1.6 Pretendard', color: 'var(--mute)', margin: '0 0 22px', paddingBottom: 14, borderBottom: '1px solid var(--line)' }}>
-          {hubPenName(hub.editor.name) && <><a href={`/editors#${hubPenName(hub.editor.name)!.id}`} style={{ color: 'var(--ink)', fontWeight: 700 }}>{hub.editor.name}</a> (편집부 필명) · </>}
-          {document.generatedBy === 'ai-source-checked' ? 'AI 도구로 공식 자료 대조·정리' : document.generatedBy === 'ai' ? 'AI 편집국 자동 작성' : '뉴스저울 편집부'}
+          {hubPenName(hub.editor.name)
+            ? <a href={`/editors#${hubPenName(hub.editor.name)!.id}`} style={{ color: 'var(--ink)', fontWeight: 700 }}>{hub.editor.name}</a>
+            : '뉴스저울 편집부'}
           {' · '}{new Date(document.updatedAt).toLocaleDateString('ko-KR', {timeZone:'Asia/Seoul'})} 갱신
         </div>
 
