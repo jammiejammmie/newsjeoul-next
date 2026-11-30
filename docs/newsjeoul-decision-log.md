@@ -371,8 +371,8 @@ LG 공식 포트 비교표와 직결/독 비용 자체 도식을 본문 문단 �
 출처: 사용자 승인(지휘 전달) «문의 저장을 Supabase 로 — Netlify 대시보드는 사용자 손이 필요해 안 씀». 디자인팀 제안: 해당 없음. 개발팀 제안: anon INSERT 전용 RLS + 서버 검증 라우트. PM 최종 결정: 사용자 승인 범위.
 - 코드: 브랜치 feat/contact-supabase(074dcef) — app/api/contact/route.ts(길이·메일 형식·honeypot «website»·같은 IP 분당 3건), components/ContactForm.tsx → /api/contact, public/__forms.html 제거, scripts/contact_inbox.mjs(service key 로 최근 문의 출력, 키 출력 안 함).
 - DB: supabase/contact_messages_migration.sql — 표(id, created_at, name, reply_email, body, ip_hash), anon·authenticated 는 INSERT 만(SELECT 정책 없음), 같은 한도를 체크 제약·트리거로 DB 에서도, 180일 지난 행 pg_cron 삭제. ip_hash = 날짜와 섞은 SHA-256(원 IP 저장 안 함, 분당 제한 전용).
-- 개인정보처리방침: «Netlify Forms(미국)» → «Supabase(서울, AWS ap-northeast-2)», 보관 «접수일로부터 6개월 자동 삭제», IP 해시 고지. 서버 위치는 대시보드 확인이 아니라 응답 지연 실측(ICN 경유 DB 왕복 18~21ms)으로 판단 — 대시보드에서 한 번 확인할 것.
-- 상태: **미배포.** 표를 만들 SQL 을 실행할 경로가 없다(로컬·CI 에 DB 접속 정보·service key 없음, Supabase 대시보드 로그인 안 된 상태 — 로그인은 대행 금지). SQL 실행 뒤 브랜치를 master 에 합치고 로컬 시험(가짜 1건 → 확인 → 삭제)을 한다. 그 전까지 /contact 는 DEC-039(Netlify Forms) 그대로.
+- 개인정보처리방침: «Netlify Forms(미국)» → «Supabase(인도 뭄바이, AWS ap-south-1)», 보관 «접수일로부터 6개월 자동 삭제», IP 해시 고지. 서버 위치는 2026-11-30 대시보드 Project region «South Asia (Mumbai)» 확인(처음 응답 지연으로 «서울»이라 어림한 것은 틀렸음 — 지연 실측은 Cloudflare 앞단 기준이라 DB 위치를 알 수 없다).
+- 상태(2026-11-30 갱신): 사용자 대시보드 로그인 뒤 SQL Editor 에서 마이그레이션 실행(Success). anon select 는 42501 로 막힘 확인. localhost 시험 — 잘못된 메일·짧은 내용 400, honeypot 은 성공처럼 답하고 저장 안 함, 같은 IP 4번째 429, 정상 3건 저장 확인 → 시험 행 3건 삭제(남은 행 0), 보관 cron 1개 등록 확인. 브랜치를 master 에 합쳐 배포. DEC-039(Netlify Forms)는 이 항목으로 대체.
 
 ## DEC-041 — 자동 이슈 글(/topic) 색인 = 클릭 난 40개만 (2026-11-30)
 출처: 사용자 승인(지휘 전달). 근거 D:/04_조사/뉴스저울_서치어드바이저_1130/실측.md(30일: 사이트맵 /topic 2,059개 중 클릭 0 = 2,047개, 클릭 난 /topic 40개 중 28개는 사이트맵 밖). 디자인팀 제안: 해당 없음. 개발팀 제안: 허용 목록 방식(목록에 없으면 noindex). PM 최종 결정: 사용자 승인 범위.
