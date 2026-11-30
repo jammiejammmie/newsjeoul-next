@@ -12,9 +12,7 @@ export const SITE_DESCRIPTION =
 // 실제로 존재를 확인한 공개 계정만 넣는다(2026-11-30 HTTP 200 확인).
 export const SAME_AS: string[] = ['https://www.threads.com/@newsjeoul']
 
-// 공개 문의 수단 — 아직 정해지지 않았다. 정해지면 여기에 넣고 /contact 문구가 자동으로 바뀐다.
-// 개인 이메일을 넣지 않는다.
-export const PUBLIC_CONTACT: { label: string; href: string } | null = null
+// 공개 문의 수단 = /contact 의 Netlify Forms 양식(2026-11-30). 개인 이메일을 화면에 넣지 않는다.
 
 // 방침·약관 시행일(내용을 바꾸면 갱신)
 export const POLICY_EFFECTIVE_DATE = '2026-11-30'

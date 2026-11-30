@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { LegalPage, H2, P } from '@/components/legal/LegalPage'
-import { SITE_URL, PUBLIC_CONTACT, SAME_AS } from '@/lib/site-info'
+import { SITE_URL, SAME_AS } from '@/lib/site-info'
+import ContactForm from '@/components/ContactForm'
 
 export const metadata: Metadata = {
   title: '연락처 — 뉴스저울',
@@ -12,12 +13,9 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <LegalPage title="연락처" updated="2026-11-30">
-      <H2>문의 방법</H2>
-      {PUBLIC_CONTACT ? (
-        <P>오류 신고·정정 요청·제휴 문의는 <a href={PUBLIC_CONTACT.href} style={{ color: 'var(--link)' }}>{PUBLIC_CONTACT.label}</a>(으)로 보내 주세요.</P>
-      ) : (
-        <P>문의 양식은 준비 중입니다. 준비되는 대로 이 페이지에 안내합니다.</P>
-      )}
+      <H2>문의 양식</H2>
+      <P>오류 신고·정정 요청·제휴 문의는 아래 양식으로 보내 주세요. 답장은 적어 주신 메일 주소로 드립니다.</P>
+      <ContactForm />
 
       <H2>보내 주시면 좋은 내용</H2>
       <P>오류 신고라면 해당 글 주소, 틀린 부분, 근거가 되는 자료(공식 발표·원문 기사 링크)를 함께 알려 주시면 빠르게 확인할 수 있습니다.</P>
