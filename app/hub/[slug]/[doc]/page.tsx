@@ -198,6 +198,7 @@ export default async function HubDocPage(
 
         {choices && <QuickChoice guide={choices} />}
         <ArticleVisual path={`/hub/${slug}/${document.slug}`} />
+        {document.hero && <BlockFigures items={[document.hero]} />}
         {document.toc && <ArticleDecisionVisual path={`/hub/${slug}/${document.slug}`} />}
         {document.toc && <Toc items={[...bodyBlocks.map((b, i) => ({ id: `sec-${i}`, label: b.heading })), ...(faq.length ? [{ id: 'sec-faq', label: FAQ_HEADING }] : []), ...(document.relatedGuides?.length ? [{ id: 'sec-related', label: '함께 보면 좋은 가이드' }] : [])]} />}
         <article id="article-details" style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>

@@ -131,6 +131,8 @@ export type HubDocument = {
   relatedGuides?: HubRelatedGuide[]
   /** true 면 맨 위에 요약 카드 + 목차(앵커)를 둔다(긴 기준 글용). */
   toc?: boolean
+  /** 제목 바로 아래 첫 사진(레퍼런스 상위 글처럼 첫 화면에 실물). */
+  hero?: { src: string; alt: string; caption?: string; width: number; height: number }
   generatedBy: string
   updatedAt: string
 }

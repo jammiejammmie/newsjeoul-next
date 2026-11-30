@@ -13,6 +13,7 @@ export const BOILER_AWAY_20261130: Record<string, HubDocument[]> = {
     updatedAt: '2026-11-30T12:00:00+09:00',
     affiliateSlotIds: [],
     toc: true,
+    hero: { src: '/images/editorial/boiler-away/boiler-away-mode-navien-thermostat.jpg', alt: '경동나비엔 NR-40E 보일러 온도조절기 외출 버튼과 외출 램프', caption: '경동나비엔 NR-40E: 외출 버튼을 누르면 외출 램프가 켜지고, 다시 누르면 풀립니다', width: 490, height: 570 },
     tags: ['보일러외출모드', '보일러외출모드가스비', '보일러외출모드온도', '보일러외출모드온수', '보일러외출모드동파', '외출모드예약모드차이', '장기간외출시보일러', '지역난방외출모드', '외풍차단', '외풍차단비닐후기', '난방비절약방법', '겨울난방'],
     sourceNote: null,
     relatedGuides: [
@@ -33,7 +34,6 @@ export const BOILER_AWAY_20261130: Record<string, HubDocument[]> = {
       {
         heading: '보일러 외출모드 온도, 정확히 몇 도에서 도나요?',
         figures: [
-          { src: '/images/editorial/boiler-away/boiler-away-mode-navien-thermostat.jpg', alt: '경동나비엔 NR-40E 보일러 온도조절기 외출 버튼과 외출 램프', caption: '경동나비엔 NR-40E: 외출 버튼을 누르면 외출 램프가 켜지고, 다시 누르면 풀립니다', width: 490, height: 570 },
           { src: '/images/editorial/boiler-away/boiler-away-mode-rinnai-thermostat-lo.jpg', alt: '린나이 RBMC-43 보일러 온도조절기 외출모드 Lo 표시', caption: '린나이 RBMC-43: 난방 손잡이를 «외출»에 두면 화면에 Lo가 뜹니다', width: 570, height: 600 },
         ],
         content: '공식적으로 정해진 한 가지 온도는 없습니다. 같은 «외출» 글자가 붙어 있어도 하는 일은 제품마다 다릅니다. 린나이는 공식 블로그에서 일부 모델은 일정한 시간 간격으로 최소 난방을 반복하도록 설계됐고, 다른 모델은 외출 중 난방 방식이나 온수 사용 여부가 다를 수 있다고 설명했습니다. 실제 조절기 사용법을 보면 차이가 분명합니다. 린나이 RBMC-43은 외출로 두면 «4시간 간격으로 최소 난방을 반복»하고 외출 중에도 온수를 쓸 수 있다고 안내하고, 경동나비엔 NR-40E는 외출 버튼을 누르면 외출 램프가 켜지는 방식입니다. 블로그마다 도는 «8~10℃에서 돈다», «10분씩 돈다» 같은 숫자는 제조사 안내에서 확인하지 못했습니다. 조절기나 본체의 모델명으로 설명서를 찾아 «외출» 항목부터 보는 것이 가장 빠릅니다.\n\n동파 방지가 외출 버튼에만 달린 것도 아닙니다. 귀뚜라미 보일러는 난방수 온도가 8℃ 아래로 내려가면 순환펌프를 돌리고, 5℃ 아래에서는 자동으로 난방을 켜는 동결 방지 기능이 있다고 밝혔습니다. 전원이 끊기면 이 기능도 멈춥니다. 린나이는 조절기 전원 버튼을 끄는 것과 보일러 플러그를 뽑는 것은 다르다며, 겨울에 플러그를 뽑지 말라고 강조했습니다.'

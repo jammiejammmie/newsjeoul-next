@@ -10,3 +10,5 @@
 /* 기준 글 그림·목차(DEC-042) */
 .block-figures{display:grid;gap:12px;margin:6px 0 14px}.block-figures-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.block-figures figure{margin:0}.block-figures img{width:100%;height:auto;border-radius:12px;display:block}.block-figures figcaption{font:500 12px/1.6 Pretendard;color:#66736b;margin-top:4px}@media(max-width:600px){.block-figures-grid{grid-template-columns:1fr}}
 .doc-toc{margin:14px 0 22px;padding:14px 16px;border:1px solid #d4dace;border-radius:12px;background:#fafbf7}.doc-toc strong{display:block;font:800 14px/1.4 Pretendard;margin-bottom:8px}.doc-toc ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}.doc-toc a{font:600 13.5px/1.6 Pretendard;color:var(--body);text-decoration:underline;text-underline-offset:3px}
+
+.block-figures figure{text-align:center}.block-figures img{max-height:440px;width:auto;max-width:100%;margin:0 auto}.block-figures-grid img{max-height:none;width:100%}
