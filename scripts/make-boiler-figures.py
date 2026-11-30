@@ -24,6 +24,22 @@ QUOTES = [
 ]
 
 
+def wrap_words(d, text, f, width):
+    """낱말(띄어쓰기) 단위 줄바꿈 — 낱말 하나가 폭을 넘을 때만 그대로 둔다."""
+    out = []
+    for part in text.split(chr(10)):
+        cur = ''
+        for w in part.split(' '):
+            t = (cur + ' ' + w).strip()
+            if d.textlength(t, font=f) <= width or not cur:
+                cur = t
+            else:
+                out.append(cur); cur = w
+        if cur:
+            out.append(cur)
+    return out
+
+
 def wrap(d, text, f, width):
     out = []
     for part in text.split(chr(10)):
@@ -66,8 +82,11 @@ def chart_one(file, kind, rows, note):
     W = 1080
     tmp = ImageDraw.Draw(Image.new('RGB', (10, 10)))
     fb, fh = font('SemiBold', BODY_PX), font('ExtraBold', HEAD_PX)
-    blocks = [(lab, wrap(tmp, act, fb, W - 150)) for lab, act in rows]
-    notes = wrap(tmp, note, font('Medium', 50), W - 112)
+    PAD = 36                     # 상자 안쪽 여백(왼쪽 = 오른쪽)
+    BOX_L, BOX_R = 56, W - 56
+    TEXT_W = BOX_R - BOX_L - 2 * PAD
+    blocks = [(lab, wrap_words(tmp, act, fb, TEXT_W)) for lab, act in rows]
+    notes = wrap_words(tmp, note, font('Medium', 50), W - 112)
     H = 250 + sum(100 + len(ls) * (BODY_PX + 18) + 50 for _, ls in blocks) + 20 + len(notes) * 64 + 60
     im = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(im)
     d.text((56, 50), '외출모드, 비우는 시간으로 고르기', font=font('ExtraBold', 58), fill=INK)
@@ -77,14 +96,14 @@ def chart_one(file, kind, rows, note):
     for lab, ls in blocks:
         h = 100 + len(ls) * (BODY_PX + 18) + 20
         d.rounded_rectangle((56, y, W - 56, y + h), 22, fill='white', outline=LINE, width=3)
-        d.text((92, y + 28), lab, font=fh, fill=ACC)
+        d.text((BOX_L + PAD, y + 28), lab, font=fh, fill=ACC)
         yy = y + 28 + HEAD_PX + 16
         for ln in ls:
-            d.text((92, yy), ln, font=fb, fill=BODY); yy += BODY_PX + 18
+            d.text((BOX_L + PAD, yy), ln, font=fb, fill=BODY); yy += BODY_PX + 18
         y += h + 30
-    for k, ln in enumerate(wrap(d, note, font('Medium', 50), W - 112)):
+    for k, ln in enumerate(notes):
         d.text((56, y + 10 + k * 64), ln, font=font('Medium', 50), fill=MUTED)
-    im = im.crop((0, 0, W, y + 10 + 64 * len(wrap(d, note, font('Medium', 50), W - 112)) + 40))
+    im = im.crop((0, 0, W, y + 10 + 64 * len(notes) + 40))
     im.save(OUT / file, optimize=True)
     return im.size
 
@@ -94,12 +113,12 @@ def chart():
         ('그날 돌아옴 (출근·장보기)', '끄지 말고 평소보다 2~3℃ 낮추기'),
         ('이틀 안팎', '설명서로 외출 동작 확인, 외풍이 심하면 낮춘 온도 유지'),
         ('며칠·명절', '외출모드 + 플러그 꽂아 두고 가스·분배기 밸브 열기'),
-    ], '출처: 정책브리핑·귀뚜라미·린나이(11-30 확인)\n작동 온도·주기는 모델마다 다름')
+    ], '출처: 정책브리핑·귀뚜라미·린나이 안내\n(2026년 11월 확인)\n작동 온도·주기는 모델마다 다름')
     b = chart_one('decision-district.png', '지역난방', [
         ('그날 돌아옴 (출근·장보기)', '전원 유지, 일정 온도 유지'),
         ('이틀 안팎', '전원 유지, 공사 안내대로 온도 유지'),
         ('며칠·명절 (3일 이상)', '외출모드, 전원은 절대 끄지 않기'),
-    ], '출처: 한국지역난방공사 안내(11-30 확인)\n전원이 끊기면 밸브가 열려 난방비가 늘 수 있음')
+    ], '출처: 한국지역난방공사 안내(2026년 11월 확인)\n전원이 끊기면 밸브가 열려 난방비가 늘 수 있음')
     print('chart sizes', a, b)
 
 for q in QUOTES:
