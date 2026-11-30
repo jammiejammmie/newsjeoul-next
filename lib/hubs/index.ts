@@ -111,6 +111,8 @@ export type HubDocBlock = {
   content: string
   products?: HubInlineProduct[]
   pickTable?: { caption: string; rows: HubPickRow[] }
+  /** 사실·구매평 분석 표(첫 칸이 행 제목). 링크는 넣지 않는다. */
+  table?: { caption: string; head: string[]; rows: string[][] }
 }
 export type HubRelatedGuide = { title: string; href: string; why: string }
 

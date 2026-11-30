@@ -38,6 +38,7 @@ const LIMIT = 10 // 11 이상은 400 "limit is out of range"
 const SLOT_QUERIES = {
   // 겨울 난방 허브(2026-11-30 · DEC-042) — 보일러 외출모드 기준 글의 상황별 카드. 품목 일치만 요구한다(특정 모델 아님).
   'heat-hygrometer':      { file:'winter-heating.ts', kw:'디지털 온습도계 실내', must:[['온습도계','온도계']], exclude:['중고','리퍼','부품','자동차','냉장고용'] },
+  'heat-door-vinyl':      { file:'winter-heating.ts', kw:'방풍비닐 커튼 현관 베란다 외풍차단', must:[['방풍'],['비닐','커튼']], exclude:['중고','자동차','텐트'] },
   'heat-draft-stopper':   { file:'winter-heating.ts', kw:'문풍지 외풍차단 틈막이', must:[['문풍지','틈막이','외풍']], exclude:['중고','리퍼','자동차'] },
   'heat-window-aircap':   { file:'winter-heating.ts', kw:'창문 단열 에어캡 뽁뽁이', must:[['에어캡','뽁뽁이'],['단열','창문']], exclude:['포장용','택배','중고'] },
   'heat-thermal-curtain': { file:'winter-heating.ts', kw:'단열 암막 커튼', must:[['커튼'],['단열','암막','방한']], exclude:['샤워','자동차','중고','레일만'] },

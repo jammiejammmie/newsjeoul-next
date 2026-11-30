@@ -87,3 +87,20 @@ export function RelatedGuides({ items }: { items: HubRelatedGuide[] }) {
     </section>
   )
 }
+
+/** 분석·비교 표(링크 없음). 첫 칸은 행 제목. */
+export function DataTable({ caption, head, rows }: { caption: string; head: string[]; rows: string[][] }) {
+  return (
+    <div className="pick-table-wrap">
+      <table className="pick-table">
+        <caption>{caption}</caption>
+        <thead><tr>{head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>))}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}

@@ -5,7 +5,7 @@ import QuickChoice from '@/components/editorial/QuickChoice'
 import { QUICK_CHOICES } from '@/lib/hubs/editorial/quick-choices'
 import ArticleVisual, { ArticleDecisionVisual } from '@/components/editorial/ArticleVisual'
 import AffiliatePanel from '@/components/editorial/AffiliatePanel'
-import { InlineProducts, PickTable, RelatedGuides } from '@/components/editorial/InlineProducts'
+import { InlineProducts, PickTable, RelatedGuides, DataTable } from '@/components/editorial/InlineProducts'
 import AffiliateFrame from '@/components/editorial/AffiliateFrame'
 import ArticleText from '@/components/editorial/ArticleText'
 import { searchEntryPlacement } from '@/lib/affiliate-placements'
@@ -222,6 +222,7 @@ export default async function HubDocPage(
                   <p key={j} style={{ margin: '0 0 11px', font: '500 14.5px/1.8 Pretendard', color: 'var(--body)' }}><ArticleText text={para} /></p>
                 )
               })}
+              {b.table && <DataTable caption={b.table.caption} head={b.table.head} rows={b.table.rows} />}
               {b.pickTable && <PickTable caption={b.pickTable.caption} rows={b.pickTable.rows} />}
               {b.products?.length ? <InlineProducts items={b.products} showDisclosure={i === firstProductBlock} /> : null}
               <ArticleInlineVisual path={`/hub/${slug}/${document.slug}`} index={i} />
