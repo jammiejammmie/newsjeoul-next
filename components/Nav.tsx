@@ -40,7 +40,7 @@ export default function Nav() {
 
         <div
           className="hidden sm:flex"
-          style={{ alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 600, color: 'var(--muted)', flex: 1, justifyContent: 'center' }}
+          style={{ alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 600, color: 'var(--muted-aa)', flex: 1, justifyContent: 'center' }}
         >
           <span style={{
             width: 6, height: 6, borderRadius: '50%', background: 'var(--accent)', display: 'inline-block', flexShrink: 0,
@@ -54,7 +54,7 @@ export default function Nav() {
               key={href}
               href={href}
               style={{
-                color: pathname === href ? 'var(--text)' : 'var(--muted)',
+                color: pathname === href ? 'var(--text)' : 'var(--muted-aa)',
                 textDecoration: 'none',
                 fontSize: 12,
                 fontWeight: pathname === href ? 700 : 600,

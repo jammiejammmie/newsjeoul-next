@@ -14,6 +14,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import '../../hub.css'
+import '../../doc-v2.css'
+import { splitTerm } from '@/lib/hubs/editorial/doc-design'
 import { resolveHubConfig, getHubDocument, getHubDocuments } from '@/lib/hubs'
 import type { HubAffiliateSlot } from '@/lib/hubs'
 
@@ -169,61 +171,72 @@ export default async function HubDocPage(
     ],
   }
 
+  // 가이드 글 디자인(DEC-044): 스타일은 app/hub/doc-v2.css 한 곳.
   return (
-    <div className="nj-hub">
+    <div className="nj-hub nj-doc-v2">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <AffiliateFrame placement={deferredShopping ? null : placement} fallback={deferredShopping ? [] : affiliateSlots}>
-      <div style={{ maxWidth: 780, margin: '0 auto', padding: '26px 32px 80px' }}>
-        <nav style={{ font: '500 11.5px/1.5 Pretendard', color: 'var(--mute)', marginBottom: 14 }}>
+      <div className="d2-wrap">
+        <nav className="d2-crumb">
           <Link href="/">홈</Link> <span style={{ opacity: .5 }}>›</span>{' '}
           <Link href={`/hub/${slug}`}>{hub.title}</Link> <span style={{ opacity: .5 }}>›</span>{' '}
           {FORMAT_LABEL[document.format] || '가이드'}
         </nav>
 
-        <h1 style={{ margin: '0 0 10px', font: '800 28px/1.3 Pretendard', letterSpacing: '-.025em' }}>
+        <h1 className="d2-h1">
           {document.title}
         </h1>
 
         {document.lead && (
-          <p style={{ margin: '0 0 6px', font: '500 15px/1.75 Pretendard', color: 'var(--body)' }}>{document.lead}</p>
+          <p className="d2-lead">{document.lead}</p>
         )}
 
         {/* 2026-11-30(사용자 지적): 작성자 줄은 «필명 · 갱신일»만. «AI 도구로 정리»·«편집부 필명» 문구는 화면에서 뺀다 —
             필명·AI 도구 사용 고지는 /editors 한 곳(이름 링크)과 화면 밖 구조 데이터에 둔다. */}
-        <div style={{ font: '500 11.5px/1.6 Pretendard', color: 'var(--mute)', margin: '0 0 22px', paddingBottom: 14, borderBottom: '1px solid var(--line)' }}>
+        {/* 작성자 줄: 가운뎃점으로 이은 메타 대신 이름과 날짜를 따로 둔다. */}
+        <div className="d2-byline">
           {hubPenName(hub.editor.name)
-            ? <a href={`/editors#${hubPenName(hub.editor.name)!.id}`} style={{ color: 'var(--ink)', fontWeight: 700 }}>{hub.editor.name}</a>
-            : '뉴스저울 편집부'}
-          {' · '}{new Date(document.updatedAt).toLocaleDateString('ko-KR', {timeZone:'Asia/Seoul'})} 갱신
+            ? <a href={`/editors#${hubPenName(hub.editor.name)!.id}`}>{hub.editor.name}</a>
+            : <span>뉴스저울 편집부</span>}
+          <time dateTime={document.updatedAt}>{new Date(document.updatedAt).toLocaleDateString('ko-KR', {timeZone:'Asia/Seoul'})} 갱신</time>
         </div>
 
         {choices && <QuickChoice guide={choices} />}
         <ArticleVisual path={`/hub/${slug}/${document.slug}`} />
-        {document.hero && <BlockFigures items={[document.hero]} />}
-        {document.toc && <ArticleDecisionVisual path={`/hub/${slug}/${document.slug}`} />}
+        {/* 요약 카드(답)를 먼저, 실사 그림은 옆(PC)·아래(모바일). 첫 화면 그림은 우선 불러온다(LCP). */}
+        {(document.toc || document.hero) && (
+          <div className={`d2-lede${document.toc && document.hero ? '' : ' d2-lede-single'}`}>
+            {document.toc && <ArticleDecisionVisual path={`/hub/${slug}/${document.slug}`} />}
+            {document.hero && <BlockFigures items={[document.hero]} priority />}
+          </div>
+        )}
         {document.toc && <Toc items={[...bodyBlocks.map((b, i) => ({ id: `sec-${i}`, label: b.heading })), ...(faq.length ? [{ id: 'sec-faq', label: FAQ_HEADING }] : []), ...(document.relatedGuides?.length ? [{ id: 'sec-related', label: '함께 보면 좋은 가이드' }] : [])]} />}
-        <article id="article-details" style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
+        <article id="article-details" className="d2-article">
           {bodyBlocks.map((b, i) => (
             <section key={i}>
-              <h2 id={`sec-${i}`} style={{ margin: '0 0 9px', font: '800 17px/1.4 Pretendard', scrollMarginTop: 80 }}>{b.heading}</h2>
+              <h2 id={`sec-${i}`} className="d2-h2">{b.heading}</h2>
               {b.content.split(/\n{2,}/).map((para, j) => {
                 // 모델이 '- '로 시작하는 목록을 쓰는 경우가 많다. 그대로 흘리면 한 줄로 붙어버린다.
                 const lines = para.split('\n')
                 const isList = lines.every((l) => l.trim().startsWith('-') || !l.trim())
                 if (isList) {
                   return (
-                    <ul key={j} style={{ margin: '0 0 11px', paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 5 }}>
-                      {lines.filter((l) => l.trim()).map((l, k) => (
-                        <li key={k} style={{ font: '500 14.5px/1.75 Pretendard', color: 'var(--body)' }}>
-                          <ArticleText text={l.replace(/^\s*-\s*/, '')} />
-                        </li>
-                      ))}
+                    <ul key={j} className="d2-ul">
+                      {lines.filter((l) => l.trim()).map((l, k) => {
+                        const text = l.replace(/^\s*-\s*/, '')
+                        const t = splitTerm(text)
+                        return (
+                          <li key={k} className="d2-li">
+                            {t ? <><strong className="d2-term">{t.term}</strong> <ArticleText text={t.rest} /></> : <ArticleText text={text} />}
+                          </li>
+                        )
+                      })}
                     </ul>
                   )
                 }
                 return (
-                  <p key={j} style={{ margin: '0 0 11px', font: '500 14.5px/1.8 Pretendard', color: 'var(--body)' }}><ArticleText text={para} /></p>
+                  <p key={j} className="d2-p"><ArticleText text={para} /></p>
                 )
               })}
               {b.figures?.length ? <BlockFigures items={b.figures} /> : null}
@@ -240,15 +253,15 @@ export default async function HubDocPage(
         {/* FAQ — 본문 뒤, 근거 앞. 질문 그대로 검색해 들어온 사람에게는 이 자리가 본문이다.
             <details>로 두면 접힌 답이 크롤러에 보이지 않을 수 있어 항상 펼쳐진 마크업으로 둔다. */}
         {faq.length > 0 && (
-          <section id="sec-faq" style={{ marginTop: 30, scrollMarginTop: 80 }}>
-            <h2 style={{ margin: '0 0 12px', font: '800 17px/1.4 Pretendard', borderBottom: '2px solid var(--ink)', paddingBottom: 7 }}>
+          <section id="sec-faq" className="d2-faq">
+            <h2 className="d2-faq-h">
               {FAQ_HEADING}
             </h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div className="d2-faq-list">
               {faq.map((f, i) => (
-                <div key={i}>
-                  <h3 style={{ margin: '0 0 5px', font: '700 14.5px/1.5 Pretendard' }}>{f.q}</h3>
-                  <p style={{ margin: 0, font: '500 14px/1.75 Pretendard', color: 'var(--body)' }}>{f.a}</p>
+                <div key={i} className="d2-faq-item">
+                  <h3 className="d2-faq-q">{f.q}</h3>
+                  <p className="d2-faq-a">{f.a}</p>
                 </div>
               ))}
             </div>
@@ -257,29 +270,29 @@ export default async function HubDocPage(
 
         {document.relatedGuides?.length ? <RelatedGuides items={document.relatedGuides} /> : null}
 
-        {document.tags?.length ? <nav aria-label="글 관련 키워드" style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:24}}>{document.tags.map(tag => <span key={tag} style={{font:'500 12px/1.6 Pretendard',padding:'5px 9px',background:'#edf2eb',borderRadius:12}}>#{tag}</span>)}</nav> : null}
+        {document.tags?.length ? <nav aria-label="글 관련 키워드" className="d2-tags">{document.tags.map(tag => <span key={tag} className="d2-tag">#{tag}</span>)}</nav> : null}
 
         {/* 2026-11-30(사용자 지적): 글 끝 «근거와 확인처» 칸을 두지 않는다. 출처는 숫자 문장 안 기관명·판단표 아래 한 줄로만.
             sourceNote 데이터는 남겨 두되 화면에 그리지 않는다(사블_품질기준_공통.md «근거 칸 문구 규칙»). */}
 
         {choices ? <QuickChoice guide={choices} summary /> : !deferredShopping && <AffiliatePanel placement={placement} fallback={affiliateSlots} />}
 
-        <div style={{ marginTop: 32, paddingTop: 18, borderTop: '1px solid var(--line)' }}>
-          <Link href={`/hub/${slug}`} style={{ font: '700 13.5px/1.4 Pretendard' }}>
+        <div className="d2-back">
+          <Link href={`/hub/${slug}`}>
             ← {hub.title} 허브로 돌아가기
           </Link>
         </div>
 
         {siblings.length > 0 && (
-          <section style={{ marginTop: 30 }}>
-            <div style={{ font: '800 15px/1.4 Pretendard', borderBottom: '2px solid var(--ink)', paddingBottom: 7, marginBottom: 9 }}>
+          <section className="d2-sib">
+            <div className="d2-sib-h">
               이 허브의 다른 가이드
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <div className="d2-sib-list">
               {siblings.map((d) => (
                 <Link key={d.slug} href={`/hub/${slug}/${d.slug}`}
-                  style={{ font: '600 13.5px/1.5 Pretendard', padding: '8px 0', borderBottom: '1px dotted var(--line)' }}>
-                  <span style={{ font: '700 10.5px/1 Pretendard', color: 'var(--mute)', marginRight: 7 }}>
+                  className="d2-sib-a">
+                  <span className="d2-sib-k">
                     {FORMAT_LABEL[d.format] || '가이드'}
                   </span>
                   {d.title}

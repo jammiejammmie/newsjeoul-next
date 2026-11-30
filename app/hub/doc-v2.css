@@ -1,0 +1,170 @@
+/* Hallmark · v2.0.0 · custom (뉴스저울 기존 종이 톤 유지) · genre editorial · scope: 가이드 글 1편(.nj-doc-v2)
+ * critique: 본문 14.5px·소제목 17px로 위계가 약했고, 요약 카드가 카드 안 카드였고, 목록 앞 표시가 없어 문단처럼 읽혔고,
+ *           3칸 표가 모바일에서 칸마다 2~3줄로 깨졌고, 광고 라벨 10px·자간 넓힘, 작성자 줄 가운뎃점 메타.
+ * 2026-12-01 디자인 스킬 시험(Nutlope/hallmark Floor + Leonxlnx/taste-skill 글 가독성 원칙).
+ * 적용 범위: 가이드 글 전체(/hub/[slug]/[doc], .nj-doc-v2) — 같은 날 시험 1편에서 확대. 이슈 글(/topic)은 해당 없음.
+ * 내용·제목 구조·구조화 데이터·쿠팡 파트너스 고지·rel=sponsored 는 그대로 — 디자인만 바꾼다.
+ */
+
+:root {
+  /* 가이드 글 v2 토큰 — .nj-doc-v2 안에서만 쓴다 */
+  --d2-ink: #15181d;
+  --d2-text: #2a2e35;
+  --d2-soft: #4a4f58;
+  --d2-mute: #6c6f75;
+  --d2-line: #e3ded3;
+  --d2-line-strong: #cfc8ba;
+  --d2-paper: #fbfaf7;
+  --d2-panel: #f3efe6;
+  --d2-white: #fffdf9;
+  --d2-accent: #a93c25;
+  --d2-accent-ink: #fffaf5;
+  --d2-accent-soft: #f6e7e2;
+  --d2-link: #1b4ba0;
+  --d2-focus: #1b4ba0;
+  --d2-font: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --d2-body: 17px;
+  --d2-measure: 720px;
+}
+
+.nj-doc-v2 .d2-wrap { max-width: calc(var(--d2-measure) + 64px); margin: 0 auto; padding: 28px 32px 88px; }
+.nj-doc-v2 :where(h1, h2, h3, p, li, td, th, figcaption, caption, a, strong) { word-break: keep-all; overflow-wrap: break-word; }
+.nj-doc-v2 :where(.d2-h1, .d2-h2, .d2-faq-h, .d2-faq-q, .decision-visual h3, .related-guides h2) { text-wrap: balance; }
+.nj-doc-v2 :where(.d2-p, .d2-lead, .d2-li, .d2-faq-a, .inline-product-why) { text-wrap: pretty; }
+.nj-doc-v2 a:active { opacity: .72; }
+.nj-doc-v2 .inline-product-card:active { transform: translateY(1px); }
+.nj-doc-v2 a:focus-visible { outline: 3px solid var(--d2-focus); outline-offset: 3px; border-radius: 3px; }
+
+/* 머리 */
+.nj-doc-v2 .d2-crumb { font: 500 13px/1.5 var(--d2-font); color: var(--d2-mute); margin: 0 0 16px; }
+.nj-doc-v2 .d2-h1 { margin: 0 0 16px; font: 800 34px/1.3 var(--d2-font); letter-spacing: -.03em; color: var(--d2-ink); min-width: 0; }
+.nj-doc-v2 .d2-lead { margin: 0 0 16px; font: 500 18px/1.75 var(--d2-font); color: var(--d2-soft); }
+.nj-doc-v2 .d2-byline { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; font: 500 13.5px/1.6 var(--d2-font); color: var(--d2-mute); margin: 0 0 24px; padding-bottom: 16px; border-bottom: 1px solid var(--d2-line); }
+.nj-doc-v2 .d2-byline a { color: var(--d2-ink); font-weight: 700; }
+
+/* 요약 카드 + 실사 — PC 는 나란히, 모바일은 요약 먼저 */
+.nj-doc-v2 .d2-lede { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 24px; align-items: start; margin: 0 0 32px; }
+.nj-doc-v2 .d2-lede .block-figures { margin: 0; }
+.nj-doc-v2 .d2-lede-single { grid-template-columns: minmax(0, 1fr); }
+.nj-doc-v2 .d2-article .decision-visual { margin: 24px 0; }
+.nj-doc-v2 .d2-lede .block-figures img { max-height: 300px; border-radius: 12px; }
+.nj-doc-v2 .d2-lede .block-figures figcaption { text-align: left; }
+
+.nj-doc-v2 .decision-visual { margin: 0; padding: 20px 24px 16px; background: var(--d2-panel); border: 0; border-top: 3px solid var(--d2-ink); border-radius: 0 0 12px 12px; }
+.nj-doc-v2 .decision-visual h3 { margin: 0 0 8px; font: 800 19px/1.45 var(--d2-font); color: var(--d2-ink); }
+.nj-doc-v2 .decision-steps { display: block; }
+.nj-doc-v2 .decision-steps > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; background: none; border: 0; border-top: 1px solid var(--d2-line-strong); border-radius: 0; }
+.nj-doc-v2 .decision-steps > div:first-child { border-top: 0; }
+.nj-doc-v2 .decision-steps strong { font: 800 16px/1.6 var(--d2-font); color: var(--d2-accent); }
+.nj-doc-v2 .decision-steps p { margin: 0; font: 500 16px/1.65 var(--d2-font); color: var(--d2-text); }
+.nj-doc-v2 .decision-note { margin: 8px 0 0; padding-top: 12px; border-top: 1px solid var(--d2-line-strong); font: 500 14px/1.65 var(--d2-font); color: var(--d2-soft); }
+
+/* 목차 */
+.nj-doc-v2 .doc-toc { margin: 0 0 40px; padding: 0; border: 0; background: none; counter-reset: d2toc; }
+.nj-doc-v2 .doc-toc strong { display: block; font: 800 15px/1.5 var(--d2-font); color: var(--d2-ink); margin: 0 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--d2-ink); }
+.nj-doc-v2 .doc-toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+.nj-doc-v2 .doc-toc li { counter-increment: d2toc; display: grid; grid-template-columns: 2em minmax(0, 1fr); border-bottom: 1px solid var(--d2-line); }
+.nj-doc-v2 .doc-toc li::before { content: counter(d2toc, decimal-leading-zero); font: 500 13px/1.6 var(--d2-font); color: var(--d2-mute); padding-top: 8px; font-variant-numeric: tabular-nums; }
+.nj-doc-v2 .doc-toc a { display: block; padding: 8px 0; font: 500 15px/1.5 var(--d2-font); color: var(--d2-text); text-decoration: none; }
+.nj-doc-v2 .doc-toc a:hover { color: var(--d2-link); text-decoration: underline; }
+
+/* 본문 */
+.nj-doc-v2 .d2-article { display: flex; flex-direction: column; gap: 52px; }
+.nj-doc-v2 .d2-h2 { margin: 0 0 16px; font: 800 24px/1.4 var(--d2-font); letter-spacing: -.02em; color: var(--d2-ink); scroll-margin-top: 80px; min-width: 0; }
+.nj-doc-v2 .d2-p { margin: 0 0 16px; font: 500 var(--d2-body)/1.85 var(--d2-font); color: var(--d2-text); }
+.nj-doc-v2 .d2-ul { list-style: none; margin: 4px 0 20px; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.nj-doc-v2 .d2-li { position: relative; padding: 12px 0 12px 20px; border-top: 1px solid var(--d2-line); font: 500 var(--d2-body)/1.75 var(--d2-font); color: var(--d2-text); }
+.nj-doc-v2 .d2-li:last-child { border-bottom: 1px solid var(--d2-line); }
+.nj-doc-v2 .d2-li::before { content: ''; position: absolute; left: 2px; top: calc(11px + .85em); width: 7px; height: 7px; border-radius: 50%; background: var(--d2-accent); transform: translateY(-50%); }
+.nj-doc-v2 .d2-term { font-weight: 800; color: var(--d2-ink); }
+.nj-doc-v2 .d2-article a { color: var(--d2-link); }
+
+/* 그림 */
+.nj-doc-v2 .block-figures { gap: 16px; margin: 8px 0 24px; }
+.nj-doc-v2 .block-figures figure { text-align: left; }
+.nj-doc-v2 .block-figures img { border-radius: 12px; }
+.nj-doc-v2 .block-figures figcaption { font: 500 13.5px/1.6 var(--d2-font); color: var(--d2-mute); margin-top: 8px; }
+
+/* 표 */
+.nj-doc-v2 .pick-table-wrap { margin: 8px 0 24px; }
+.nj-doc-v2 .pick-table { font: 500 15px/1.6 var(--d2-font); color: var(--d2-text); border-collapse: collapse; }
+.nj-doc-v2 .pick-table caption { font: 800 16px/1.5 var(--d2-font); color: var(--d2-ink); margin: 0 0 8px; text-align: left; }
+.nj-doc-v2 .pick-table th, .nj-doc-v2 .pick-table td { border: 0; border-bottom: 1px solid var(--d2-line); padding: 12px 12px 12px 0; }
+.nj-doc-v2 .pick-table thead th { background: none; border-bottom: 2px solid var(--d2-ink); font-weight: 800; color: var(--d2-ink); padding-top: 4px; }
+.nj-doc-v2 .pick-table tbody th { background: none; font-weight: 800; color: var(--d2-ink); width: 26%; }
+.nj-doc-v2 .pick-table a { color: var(--d2-accent); }
+
+/* 상품 카드(쿠팡 파트너스 고지·rel 은 컴포넌트 그대로) */
+.nj-doc-v2 .inline-products { gap: 16px; margin: 4px 0 24px; }
+.nj-doc-v2 .inline-product-why { font: 500 var(--d2-body)/1.85 var(--d2-font); color: var(--d2-text); }
+.nj-doc-v2 .inline-disclosure, .nj-doc-v2 .affiliate-disclosure { font: 500 13px/1.6 var(--d2-font); color: var(--d2-mute); }
+.nj-doc-v2 .inline-product-card { grid-template-columns: 84px minmax(0, 1fr) auto; gap: 16px; padding: 16px 16px; border: 1px solid var(--d2-line-strong); border-radius: 14px; background: var(--d2-white); }
+.nj-doc-v2 .inline-product-card:hover { border-color: var(--d2-accent); text-decoration: none; }
+.nj-doc-v2 .inline-product-photo { width: 84px; height: 84px; }
+.nj-doc-v2 .affiliate-label { font: 700 12.5px/1.4 var(--d2-font); letter-spacing: 0; color: var(--d2-accent); margin: 0; }
+.nj-doc-v2 .inline-product-name { font: 700 16px/1.5 var(--d2-font); color: var(--d2-ink); }
+.nj-doc-v2 .inline-product-price { font: 500 13.5px/1.5 var(--d2-font); color: var(--d2-mute); }
+.nj-doc-v2 .inline-product-cta { background: var(--d2-accent); color: var(--d2-accent-ink); padding: 12px 16px; border-radius: 10px; font: 700 14px/1.3 var(--d2-font); }
+
+/* FAQ */
+.nj-doc-v2 .d2-faq { margin-top: 56px; scroll-margin-top: 80px; }
+.nj-doc-v2 .d2-faq-h { margin: 0; padding-bottom: 12px; border-bottom: 2px solid var(--d2-ink); font: 800 24px/1.4 var(--d2-font); letter-spacing: -.02em; color: var(--d2-ink); }
+.nj-doc-v2 .d2-faq-item { padding: 16px 0; border-bottom: 1px solid var(--d2-line); }
+.nj-doc-v2 .d2-faq-q { margin: 0 0 8px; font: 800 17.5px/1.5 var(--d2-font); color: var(--d2-ink); }
+.nj-doc-v2 .d2-faq-a { margin: 0; font: 500 16.5px/1.8 var(--d2-font); color: var(--d2-text); }
+
+/* 함께 보면 좋은 가이드 */
+.nj-doc-v2 .related-guides { margin-top: 56px; }
+.nj-doc-v2 .related-guides h2 { margin: 0; padding-bottom: 12px; border-bottom: 2px solid var(--d2-ink); font: 800 24px/1.4 var(--d2-font); letter-spacing: -.02em; color: var(--d2-ink); }
+.nj-doc-v2 .related-guides ul { gap: 0; }
+.nj-doc-v2 .related-guides li { gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--d2-line); }
+.nj-doc-v2 .related-guides a { font: 700 17px/1.5 var(--d2-font); color: var(--d2-ink); text-decoration: none; }
+.nj-doc-v2 .related-guides a:hover { color: var(--d2-link); text-decoration: underline; }
+.nj-doc-v2 .related-guides span { font: 500 15px/1.6 var(--d2-font); color: var(--d2-soft); }
+
+/* 태그·허브로·다른 가이드 */
+.nj-doc-v2 .d2-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.nj-doc-v2 .d2-tag { font: 500 13px/1.5 var(--d2-font); color: var(--d2-soft); padding: 4px 8px; background: var(--d2-panel); border-radius: 999px; }
+.nj-doc-v2 .d2-back { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--d2-line); }
+.nj-doc-v2 .d2-back a { font: 700 15px/1.4 var(--d2-font); color: var(--d2-ink); }
+.nj-doc-v2 .d2-sib { margin-top: 36px; }
+.nj-doc-v2 .d2-sib-h { font: 800 17px/1.4 var(--d2-font); color: var(--d2-ink); border-bottom: 2px solid var(--d2-ink); padding-bottom: 8px; }
+.nj-doc-v2 .d2-sib-list { display: flex; flex-direction: column; }
+.nj-doc-v2 .d2-sib-a { font: 500 15.5px/1.5 var(--d2-font); color: var(--d2-text); padding: 12px 0; border-bottom: 1px solid var(--d2-line); }
+.nj-doc-v2 .d2-sib-k { font: 500 13px/1 var(--d2-font); color: var(--d2-mute); margin-right: 8px; }
+
+/* 모바일 */
+@media (max-width: 760px) {
+  .nj-doc-v2 { --d2-body: 16.5px; }
+  .nj-doc-v2 .d2-wrap { padding: 16px 20px 64px; }
+  .nj-doc-v2 .d2-h1 { font-size: 27px; line-height: 1.34; }
+  .nj-doc-v2 .d2-lead { font-size: 16.5px; }
+  .nj-doc-v2 .d2-lede { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .nj-doc-v2 .d2-lede .block-figures img { max-height: 280px; }
+  .nj-doc-v2 .block-figures:not(.block-figures-grid) img { max-height: 340px; }
+  .nj-doc-v2 .d2-lede .block-figures:not(.block-figures-grid) img { max-height: 280px; }
+  .nj-doc-v2 .d2-lede .block-figures figure { text-align: center; }
+  .nj-doc-v2 .d2-lede .block-figures figcaption { text-align: center; }
+  .nj-doc-v2 .decision-visual { padding: 16px 16px 16px; }
+  .nj-doc-v2 .decision-steps > div { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 0; }
+  .nj-doc-v2 .doc-toc ol { grid-template-columns: minmax(0, 1fr); }
+  .nj-doc-v2 .d2-article { gap: 44px; }
+  .nj-doc-v2 .d2-h2 { font-size: 21px; }
+  .nj-doc-v2 .d2-faq-h, .nj-doc-v2 .related-guides h2 { font-size: 21px; }
+  /* 표: 모바일에서는 줄마다 카드처럼 쌓는다(칸 제목은 data-label) */
+  .nj-doc-v2 .pick-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .nj-doc-v2 .pick-table, .nj-doc-v2 .pick-table tbody, .nj-doc-v2 .pick-table tr, .nj-doc-v2 .pick-table th, .nj-doc-v2 .pick-table td { display: block; width: auto; }
+  .nj-doc-v2 .pick-table caption { display: block; }
+  .nj-doc-v2 .pick-table tr { padding: 12px 0; border-bottom: 1px solid var(--d2-line); }
+  .nj-doc-v2 .pick-table tr:first-child { border-top: 2px solid var(--d2-ink); }
+  .nj-doc-v2 .pick-table tbody th { width: auto; padding: 0 0 8px; border: 0; font-size: 16px; }
+  .nj-doc-v2 .pick-table td { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 8px; padding: 4px 0; border: 0; }
+  .nj-doc-v2 .pick-table td::before { content: attr(data-label); font: 500 13.5px/1.75 var(--d2-font); color: var(--d2-mute); }
+  .nj-doc-v2 .inline-product-card { grid-template-columns: 72px minmax(0, 1fr); padding: 12px 16px; }
+  .nj-doc-v2 .inline-product-photo { width: 72px; height: 72px; }
+  .nj-doc-v2 .inline-product-cta { grid-column: 1 / -1; text-align: center; padding: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nj-doc-v2 * { transition: none; }
+}

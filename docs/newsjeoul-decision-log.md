@@ -392,3 +392,9 @@ LG 공식 포트 비교표와 직결/독 비용 자체 도식을 본문 문단 �
 - 기준 글 /hub/winter-heating/boiler-away-mode-vs-lower-temp(겨울 난방 허브 신설), 품질기준 D:/04_조사/사블_품질기준_공통.md 1~12절. 구매평 408건 분석 표·인용 카드, 판단표 2장, 실사 4장(제조사 사용법·실사용 영상 화면), 상품 카드 6(쿠팡 파트너스), 목차.
 - 공통 틀 변경(전 가이드·이슈 글): 글 끝 «근거와 확인처» 칸 화면에서 제거(데이터는 유지), 작성자 줄에서 «AI 도구로 정리»·«편집부 필명» 문구 제거(고지는 /editors·구조 데이터). 숫자 문장 안 기관명과 쿠팡 파트너스 고지는 유지.
 - next.config: 빌드 때 NEWSJEOUL_PREVIEW_NOINDEX=1 일 때만 noindex 헤더(초안 미리보기 전용, 본 사이트 환경변수 없음 확인).
+
+## DEC-044 — 가이드 글 디자인 v2 시험(초안, 본 사이트 미적용) (2026-12-01)
+출처: 사용자 승인 «뉴스저울 … 해봐»(지휘 전달 — 디자인 스킬 시험). 디자인팀 제안: Nutlope/hallmark Floor 규칙 + Leonxlnx/taste-skill 가독성 원칙(프로젝트 .claude/skills 에만 설치, 저장소 미포함). 개발팀 제안: 글 주소 목록(lib/hubs/editorial/doc-design.ts) 에 든 글만 v2 클래스로 그리고 나머지 글은 기존 인라인 스타일 그대로. PM 최종 결정: 초안 브랜치 draft/design-boiler-1201 + Netlify 초안 배포까지만(본 사이트 배포 금지).
+- 대상 1편: /hub/winter-heating/boiler-away-mode-vs-lower-temp. 내용·제목/소제목·구조화 데이터·쿠팡 파트너스 고지·rel=sponsored 그대로, 글꼴 크기·간격·요약 카드·목차·목록·표(모바일 줄 쌓기)·상품 카드·FAQ·그림 배치만 변경(app/hub/doc-v2.css).
+- 다른 글 영향: 표 칸에 data-label 속성 추가(화면 변화 없음, 로컬 픽셀 대조 0). 대조판·속도: D:/04_조사/뉴스저울_디자인시험_1201/.
+- 2026-12-01 추가(같은 날, 사용자 승인 «응 그래» 지휘 전달): 가이드 글 전체(/hub/[slug]/[doc])로 확대 — 주소 목록·옛 인라인 스타일 분기 제거, 스타일은 app/hub/doc-v2.css 한 곳. 이슈 글(/topic)은 해당 없음. 공통 머리말·꼬리말 작은 글자 --muted-aa #736D61(대비 4.92:1, 옛 --muted 4.39:1). 첫 화면 그림(hero) loading=eager + fetchPriority=high.

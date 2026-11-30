@@ -63,8 +63,8 @@ export function PickTable({ caption, rows }: { caption: string; rows: HubPickRow
             return (
               <tr key={i}>
                 <th scope="row">{r.situation}</th>
-                <td>{r.pick}</td>
-                <td>{e ? <a href={`#p-${r.slot}`}>{e.label} — 이유·가격 보기</a> : '—'}</td>
+                <td data-label="먼저 할 것">{r.pick}</td>
+                <td data-label="같이 보면 좋은 것">{e ? <a href={`#p-${r.slot}`}>{e.label} — 이유·가격 보기</a> : '—'}</td>
               </tr>
             )
           })}
@@ -97,7 +97,7 @@ export function DataTable({ caption, head, rows }: { caption: string; head: stri
         <thead><tr>{head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>))}</tr>
+            <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j} data-label={head[j] || undefined}>{c}</td>))}</tr>
           ))}
         </tbody>
       </table>
@@ -106,12 +106,12 @@ export function DataTable({ caption, head, rows }: { caption: string; head: stri
 }
 
 /** 우리가 만든 도표·구매평 인용 카드 그림. */
-export function BlockFigures({ items }: { items: { src: string; alt: string; caption?: string; width: number; height: number }[] }) {
+export function BlockFigures({ items, priority = false }: { items: { src: string; alt: string; caption?: string; width: number; height: number }[]; priority?: boolean }) {
   return (
     <div className={`block-figures${items.length > 1 ? ' block-figures-grid' : ''}`}>
       {items.map((f) => (
         <figure key={f.src}>
-          <Image src={f.src} alt={f.alt} width={f.width} height={f.height} unoptimized loading="lazy" />
+          <Image src={f.src} alt={f.alt} width={f.width} height={f.height} unoptimized {...(priority ? { loading: 'eager' as const, fetchPriority: 'high' as const } : { loading: 'lazy' as const })} />
           {f.caption && <figcaption>{f.caption}</figcaption>}
         </figure>
       ))}
