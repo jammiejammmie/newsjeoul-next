@@ -14,6 +14,9 @@ const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY;
 const ANTHROPIC_KEY = process.env.ANTHROPIC_API_KEY;
 const BASE_URL = process.env.URL || 'https://newsjeoul.co.kr';
 
+// 가이드 수익 동선(DEC-042) 숫자 한 곳 — 빌드 검사(lib/hubs/affiliate-web.ts)와 같은 파일.
+const AFFILIATE_WEB = require('../../lib/hubs/affiliate-web-rules.json');
+
 const MAX_DOCS_PER_RUN = 8;   // Claude 1회/문서. 3시간마다 8건 = 하루 64건
 const MIN_BLOCKS = 2;
 const FORMATS = ['howto', 'troubleshoot', 'compare', 'buying'];
@@ -128,6 +131,13 @@ ${target.facts.map((f) => `- ${f}`).join('\n')}
 (실측 근거: 이 지시가 없을 때 모델이 확인된 가격까지 전부 빼버려, 요금제 비교 문서에 금액이
 한 줄도 없는 일이 있었다. 확인된 값을 쓰지 않는 것도 잘못된 문서다.)
 ` : ''}
+${Array.isArray(target.affiliateSlots) && target.affiliateSlots.length >= AFFILIATE_WEB.minProducts ? `
+상품 카드(선택): 아래 목록에서 이 문서의 상황에 실제로 쓰이는 것만 골라, 관련 블록에 "products"로 붙여라.
+목록: ${target.affiliateSlots.map((a) => `${a.slot}(${a.label})`).join(', ')}
+- 상품마다 "why" 1~${AFFILIATE_WEB.whyMaxSentences}문장(${AFFILIATE_WEB.whyMin}~${AFFILIATE_WEB.whyMax}자): 어떤 상황·조건에서 필요한지, 대체할 방법이나 같이 보면 좋은 것. 과장(최저가·강력 추천·지금 바로) 금지.
+- 서로 다른 상품 ${AFFILIATE_WEB.minProducts}~${AFFILIATE_WEB.maxProducts}개, 같은 상품 두 번 금지. 맞는 상품이 ${AFFILIATE_WEB.minProducts}개가 안 되면 products를 아예 쓰지 마라.
+- 본문(content)에는 상품 링크를 쓰지 마라. 카드는 화면이 그린다.
+` : ''}
 ★ 절대 규칙:
 1. **모르는 것은 쓰지 마라.** 구체적 금액·날짜·모델명·법조항이 확실하지 않으면 그 문장을
    쓰지 말고, 대신 "어디서 확인해야 하는지"를 알려줘라. 틀린 숫자는 독자를 잘못된 결정으로 이끈다.
@@ -140,7 +150,7 @@ ${target.facts.map((f) => `- ${f}`).join('\n')}
 {
   "lead": "검색 결과에 그대로 노출되는 설명문. 80~120자. 제목의 핵심 키워드를 포함하고, 이 문서가 무엇을 해결하는지 한 문장으로.",
   "blocks": [
-    {"heading": "소제목", "content": "본문. 문단 사이는 \\n\\n으로 구분. 목록은 '- '로 시작."}
+    {"heading": "소제목", "content": "본문. 문단 사이는 \\n\\n으로 구분. 목록은 '- '로 시작.", "products": [{"slot": "상품 목록의 slot(없으면 이 칸 생략)", "why": "이유 1~2문장"}]}
   ],
   "faq": [
     {"q": "독자가 실제로 검색창에 칠 법한 질문", "a": "2~3문장으로 끝나는 답. 본문 내용과 어긋나면 안 된다."}
@@ -168,9 +178,11 @@ faq는 3~5개. 본문에서 답을 이미 다룬 질문을 골라 짧게 다시 
   const blocks = (Array.isArray(parsed.blocks) ? parsed.blocks : [])
     .map((b) => ({
       heading: typeof b?.heading === 'string' ? b.heading.trim().slice(0, 120) : '',
-      content: typeof b?.content === 'string' ? b.content.trim() : '',
+      content: typeof b?.content === 'string' ? b.content.trim().replace(/\[([^\]]+)\]\(\/go\/[^)]*\)/g, '$1') : '',
+      products: Array.isArray(b?.products) ? b.products : [],
     }))
     .filter((b) => b.heading && b.content.length >= 80);
+  keepValidProducts(blocks, target.affiliateSlots);
 
   if (blocks.length < MIN_BLOCKS) {
     throw new Error(`본문 부족(유효 블록 ${blocks.length}개, 최소 ${MIN_BLOCKS}) — 저장하지 않는다`);
@@ -233,6 +245,35 @@ function balanceByHub(todo, startCounts) {
   return out;
 }
 
+/**
+ * 상품 카드 거르기(DEC-042). 목록에 없는 슬롯·이유 길이·문장 수·과장 문구·중복을 걸러내고,
+ * 남은 서로 다른 상품이 최소 개수에 못 미치면 카드를 전부 뺀다(이유 없는 버튼·찔끔 카드 금지).
+ * 같은 규칙의 빌드 검사는 lib/hubs/affiliate-web.ts.
+ */
+function keepValidProducts(blocks, allowedSlots) {
+  const allowed = new Set((allowedSlots || []).map((a) => a.slot));
+  const seen = new Set();
+  for (const b of blocks) {
+    b.products = (b.products || [])
+      .map((p) => ({ slot: String(p?.slot || '').trim(), why: String(p?.why || '').trim() }))
+      .filter((p) => {
+        if (!allowed.has(p.slot) || seen.has(p.slot)) return false;
+        if (p.why.length < AFFILIATE_WEB.whyMin || p.why.length > AFFILIATE_WEB.whyMax) return false;
+        if (p.why.split(/(?<=[.!?。])\s+/).filter(Boolean).length > AFFILIATE_WEB.whyMaxSentences) return false;
+        if (AFFILIATE_WEB.hypeWords.some((w) => p.why.includes(w))) return false;
+        seen.add(p.slot);
+        return true;
+      });
+  }
+  const total = blocks.reduce((n, b) => n + b.products.length, 0);
+  let kept = 0;
+  for (const b of blocks) {
+    if (total < AFFILIATE_WEB.minProducts) b.products = [];
+    else b.products = b.products.filter(() => ++kept <= AFFILIATE_WEB.maxProducts);
+    if (!b.products.length) delete b.products;
+  }
+}
+
 /** 채워야 할 문서 목록을 만든다. TS 허브는 빌드 산출물에서, 자동 허브는 config에서 읽는다. */
 async function collectTargets() {
   const targets = [];
@@ -258,6 +299,7 @@ async function collectTargets() {
               // 프롬프트에 필드를 쓰는 것과 그 필드를 채우는 것은 다른 일이라는 걸 잊지 말 것.
               intent: typeof item === 'string' ? undefined : item?.intent,
               facts: typeof item === 'string' ? undefined : item?.facts,
+              affiliateSlots: Array.isArray(h.affiliateSlots) ? h.affiliateSlots : [],
             });
           }
         }

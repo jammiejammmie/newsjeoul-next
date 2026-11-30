@@ -5,6 +5,7 @@ import QuickChoice from '@/components/editorial/QuickChoice'
 import { QUICK_CHOICES } from '@/lib/hubs/editorial/quick-choices'
 import ArticleVisual, { ArticleDecisionVisual } from '@/components/editorial/ArticleVisual'
 import AffiliatePanel from '@/components/editorial/AffiliatePanel'
+import { InlineProducts, PickTable, RelatedGuides } from '@/components/editorial/InlineProducts'
 import AffiliateFrame from '@/components/editorial/AffiliateFrame'
 import ArticleText from '@/components/editorial/ArticleText'
 import { searchEntryPlacement } from '@/lib/affiliate-placements'
@@ -49,7 +50,7 @@ function parseFaqBlock(content: string): Faq[] {
 }
 
 /** 본문 블록과 FAQ를 가른다. FAQ 블록이 없거나 형식이 깨졌으면 전부 본문으로 둔다. */
-function splitFaq(blocks: { heading: string; content: string }[]) {
+function splitFaq<B extends { heading: string; content: string }>(blocks: B[]) {
   const idx = blocks.findIndex((b) => b.heading.trim() === FAQ_HEADING)
   if (idx < 0) return { body: blocks, faq: [] as Faq[] }
   const faq = parseFaqBlock(blocks[idx].content)
@@ -127,6 +128,8 @@ export default async function HubDocPage(
     || (slug === 'galaxy-z-flip8' && document.slug === 'screen-film-warning')
     || (slug === 'robot-vacuum-2026' && document.slug === 'consumable-model-code-check')
   const { body: bodyBlocks, faq } = splitFaq(document.blocks)
+  // 가이드 수익 동선(DEC-042): 첫 카드가 나오는 칸에 고지 한 번.
+  const firstProductBlock = bodyBlocks.findIndex((b) => b.products?.length)
 
   const schema = {
     '@context': 'https://schema.org',
@@ -219,6 +222,8 @@ export default async function HubDocPage(
                   <p key={j} style={{ margin: '0 0 11px', font: '500 14.5px/1.8 Pretendard', color: 'var(--body)' }}><ArticleText text={para} /></p>
                 )
               })}
+              {b.pickTable && <PickTable caption={b.pickTable.caption} rows={b.pickTable.rows} />}
+              {b.products?.length ? <InlineProducts items={b.products} showDisclosure={i === firstProductBlock} /> : null}
               <ArticleInlineVisual path={`/hub/${slug}/${document.slug}`} index={i} />
               {i === 2 && <ArticleDecisionVisual path={`/hub/${slug}/${document.slug}`} />}
               {(deferredShopping ? i === bodyBlocks.length - 1 : i === 1 && bodyBlocks.length >= 4) && <AffiliatePanel placement={placement} fallback={affiliateSlots} title="관련 상품 가격·옵션 비교" position="middle" />}
@@ -243,6 +248,8 @@ export default async function HubDocPage(
             </div>
           </section>
         )}
+
+        {document.relatedGuides?.length ? <RelatedGuides items={document.relatedGuides} /> : null}
 
         {document.tags?.length ? <nav aria-label="글 관련 키워드" style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:24}}>{document.tags.map(tag => <span key={tag} style={{font:'500 12px/1.6 Pretendard',padding:'5px 9px',background:'#edf2eb',borderRadius:12}}>#{tag}</span>)}</nav> : null}
 
