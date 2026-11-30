@@ -196,7 +196,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               <EditorAvatar name={e.name} color={e.color} size={22} />{e.name}<span style={{ fontWeight: 500, color: 'var(--muted)' }}>(필명{e.domains.length ? ` · ${e.domains.slice(0, 2).join('·')}` : ''})</span>
             </Link>
           ))}
-          <span>{EDITORIAL_NAME} · 국내 보도 {stories.length}건을 AI 도구로 정리 · <Link href="/editors" style={{ color: 'var(--muted)' }}>필명 안내</Link></span>
+          <span><Link href="/editors" style={{ color: 'var(--muted)' }}>{EDITORIAL_NAME}</Link> · 국내 보도 {stories.length}건 정리</span>
         </div>
         <p style={{ fontSize: 18, fontWeight: 500, color: 'var(--text)', lineHeight: 1.9 }}>
           {renderWithLeadEmphasis(draft?.lead || topic.summary || topic.description || '')}
