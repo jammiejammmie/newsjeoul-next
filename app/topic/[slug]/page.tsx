@@ -2,6 +2,7 @@ import AffiliatePanel from '@/components/editorial/AffiliatePanel'
 import { searchEntryPlacement } from '@/lib/affiliate-placements'
 import { createClient } from '@supabase/supabase-js'
 import type { Metadata } from 'next'
+import { topicRobots } from '@/lib/seo/topic-index'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getTopicBySlug, getTopicStories, getTopicEntities, getTopicUpdates, getTopicTimeline } from '@/lib/topics'
@@ -74,6 +75,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description: desc,
     alternates: { canonical: `${BASE}/topic/${topic.slug}` },
+    // 2026-11-30: 클릭 난 이슈 글만 색인(lib/seo/topic-index.ts · DEC-041). 나머지는 noindex,follow.
+    robots: topicRobots(`/topic/${topic.slug}`),
     openGraph: { type: 'article', title: topic.name, description: desc, url: `${BASE}/topic/${topic.slug}`, images: [{ url: `${BASE}/og?type=topic&title=${encodeURIComponent(topic.name)}`, width: 1200, height: 630 }] },
     twitter: { card: 'summary_large_image', title: topic.name, description: desc },
   }

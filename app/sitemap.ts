@@ -5,6 +5,7 @@ import { ROUTABLE_CONTENT_TYPES } from '@/lib/content-types'
 import { ALL_HUBS } from '@/lib/hubs'
 import { TOOL_ROUTES } from '@/lib/tools'
 import { filterIndexableEntities } from '@/lib/seo/entity-index'
+import { isTopicPathIndexable, TOPIC_KEEP_PATHS } from '@/lib/seo/topic-index'
 
 export const revalidate = 1800  // 30분마다 재생성 (pipeline이 3시간 주기이므로 충분)
 
@@ -85,8 +86,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
     )
-    const [{ data: topics }, { data: entities }] = await Promise.all([
-      supabase.from('topics').select('slug, category, updated_at, ai_context').eq('status', 'active').order('updated_at', { ascending: false }).limit(1000),
+    // 유지 목록 이슈 글은 최근 1,000개 밖일 수 있어 slug 로 따로 가져온다(DEC-041).
+    const keepSlugs = [...new Set(TOPIC_KEEP_PATHS.map((p) => p.split('/')[2]).filter(Boolean))]
+    const [{ data: topics }, { data: keepTopics }, { data: entities }] = await Promise.all([
+      supabase.from('topics').select('slug, category, updated_at').eq('status', 'active').order('updated_at', { ascending: false }).limit(1000),
+      supabase.from('topics').select('slug, updated_at, ai_context').eq('status', 'active').in('slug', keepSlugs),
       supabase.from('entities').select('id, slug, updated_at, description, ai_analysis').eq('status', 'active').order('updated_at', { ascending: false }).limit(1000),
     ])
 
@@ -97,7 +101,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.7,
       }))
 
-    const topicRoutes: MetadataRoute.Sitemap = (topics || []).map((t: any) => ({
+    // 2026-11-30: 이슈 글은 클릭 난 유지 목록만 사이트맵에 넣는다(페이지 robots 와 같은 함수 — lib/seo/topic-index.ts · DEC-041).
+    const topicRoutes: MetadataRoute.Sitemap = (keepTopics || []).filter((t: any) => isTopicPathIndexable(`/topic/${t.slug}`)).map((t: any) => ({
       url: `${BASE_URL}/topic/${t.slug}`,
       lastModified: t.updated_at ? new Date(t.updated_at) : new Date(),
       changeFrequency: 'daily',
@@ -111,9 +116,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // angle만 있고 label·body가 비어 페이지가 그리다 터진 것이다. 페이지 쪽에서도 막았지만
     // (app/topic/[slug]/[angle]/page.tsx), 애초에 그릴 수 없는 URL을 색인해 달라고 광고하면
     // 크롤 예산만 쓰고 색인은 되지 않는다.
-    const expansionRoutes: MetadataRoute.Sitemap = (topics || []).flatMap((t: any) =>
+    const expansionRoutes: MetadataRoute.Sitemap = (keepTopics || []).flatMap((t: any) =>
       ((t.ai_context?.expansion_drafts || []) as any[])
-        .filter((d) => d?.angle && d?.label && d?.title && d?.body)
+        .filter((d) => d?.angle && d?.label && d?.title && d?.body && isTopicPathIndexable(`/topic/${t.slug}/${d.angle}`))
         .map((d) => ({
           url: `${BASE_URL}/topic/${t.slug}/${d.angle}`,
           lastModified: d.generated_at ? new Date(d.generated_at) : (t.updated_at ? new Date(t.updated_at) : new Date()),

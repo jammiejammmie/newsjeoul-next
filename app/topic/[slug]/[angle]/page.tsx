@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { topicRobots } from '@/lib/seo/topic-index'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
@@ -80,6 +81,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description: desc,
     alternates: { canonical: url },
+    // 2026-11-30: 클릭 난 이슈 글만 색인(lib/seo/topic-index.ts · DEC-041). 나머지는 noindex,follow.
+    robots: topicRobots(`/topic/${slug}/${angle}`),
     openGraph: { type: 'article', title: draft.title, description: desc, url, images: [{ url: `${BASE}/og?type=topic&title=${encodeURIComponent(draft.title)}`, width: 1200, height: 630 }] },
     twitter: { card: 'summary_large_image', title: draft.title, description: desc },
   }
