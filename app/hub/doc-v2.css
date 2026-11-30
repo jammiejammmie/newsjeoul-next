@@ -2,7 +2,7 @@
  * critique: 본문 14.5px·소제목 17px로 위계가 약했고, 요약 카드가 카드 안 카드였고, 목록 앞 표시가 없어 문단처럼 읽혔고,
  *           3칸 표가 모바일에서 칸마다 2~3줄로 깨졌고, 광고 라벨 10px·자간 넓힘, 작성자 줄 가운뎃점 메타.
  * 2026-12-01 디자인 스킬 시험(Nutlope/hallmark Floor + Leonxlnx/taste-skill 글 가독성 원칙).
- * 적용 범위: lib/hubs/editorial/doc-design.ts 의 DOC_DESIGN_V2 에 든 글만(.nj-doc-v2). 다른 글은 이 파일의 영향을 받지 않는다.
+ * 적용 범위: 가이드 글 전체(/hub/[slug]/[doc], .nj-doc-v2) — 같은 날 시험 1편에서 확대. 이슈 글(/topic)은 해당 없음.
  * 내용·제목 구조·구조화 데이터·쿠팡 파트너스 고지·rel=sponsored 는 그대로 — 디자인만 바꾼다.
  */
 
@@ -45,6 +45,8 @@
 /* 요약 카드 + 실사 — PC 는 나란히, 모바일은 요약 먼저 */
 .nj-doc-v2 .d2-lede { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 24px; align-items: start; margin: 0 0 32px; }
 .nj-doc-v2 .d2-lede .block-figures { margin: 0; }
+.nj-doc-v2 .d2-lede-single { grid-template-columns: minmax(0, 1fr); }
+.nj-doc-v2 .d2-article .decision-visual { margin: 24px 0; }
 .nj-doc-v2 .d2-lede .block-figures img { max-height: 300px; border-radius: 12px; }
 .nj-doc-v2 .d2-lede .block-figures figcaption { text-align: left; }
 

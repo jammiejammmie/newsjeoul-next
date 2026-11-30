@@ -106,12 +106,12 @@ export function DataTable({ caption, head, rows }: { caption: string; head: stri
 }
 
 /** 우리가 만든 도표·구매평 인용 카드 그림. */
-export function BlockFigures({ items }: { items: { src: string; alt: string; caption?: string; width: number; height: number }[] }) {
+export function BlockFigures({ items, priority = false }: { items: { src: string; alt: string; caption?: string; width: number; height: number }[]; priority?: boolean }) {
   return (
     <div className={`block-figures${items.length > 1 ? ' block-figures-grid' : ''}`}>
       {items.map((f) => (
         <figure key={f.src}>
-          <Image src={f.src} alt={f.alt} width={f.width} height={f.height} unoptimized loading="lazy" />
+          <Image src={f.src} alt={f.alt} width={f.width} height={f.height} unoptimized {...(priority ? { loading: 'eager' as const, fetchPriority: 'high' as const } : { loading: 'lazy' as const })} />
           {f.caption && <figcaption>{f.caption}</figcaption>}
         </figure>
       ))}
