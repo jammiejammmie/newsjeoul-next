@@ -1,3 +1,4 @@
+import { hubPenName } from '@/lib/editors'
 import AffiliatePanel from '@/components/editorial/AffiliatePanel'
 import { searchEntryPlacement } from '@/lib/affiliate-placements'
 import type { Metadata } from 'next'
@@ -127,9 +128,10 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
     '@type': 'Person',
     '@id': `${BASE}/hub/${hub.slug}#editor`,
     name: hub.editor.name,
-    jobTitle: `${hub.editor.beat} 데이터 분석 에디터`,
-    description: hub.editor.statement,
-    worksFor: { '@type': 'Organization', name: '뉴스저울', url: BASE },
+    // 2026-11-30: 필명 — 직함(jobTitle) 대신 «편집부 필명»으로 밝힌다(lib/editors.ts).
+    url: hubPenName(hub.editor.name) ? `${BASE}/editors#${hubPenName(hub.editor.name)!.id}` : `${BASE}/editors`,
+    description: `뉴스저울 편집부의 필명 · ${hub.editor.beat} 담당`,
+    worksFor: { '@type': 'Organization', name: '뉴스저울 편집부', url: `${BASE}/about` },
   }
   // kind별로 스키마 타입이 갈린다(설계서 §10.5). 제도를 Product로 내보내면 잘못된 선언이 된다.
   //   product → Product / car → Car / policy → GovernmentService / program → SoftwareApplication
@@ -418,7 +420,7 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
                 검증할 수 없는 경력 주장이라 신뢰 신호가 아니라 리스크였다. */}
             <span style={{ font: '500 12.5px/1.45 Pretendard', color: 'var(--mute)' }}>
               <b style={{ font: '700 14.5px/1.45 Pretendard', color: 'var(--ink)' }}>{hub.editor.name}</b>
-              {' — '}{hub.editor.beat} 데이터 분석 에디터
+              {' — '}{hub.editor.beat} 담당 · <a href="/editors" style={{ color: 'var(--mute)' }}>편집부 필명</a>
             </span>
             <span style={{ font: '400 12.5px/1.6 Pretendard', color: 'var(--body)' }}>{hub.editor.statement}</span>
             <div style={{ display: 'flex', gap: 14, font: '500 11.5px/1 Pretendard', color: 'var(--mute)' }}>

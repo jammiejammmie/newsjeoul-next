@@ -25,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/`,      changeFrequency: 'daily', priority: 1.0 },
     { url: `${BASE_URL}/topic`, changeFrequency: 'daily', priority: 0.9 },
     // 2026-11-30: 운영 정보 쪽(소개·편집 원칙·연락처·개인정보처리방침·약관)
-    ...['about', 'contact', 'privacy', 'terms'].map((p) => ({
+    ...['about', 'editors', 'contact', 'privacy', 'terms'].map((p) => ({
       url: `${BASE_URL}/${p}`,
       lastModified: '2026-11-30T00:00:00+09:00',
       changeFrequency: 'yearly' as const,

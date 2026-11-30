@@ -1,3 +1,5 @@
+import { hubPenName, penNameSchema } from '@/lib/editors'
+import { EDITORIAL_ORG_SCHEMA, PUBLISHER_SCHEMA } from '@/lib/site-info'
 import ArticleInlineVisual from '@/components/editorial/ArticleInlineVisual'
 import QuickChoice from '@/components/editorial/QuickChoice'
 import { QUICK_CHOICES } from '@/lib/hubs/editorial/quick-choices'
@@ -149,8 +151,10 @@ export default async function HubDocPage(
         description: document.lead || undefined,
         dateModified: document.updatedAt,
         isPartOf: { '@type': 'WebPage', '@id': `${BASE}/hub/${slug}`, name: hub.title },
-        author: { '@type': 'Person', name: hub.editor.name, worksFor: { '@type': 'Organization', name: '뉴스저울', url: BASE } },
-        publisher: { '@type': 'Organization', name: '뉴스저울', url: BASE },
+        author: hubPenName(hub.editor.name) ? penNameSchema(hub.editor.name, hubPenName(hub.editor.name)!.id) : EDITORIAL_ORG_SCHEMA,
+        publisher: PUBLISHER_SCHEMA,
+        image: [`${BASE}/og?type=topic&title=${encodeURIComponent(document.title)}`],
+        datePublished: document.updatedAt,
       },
       {
         '@type': 'BreadcrumbList',
@@ -185,7 +189,8 @@ export default async function HubDocPage(
 
         {/* 자동 생성물임을 숨기지 않는다. 독자가 어느 정도로 신뢰할지 스스로 판단할 근거를 준다. */}
         <div style={{ font: '500 11.5px/1.6 Pretendard', color: 'var(--mute)', margin: '0 0 22px', paddingBottom: 14, borderBottom: '1px solid var(--line)' }}>
-          {document.generatedBy === 'ai-source-checked' ? 'AI 작성 · 공식 자료 대조' : document.generatedBy === 'ai' ? 'AI 편집국 자동 작성' : `${hub.editor.name} 에디터`}
+          {hubPenName(hub.editor.name) && <><a href={`/editors#${hubPenName(hub.editor.name)!.id}`} style={{ color: 'var(--ink)', fontWeight: 700 }}>{hub.editor.name}</a> (편집부 필명) · </>}
+          {document.generatedBy === 'ai-source-checked' ? 'AI 도구로 공식 자료 대조·정리' : document.generatedBy === 'ai' ? 'AI 편집국 자동 작성' : '뉴스저울 편집부'}
           {' · '}{new Date(document.updatedAt).toLocaleDateString('ko-KR', {timeZone:'Asia/Seoul'})} 갱신
         </div>
 

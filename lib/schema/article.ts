@@ -4,6 +4,7 @@
 // 2026-11-30(GEO 감사 41/100 후속): NewsArticle에 author(실제 편집부 명의 Organization)·
 // publisher(정사각 로고)·image를 넣는다. 가상 필자(Person)를 author로 쓰지 않는다.
 import { EDITORIAL_ORG_SCHEMA, PUBLISHER_SCHEMA, SITE_URL } from '@/lib/site-info'
+import { penNameSchema } from '@/lib/editors'
 
 export function generateArticleSchema(params: {
   headline: string
@@ -12,6 +13,8 @@ export function generateArticleSchema(params: {
   dateModified?: string | null
   datePublished?: string | null
   image?: string | null
+  /** 필명 에디터(2026-11-30). 있으면 author=Person(필명), 없으면 편집부 Organization. */
+  penName?: { name: string; id: string } | null
 }) {
   const image = params.image || `${SITE_URL}/og?type=topic&title=${encodeURIComponent(params.headline)}`
   return {
@@ -23,7 +26,7 @@ export function generateArticleSchema(params: {
     dateModified: params.dateModified || undefined,
     datePublished: params.datePublished || params.dateModified || undefined,
     image: [image],
-    author: EDITORIAL_ORG_SCHEMA,
+    author: params.penName ? penNameSchema(params.penName.name, params.penName.id) : EDITORIAL_ORG_SCHEMA,
     publisher: PUBLISHER_SCHEMA,
   }
 }

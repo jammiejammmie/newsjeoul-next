@@ -8,6 +8,8 @@ import { generateBreadcrumbSchema } from '@/lib/schema/breadcrumb'
 import { generateFaqSchema } from '@/lib/schema/faq'
 import { stripPersonaSentences } from '@/lib/editorial/strip-persona'
 import { EDITORIAL_NAME } from '@/lib/site-info'
+import { getEditorsByIds } from '@/lib/editors'
+import EditorAvatar from '@/components/EditorAvatar'
 
 export const revalidate = 600
 // app/topic/[slug]/page.tsx와 동일한 이유로 추가 — generateStaticParams 없이는 Netlify에서
@@ -98,7 +100,9 @@ export default async function ExpansionDraftPage({ params }: { params: Promise<{
     stories.filter((s: any) => s.rep?.url).map((s: any) => [s.rep.url, { title: s.title, url: s.rep.url, outlet: s.rep.source_name, date: s.published_at }])
   ).values()).slice(0, 6) as { title: string; url: string; outlet?: string; date?: string }[]
 
+  const [pen] = await getEditorsByIds([draft.editor?.id]).catch(() => [])
   const jsonLd = generateArticleSchema({
+    penName: pen ? { name: pen.name, id: `ed-${pen.id}` } : null,
     headline: draft.title,
     description: draft.lead || topic.summary,
     dateModified: draft.generated_at,
@@ -140,8 +144,13 @@ export default async function ExpansionDraftPage({ params }: { params: Promise<{
           {draft.label.toUpperCase()}
         </div>
         <h1 style={{ fontSize: 'clamp(24px,3.6vw,36px)', fontWeight: 800, lineHeight: 1.28, marginBottom: 18 }}>{draft.title}</h1>
-        <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 14 }}>
-          {EDITORIAL_NAME} · 국내 보도를 AI가 정리 · <Link href="/about" style={{ color: 'var(--muted)' }}>작성 방식</Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--muted)', marginBottom: 14, flexWrap: 'wrap' }}>
+          {pen && (
+            <Link href={`/editors#ed-${pen.id}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--text2)', textDecoration: 'none', fontWeight: 700 }}>
+              <EditorAvatar name={pen.name} color={pen.color} size={22} />{pen.name}<span style={{ fontWeight: 500, color: 'var(--muted)' }}>(필명)</span>
+            </Link>
+          )}
+          <span>{EDITORIAL_NAME} · 국내 보도를 AI 도구로 정리 · <Link href="/editors" style={{ color: 'var(--muted)' }}>필명 안내</Link></span>
         </div>
         <p style={{ fontSize: 18, fontWeight: 500, color: 'var(--text)', lineHeight: 1.9, marginBottom: 24 }}>{draft.lead}</p>
         {renderBody(draft.body)}

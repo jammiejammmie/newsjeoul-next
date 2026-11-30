@@ -352,3 +352,11 @@ LG 공식 포트 비교표와 직결/독 비용 자체 도식을 본문 문단 �
 - /entity: 설명+분석 300자 이상·연결 이슈 3개 이상만 색인(lib/seo/entity-index.ts, 페이지 robots·사이트맵 같은 함수). 2026-11-30 실측 통과 0개 → 전부 noindex·사이트맵 제외(삭제 아님).
 - /topic: «○○ 에디터가 정리했습니다» 표기를 «뉴스저울 편집부 · 보도 N건을 AI가 정리»로 바꿈. Persona Registry(문체 다양화)는 유지하되 생성 지시문에 가상 필자 1인칭·지어낸 경험 금지(NO_PERSONA_RULE). 기존 발행분은 운영 DB를 고치지 않고 화면에서 해당 문장만 제거(lib/editorial/strip-persona.ts — 실측 1,000토픽 5,170문단 중 73문단 해당 → 0). 대표 기사 원문 링크를 «원문 출처»로 표시.
 - 스키마: NewsArticle author=편집부 Organization·publisher(정사각 로고 /logo-512.png)·image, entity product→Thing(아파트=Product 오분류), Organization alternateName·description·sameAs(실재 확인 계정만). public/llms.txt 추가.
+
+## DEC-038 — 분야별 필명 에디터 재사용(정직 고지형) (2026-11-30)
+출처: 사용자 승인(지휘 전달) «분야별 필명 에디터를 다시 쓴다». 디자인팀 제안: 해당 없음. 개발팀 제안: 기존 editors 표·허브 editor 설정 재사용. PM 최종 결정: 사용자 승인 범위.
+- DEC-037의 «가상 에디터 표기 중단»을 이 항목으로 대체: 필명은 다시 표시하되 /editors 에 «편집부의 분야별 필명, 실존 인물 아님, AI 도구로 정리» 고지. 공개 필드는 이름·담당 분야·말투만(lib/editors.ts) — DB perspective_tag(«정책분석가» 등)·bio(«변호사 출신» 등)는 화면·스키마에 쓰지 않음.
+- 아바타는 사진 대신 이니셜(components/EditorAvatar.tsx). 기사 schema author=Person(필명, /editors#…, worksFor 편집부), publisher=뉴스저울(alternateName 편집부, 정사각 로고). 허브 jobTitle «데이터 분석 에디터» 제거.
+- 허브 필명 노정민·임세라·서지현·서지우·한도윤 유지, 편집부 명의였던 에너지바우처→서지현(제도·지원금·생활비), 탄소매트→노정민.
+- 생성 지시문 NO_PERSONA_RULE 갱신: 말투만 반영, 직함·경력·가짜 경험 금지, 실제로 한 일은 «저는» 없이. 기존 발행분의 가짜 경험 문장 화면 제거(strip-persona)는 유지.
+- «편집부가 확인» 문구는 이슈 자동 정리 글에 쓰지 않음(사람 검토 여부 미확인) — 가이드는 «공식 자료 대조», 이슈는 «AI가 자동 정리»로 구분 표기.

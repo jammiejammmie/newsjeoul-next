@@ -28,7 +28,7 @@ export const EDITORIAL_ORG_SCHEMA = {
 export const PUBLISHER_SCHEMA = {
   '@type': 'Organization',
   name: SITE_NAME,
-  alternateName: SITE_NAME_EN,
+  alternateName: [SITE_NAME_EN, EDITORIAL_NAME],
   url: SITE_URL,
   logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo-512.png`, width: 512, height: 512 },
 }

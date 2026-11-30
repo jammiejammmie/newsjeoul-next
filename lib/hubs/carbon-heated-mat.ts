@@ -17,7 +17,7 @@ export const carbonHeatedMat: HubConfig = {
   faq: [{q:'탄소매트가 전기료가 더 적나요?',a:'재료명만으로는 판단할 수 없습니다. 같은 조건의 소비전력과 사용시간을 비교하세요.'},{q:'세탁 가능이면 건조기도 되나요?',a:'제품별로 다릅니다. 건조기 금지·세탁 횟수 제한이 있을 수 있어 설명서를 확인해야 합니다.'}],
   timelineTitle: '자료 확인 이력', timeline: [{date:'2025-12-11',text:'한국소비자원 탄소전기매트 10개 품질비교 발표'},{date:'2026-10-27',text:'공식 브리핑·인증 조회 경로 대조 및 구매 기준 작성'}],
   affiliate: {allowed:true,slots:[]},
-  editor: {name:'뉴스저울 편집부',beat:'생활가전',statement:'한국소비자원 품질비교와 제품안전정보센터 인증 기준을 대조합니다.'},
+  editor: {name:'노정민',beat:'생활가전',statement:'한국소비자원 품질비교와 제품안전정보센터 인증 기준을 대조합니다.'},
   related: [{title:'가습기',slug:'humidifier'},{title:'에너지바우처',slug:'energy-voucher'}],
   tags: ['탄소매트','카본매트','전기매트','겨울난방','세탁','전기료'], schema:{collection:true},
 }

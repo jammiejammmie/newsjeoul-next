@@ -13,6 +13,8 @@ import { generateFaqSchema } from '@/lib/schema/faq'
 import ReadTracker from '@/components/ReadTracker'
 import { stripPersonaSentences } from '@/lib/editorial/strip-persona'
 import { EDITORIAL_NAME } from '@/lib/site-info'
+import { getEditorsByIds } from '@/lib/editors'
+import EditorAvatar from '@/components/EditorAvatar'
 
 const TYPE_LABEL: Record<string, string> = {
   company: '기업', person: '인물', organization: '기관', country: '국가',
@@ -115,7 +117,12 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   // Expansion Engine(PM 지시 2026-07-19) — 이 Topic에서 파생된 다른 앵글 글들(가이드/비교/배경/FAQ 등)
   const expansionDrafts = topic.ai_context?.expansion_drafts || []
 
+  // 필명 에디터(2026-11-30) — 공개는 이름·분야만(lib/editors.ts). 직함·경력은 내지 않는다.
+  const penEditors = await getEditorsByIds(((plan?.editors_assigned || []) as any[]).map((e) => e?.id)).catch(() => [])
+  const lead = penEditors[0]
+
   const jsonLd = generateArticleSchema({
+    penName: lead ? { name: lead.name, id: `ed-${lead.id}` } : null,
     headline: topic.name,
     description: draft?.lead || topic.summary || topic.description,
     dateModified: topic.updated_at,
@@ -180,8 +187,13 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
           {topic.name}
         </h1>
         {/* 2026-11-30: 가상 에디터 이름 대신 실제 발행 명의와 작성 방식을 밝힌다(소개 쪽 편집 원칙). */}
-        <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 14 }}>
-          {EDITORIAL_NAME} · 국내 보도 {stories.length}건을 AI가 정리 · <Link href="/about" style={{ color: 'var(--muted)' }}>작성 방식</Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--muted)', marginBottom: 14, flexWrap: 'wrap' }}>
+          {penEditors.length > 0 && penEditors.map((e) => (
+            <Link key={e.id} href={`/editors#ed-${e.id}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--text2)', textDecoration: 'none', fontWeight: 700 }}>
+              <EditorAvatar name={e.name} color={e.color} size={22} />{e.name}<span style={{ fontWeight: 500, color: 'var(--muted)' }}>(필명{e.domains.length ? ` · ${e.domains.slice(0, 2).join('·')}` : ''})</span>
+            </Link>
+          ))}
+          <span>{EDITORIAL_NAME} · 국내 보도 {stories.length}건을 AI 도구로 정리 · <Link href="/editors" style={{ color: 'var(--muted)' }}>필명 안내</Link></span>
         </div>
         <p style={{ fontSize: 18, fontWeight: 500, color: 'var(--text)', lineHeight: 1.9 }}>
           {renderWithLeadEmphasis(draft?.lead || topic.summary || topic.description || '')}
