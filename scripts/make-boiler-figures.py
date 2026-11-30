@@ -25,13 +25,16 @@ QUOTES = [
 
 
 def wrap(d, text, f, width):
-    lines, cur = [], ''
-    for ch in text:
-        if d.textlength(cur + ch, font=f) > width and cur:
-            lines.append(cur); cur = ch
-        else:
-            cur += ch
-    return lines + [cur] if cur else lines
+    out = []
+    for part in text.split(chr(10)):
+        lines, cur = [], ''
+        for ch in part:
+            if d.textlength(cur + ch, font=f) > width and cur:
+                lines.append(cur); cur = ch
+            else:
+                cur += ch
+        out += lines + ([cur] if cur else [])
+    return out
 
 
 def quote_card(q):
@@ -55,32 +58,49 @@ def quote_card(q):
     im.save(OUT / q['file'], optimize=True)
 
 
-def chart():
-    W, H = 1200, 910
-    im = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(im)
-    d.text((48, 40), '외출모드, 비우는 시간으로 고르기', font=font('ExtraBold', 50), fill=INK)
-    d.text((48, 108), '정책브리핑·귀뚜라미·린나이·한국지역난방공사 안내를 한 장으로 (2026-11-30 확인)', font=font('Medium', 26), fill=MUTED)
-    cols = [('개별 가스보일러', 330), ('지역난방', 780)]
-    rows = [('그날 돌아옴\n(출근·장보기)', ['끄지 말고 평소보다\n2~3℃ 낮추기', '전원 유지하고\n일정 온도 유지']),
-            ('이틀 안팎', ['설명서로 외출 동작 확인\n외풍 심하면 낮춘 온도 유지', '전원 유지\n공사 안내대로 온도 유지']),
-            ('며칠·명절', ['외출모드\n플러그 꽂고 밸브 열어 두기', '3일 이상이면 외출모드\n전원은 절대 끄지 않기'])]
-    x0, y0, rh = 48, 170, 190
-    cw = [282, 440, 382]
-    d.rounded_rectangle((x0, y0, W - 48, y0 + 80), 14, fill='#e7ede0')
-    d.text((x0 + 24, y0 + 22), '비우는 시간', font=font('Bold', 32), fill=INK)
-    d.text((x0 + cw[0] + 24, y0 + 22), cols[0][0], font=font('Bold', 32), fill=INK)
-    d.text((x0 + cw[0] + cw[1] + 24, y0 + 22), cols[1][0], font=font('Bold', 32), fill=INK)
-    y = y0 + 96
-    for i, (lab, cells) in enumerate(rows):
-        d.rounded_rectangle((x0, y, W - 48, y + rh - 16), 14, fill='white', outline=LINE, width=2)
-        d.multiline_text((x0 + 24, y + 40), lab, font=font('ExtraBold', 34), fill=ACC, spacing=10)
-        for j, c in enumerate(cells):
-            xx = x0 + cw[0] + (cw[1] if j else 0) + 24
-            d.multiline_text((xx, y + 40), c, font=font('SemiBold', 31), fill=BODY, spacing=12)
-        y += rh
-    d.text((48, H - 52), '외출모드 작동 온도·주기는 제조사·모델마다 다릅니다 — 숫자는 설명서로 확인', font=font('Medium', 26), fill=MUTED)
-    im.save(OUT / 'decision-chart.png', optimize=True)
+BODY_PX = 52   # 1080 폭 그림에서 본문 글자 크기(390px 화면 표시 폭 약 340px → 약 16px, 본문 14.5px 이상)
+HEAD_PX = 60
 
+
+def chart_one(file, kind, rows, note):
+    W = 1080
+    tmp = ImageDraw.Draw(Image.new('RGB', (10, 10)))
+    fb, fh = font('SemiBold', BODY_PX), font('ExtraBold', HEAD_PX)
+    blocks = [(lab, wrap(tmp, act, fb, W - 150)) for lab, act in rows]
+    notes = wrap(tmp, note, font('Medium', 50), W - 112)
+    H = 250 + sum(100 + len(ls) * (BODY_PX + 18) + 50 for _, ls in blocks) + 20 + len(notes) * 64 + 60
+    im = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(im)
+    d.text((56, 50), '외출모드, 비우는 시간으로 고르기', font=font('ExtraBold', 58), fill=INK)
+    d.rounded_rectangle((56, 140, 56 + d.textlength(kind, font=font('Bold', 50)) + 48, 212), 35, fill='#e7ede0')
+    d.text((80, 145), kind, font=font('Bold', 50), fill=INK)
+    y = 250
+    for lab, ls in blocks:
+        h = 100 + len(ls) * (BODY_PX + 18) + 20
+        d.rounded_rectangle((56, y, W - 56, y + h), 22, fill='white', outline=LINE, width=3)
+        d.text((92, y + 28), lab, font=fh, fill=ACC)
+        yy = y + 28 + HEAD_PX + 16
+        for ln in ls:
+            d.text((92, yy), ln, font=fb, fill=BODY); yy += BODY_PX + 18
+        y += h + 30
+    for k, ln in enumerate(wrap(d, note, font('Medium', 50), W - 112)):
+        d.text((56, y + 10 + k * 64), ln, font=font('Medium', 50), fill=MUTED)
+    im = im.crop((0, 0, W, y + 10 + 64 * len(wrap(d, note, font('Medium', 50), W - 112)) + 40))
+    im.save(OUT / file, optimize=True)
+    return im.size
+
+
+def chart():
+    a = chart_one('decision-gas.png', '개별 가스보일러', [
+        ('그날 돌아옴 (출근·장보기)', '끄지 말고 평소보다 2~3℃ 낮추기'),
+        ('이틀 안팎', '설명서로 외출 동작 확인, 외풍이 심하면 낮춘 온도 유지'),
+        ('며칠·명절', '외출모드 + 플러그 꽂아 두고 가스·분배기 밸브 열기'),
+    ], '출처: 정책브리핑·귀뚜라미·린나이(11-30 확인)\n작동 온도·주기는 모델마다 다름')
+    b = chart_one('decision-district.png', '지역난방', [
+        ('그날 돌아옴 (출근·장보기)', '전원 유지, 일정 온도 유지'),
+        ('이틀 안팎', '전원 유지, 공사 안내대로 온도 유지'),
+        ('며칠·명절 (3일 이상)', '외출모드, 전원은 절대 끄지 않기'),
+    ], '출처: 한국지역난방공사 안내(11-30 확인)\n전원이 끊기면 밸브가 열려 난방비가 늘 수 있음')
+    print('chart sizes', a, b)
 
 for q in QUOTES:
     quote_card(q)
