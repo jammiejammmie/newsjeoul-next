@@ -366,3 +366,23 @@ LG 공식 포트 비교표와 직결/독 비용 자체 도식을 본문 문단 �
 - /contact: 이름(선택)·답장 메일·내용, honeypot(bot-field), 제출 뒤 «접수됐습니다». 필드 이름은 public/__forms.html 과 components/ContactForm.tsx 두 곳이 같아야 한다.
 - 개인정보처리방침: 문의 양식 항목 추가(답변 목적, 답변 뒤 6개월 보관 후 삭제, Netlify Forms 저장). 6개월은 지휘 «○개월» 자리의 기본값 — 사용자 변경 가능. 삭제는 운영자가 Netlify 접수 목록·알림 메일에서 직접 해야 한다.
 - 접수 알림은 Netlify 사이트 설정의 Form detection·알림 메일이 켜져 있어야 한다(대시보드 설정, 코드 밖).
+
+## DEC-040 — 문의 저장 = Supabase contact_messages (DEC-039 대체 예정, 2026-11-30)
+출처: 사용자 승인(지휘 전달) «문의 저장을 Supabase 로 — Netlify 대시보드는 사용자 손이 필요해 안 씀». 디자인팀 제안: 해당 없음. 개발팀 제안: anon INSERT 전용 RLS + 서버 검증 라우트. PM 최종 결정: 사용자 승인 범위.
+- 코드: 브랜치 feat/contact-supabase(074dcef) — app/api/contact/route.ts(길이·메일 형식·honeypot «website»·같은 IP 분당 3건), components/ContactForm.tsx → /api/contact, public/__forms.html 제거, scripts/contact_inbox.mjs(service key 로 최근 문의 출력, 키 출력 안 함).
+- DB: supabase/contact_messages_migration.sql — 표(id, created_at, name, reply_email, body, ip_hash), anon·authenticated 는 INSERT 만(SELECT 정책 없음), 같은 한도를 체크 제약·트리거로 DB 에서도, 180일 지난 행 pg_cron 삭제. ip_hash = 날짜와 섞은 SHA-256(원 IP 저장 안 함, 분당 제한 전용).
+- 개인정보처리방침: «Netlify Forms(미국)» → «Supabase(서울, AWS ap-northeast-2)», 보관 «접수일로부터 6개월 자동 삭제», IP 해시 고지. 서버 위치는 대시보드 확인이 아니라 응답 지연 실측(ICN 경유 DB 왕복 18~21ms)으로 판단 — 대시보드에서 한 번 확인할 것.
+- 상태: **미배포.** 표를 만들 SQL 을 실행할 경로가 없다(로컬·CI 에 DB 접속 정보·service key 없음, Supabase 대시보드 로그인 안 된 상태 — 로그인은 대행 금지). SQL 실행 뒤 브랜치를 master 에 합치고 로컬 시험(가짜 1건 → 확인 → 삭제)을 한다. 그 전까지 /contact 는 DEC-039(Netlify Forms) 그대로.
+
+## DEC-041 — 자동 이슈 글(/topic) 색인 = 클릭 난 40개만 (2026-11-30)
+출처: 사용자 승인(지휘 전달). 근거 D:/04_조사/뉴스저울_서치어드바이저_1130/실측.md(30일: 사이트맵 /topic 2,059개 중 클릭 0 = 2,047개, 클릭 난 /topic 40개 중 28개는 사이트맵 밖). 디자인팀 제안: 해당 없음. 개발팀 제안: 허용 목록 방식(목록에 없으면 noindex). PM 최종 결정: 사용자 승인 범위.
+- lib/seo/topic-index.ts + topic-keep.json(40개 경로) 한 곳 — /topic/[slug]·/topic/[slug]/[angle] 페이지 robots 와 사이트맵이 같은 함수. 목록 밖(사이트맵 밖 /topic·앞으로 생길 새 이슈 글 포함)은 noindex,follow·사이트맵 제외. 글 삭제 없음. /topic 목록 쪽은 그대로 색인.
+- 유지 목록은 최근 1,000개 밖일 수 있어 사이트맵이 slug 로 따로 조회한다. 목록 갱신은 새 서치어드바이저 30일 실측으로만.
+
+## DEC-042 — 가이드 글 수익 동선 «거미줄» 틀 (2026-11-30, 초안·게시 전)
+출처: 사용자 승인(지휘 전달) «쿠파스·네쇼커 거미줄». 디자인팀 제안: 해당 없음. 개발팀 제안: 이유 문장+카드·추천표는 같은 글 카드로·빌드 검사. PM 최종 결정: 사용자 승인 범위, 게시는 지휘 확인 뒤.
+- 브랜치 draft/boiler-away-mode-1130(a97bfb2·e1de546): 블록 products{slot,why}·pickTable·relatedGuides, components/editorial/InlineProducts.tsx, 규칙 숫자 lib/hubs/affiliate-web-rules.json 한 곳(서로 다른 상품 5~10·이유 25~220자 2문장 이하·과장어 금지·관련 가이드 3~5), 빌드 검사 lib/hubs/affiliate-web.ts(어기면 빌드 실패), 생성 지시문·거르기(generate-hub-documents-background.js), 틀 문서 docs/newsjeoul-hub-affiliate-web-template.md.
+- 보일러 외출모드 글은 제휴 금지 허브(energy-voucher, 설계서 §8.3 정책·지원금)에 있어 카드를 붙이면 정책 위반 → 생활 가이드 허브 winter-heating 신설해 옮김(미게시라 주소 영향 없음). 상품 6종 링크는 쿠팡 워크플로(브랜치 실행)가 채움.
+- hub-targets.json: 편집 글이 있는 항목은 AI 생성 대상에서 제외(보이지 않는 사본에 유료 호출 낭비 방지).
+- 네이버 쇼핑커넥트: 이 사이트용 발급 링크가 없어 붙이지 않음(지어낸 주소 금지) — 확보 시 같은 카드에 network 추가.
+- 클릭 상위 3개 보강안: D:/04_조사/뉴스저울_거미줄_1130/hub상위3_보강안.md(지휘 확인 대기).
