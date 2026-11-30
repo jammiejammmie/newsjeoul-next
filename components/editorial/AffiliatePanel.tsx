@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { affiliateProduct, productImage, productPrompt } from '@/lib/affiliate-products'
+import { affiliateProduct, productImage, productPrompt, COUPANG_DISCLOSURE } from '@/lib/affiliate-products'
 import { findAffiliateSlot } from '@/lib/hubs'
 import type { HubAffiliateSlot } from '@/lib/hubs'
 import type { AffiliatePlacement } from '@/lib/affiliate-placements'
@@ -21,7 +21,7 @@ export default function AffiliatePanel({ placement, fallback = [], title = '쿠�
     <aside aria-label="쿠팡 파트너스 광고" data-affiliate-panel data-affiliate-position={position} className={`affiliate-panel${compact ? ' affiliate-compact' : ''}`}>
       <span className="affiliate-label">광고 · 쿠팡 파트너스</span>
       <strong className="affiliate-title">{title}</strong>
-      <p className="affiliate-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p className="affiliate-disclosure">{COUPANG_DISCLOSURE}</p>
       {placement?.context && <p className="affiliate-context">{placement.context}</p>}
       <div className="affiliate-products">
         {slots.map(slot => {

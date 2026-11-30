@@ -36,6 +36,15 @@ const LIMIT = 10 // 11 이상은 400 "limit is out of range"
 
 /** 슬롯 → 검색 조건. 허브 파일의 slot 값과 정확히 일치해야 한다. */
 const SLOT_QUERIES = {
+  // 겨울 난방 허브(2026-11-30 · DEC-042) — 보일러 외출모드 기준 글의 상황별 카드. 품목 일치만 요구한다(특정 모델 아님).
+  'heat-hygrometer':      { file:'winter-heating.ts', kw:'디지털 온습도계 실내', must:[['온습도계','온도계']], exclude:['중고','리퍼','부품','자동차','냉장고용'] },
+  // 구매평 분석(D:/04_조사/뉴스저울_기준글_보일러_1130/리뷰)과 같은 상품이어야 한다 — 다샵 방풍비닐 커튼·에이스 단열뽁뽁이.
+  'heat-door-vinyl':      { file:'winter-heating.ts', kw:'다샵 방풍비닐 커튼', must:[['다샵'],['방풍비닐','방풍 비닐']], exclude:['중고','패브릭','깔깔이'] },
+  'heat-draft-stopper':   { file:'winter-heating.ts', kw:'문풍지 외풍차단 틈막이', must:[['문풍지','틈막이','외풍']], exclude:['중고','리퍼','자동차'] },
+  'heat-window-aircap':   { file:'winter-heating.ts', kw:'에이스 단열뽁뽁이 무지 10m', must:[['에이스'],['뽁뽁이','에어캡']], exclude:['포장용','택배','중고'] },
+  'heat-thermal-curtain': { file:'winter-heating.ts', kw:'단열 암막 커튼', must:[['커튼'],['단열','암막','방한']], exclude:['샤워','자동차','중고','레일만'] },
+  'heat-pipe-insulation': { file:'winter-heating.ts', kw:'수도 배관 보온재 동파방지', must:[['보온재','보온커버','보온테이프'],['배관','수도','동파']], exclude:['중고','열선'] },
+  'heat-carbon-mat':      { file:'winter-heating.ts', kw:'탄소매트 카본매트 전기매트', must:[['탄소','카본'],['매트']], exclude:['중고','리퍼','커버만','패드만','자동차'] },
   // Exact domestic model codes only; never substitute filters, other generations or used units.
   'humidifier-xiaomi': { file:'humidifier.ts', kw:'샤오미 기화식 가습기 CJSJSQ02XYKR', must:[['샤오미','xiaomi'],['cjsjsq02xykr']], exclude:['필터','소모품','부품','중고','리퍼','해외직구'] },
   'humidifier-cuckoo': { file:'humidifier.ts', kw:'쿠쿠 가습기 CH-GS301FW', must:[['쿠쿠','cuckoo'],['ch-gs301fw']], exclude:['필터','소모품','부품','중고','리퍼','해외직구'] },

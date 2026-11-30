@@ -1,0 +1,11 @@
+{
+  "_note": "가이드 수익 동선(DEC-042) 숫자 한 곳 — lib/hubs/affiliate-web.ts(빌드 검사)와 netlify/functions/generate-hub-documents-background.js(생성 뒤 거르기)가 같이 읽는다.",
+  "minProducts": 5,
+  "maxProducts": 10,
+  "whyMin": 25,
+  "whyMax": 220,
+  "whyMaxSentences": 2,
+  "minRelated": 3,
+  "maxRelated": 5,
+  "hypeWords": ["지금 바로", "최저가", "강력 추천", "무조건", "역대급", "품절 전"]
+}

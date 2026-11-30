@@ -5,10 +5,10 @@ import QuickChoice from '@/components/editorial/QuickChoice'
 import { QUICK_CHOICES } from '@/lib/hubs/editorial/quick-choices'
 import ArticleVisual, { ArticleDecisionVisual } from '@/components/editorial/ArticleVisual'
 import AffiliatePanel from '@/components/editorial/AffiliatePanel'
+import { InlineProducts, PickTable, RelatedGuides, DataTable, BlockFigures, Toc } from '@/components/editorial/InlineProducts'
 import AffiliateFrame from '@/components/editorial/AffiliateFrame'
 import ArticleText from '@/components/editorial/ArticleText'
 import { searchEntryPlacement } from '@/lib/affiliate-placements'
-import SourceNote from '@/components/editorial/SourceNote'
 import { editorialSlots } from '@/lib/hubs/editorial'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -49,7 +49,7 @@ function parseFaqBlock(content: string): Faq[] {
 }
 
 /** 본문 블록과 FAQ를 가른다. FAQ 블록이 없거나 형식이 깨졌으면 전부 본문으로 둔다. */
-function splitFaq(blocks: { heading: string; content: string }[]) {
+function splitFaq<B extends { heading: string; content: string }>(blocks: B[]) {
   const idx = blocks.findIndex((b) => b.heading.trim() === FAQ_HEADING)
   if (idx < 0) return { body: blocks, faq: [] as Faq[] }
   const faq = parseFaqBlock(blocks[idx].content)
@@ -127,6 +127,8 @@ export default async function HubDocPage(
     || (slug === 'galaxy-z-flip8' && document.slug === 'screen-film-warning')
     || (slug === 'robot-vacuum-2026' && document.slug === 'consumable-model-code-check')
   const { body: bodyBlocks, faq } = splitFaq(document.blocks)
+  // 가이드 수익 동선(DEC-042): 첫 카드가 나오는 칸에 고지 한 번.
+  const firstProductBlock = bodyBlocks.findIndex((b) => b.products?.length)
 
   const schema = {
     '@context': 'https://schema.org',
@@ -187,19 +189,24 @@ export default async function HubDocPage(
           <p style={{ margin: '0 0 6px', font: '500 15px/1.75 Pretendard', color: 'var(--body)' }}>{document.lead}</p>
         )}
 
-        {/* 자동 생성물임을 숨기지 않는다. 독자가 어느 정도로 신뢰할지 스스로 판단할 근거를 준다. */}
+        {/* 2026-11-30(사용자 지적): 작성자 줄은 «필명 · 갱신일»만. «AI 도구로 정리»·«편집부 필명» 문구는 화면에서 뺀다 —
+            필명·AI 도구 사용 고지는 /editors 한 곳(이름 링크)과 화면 밖 구조 데이터에 둔다. */}
         <div style={{ font: '500 11.5px/1.6 Pretendard', color: 'var(--mute)', margin: '0 0 22px', paddingBottom: 14, borderBottom: '1px solid var(--line)' }}>
-          {hubPenName(hub.editor.name) && <><a href={`/editors#${hubPenName(hub.editor.name)!.id}`} style={{ color: 'var(--ink)', fontWeight: 700 }}>{hub.editor.name}</a> (편집부 필명) · </>}
-          {document.generatedBy === 'ai-source-checked' ? 'AI 도구로 공식 자료 대조·정리' : document.generatedBy === 'ai' ? 'AI 편집국 자동 작성' : '뉴스저울 편집부'}
+          {hubPenName(hub.editor.name)
+            ? <a href={`/editors#${hubPenName(hub.editor.name)!.id}`} style={{ color: 'var(--ink)', fontWeight: 700 }}>{hub.editor.name}</a>
+            : '뉴스저울 편집부'}
           {' · '}{new Date(document.updatedAt).toLocaleDateString('ko-KR', {timeZone:'Asia/Seoul'})} 갱신
         </div>
 
         {choices && <QuickChoice guide={choices} />}
         <ArticleVisual path={`/hub/${slug}/${document.slug}`} />
+        {document.hero && <BlockFigures items={[document.hero]} />}
+        {document.toc && <ArticleDecisionVisual path={`/hub/${slug}/${document.slug}`} />}
+        {document.toc && <Toc items={[...bodyBlocks.map((b, i) => ({ id: `sec-${i}`, label: b.heading })), ...(faq.length ? [{ id: 'sec-faq', label: FAQ_HEADING }] : []), ...(document.relatedGuides?.length ? [{ id: 'sec-related', label: '함께 보면 좋은 가이드' }] : [])]} />}
         <article id="article-details" style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
           {bodyBlocks.map((b, i) => (
             <section key={i}>
-              <h2 style={{ margin: '0 0 9px', font: '800 17px/1.4 Pretendard' }}>{b.heading}</h2>
+              <h2 id={`sec-${i}`} style={{ margin: '0 0 9px', font: '800 17px/1.4 Pretendard', scrollMarginTop: 80 }}>{b.heading}</h2>
               {b.content.split(/\n{2,}/).map((para, j) => {
                 // 모델이 '- '로 시작하는 목록을 쓰는 경우가 많다. 그대로 흘리면 한 줄로 붙어버린다.
                 const lines = para.split('\n')
@@ -219,8 +226,12 @@ export default async function HubDocPage(
                   <p key={j} style={{ margin: '0 0 11px', font: '500 14.5px/1.8 Pretendard', color: 'var(--body)' }}><ArticleText text={para} /></p>
                 )
               })}
+              {b.figures?.length ? <BlockFigures items={b.figures} /> : null}
+              {b.table && <DataTable caption={b.table.caption} head={b.table.head} rows={b.table.rows} />}
+              {b.pickTable && <PickTable caption={b.pickTable.caption} rows={b.pickTable.rows} />}
+              {b.products?.length ? <InlineProducts items={b.products} showDisclosure={i === firstProductBlock} /> : null}
               <ArticleInlineVisual path={`/hub/${slug}/${document.slug}`} index={i} />
-              {i === 2 && <ArticleDecisionVisual path={`/hub/${slug}/${document.slug}`} />}
+              {i === 2 && !document.toc && <ArticleDecisionVisual path={`/hub/${slug}/${document.slug}`} />}
               {(deferredShopping ? i === bodyBlocks.length - 1 : i === 1 && bodyBlocks.length >= 4) && <AffiliatePanel placement={placement} fallback={affiliateSlots} title="관련 상품 가격·옵션 비교" position="middle" />}
             </section>
           ))}
@@ -229,7 +240,7 @@ export default async function HubDocPage(
         {/* FAQ — 본문 뒤, 근거 앞. 질문 그대로 검색해 들어온 사람에게는 이 자리가 본문이다.
             <details>로 두면 접힌 답이 크롤러에 보이지 않을 수 있어 항상 펼쳐진 마크업으로 둔다. */}
         {faq.length > 0 && (
-          <section style={{ marginTop: 30 }}>
+          <section id="sec-faq" style={{ marginTop: 30, scrollMarginTop: 80 }}>
             <h2 style={{ margin: '0 0 12px', font: '800 17px/1.4 Pretendard', borderBottom: '2px solid var(--ink)', paddingBottom: 7 }}>
               {FAQ_HEADING}
             </h2>
@@ -244,14 +255,12 @@ export default async function HubDocPage(
           </section>
         )}
 
+        {document.relatedGuides?.length ? <RelatedGuides items={document.relatedGuides} /> : null}
+
         {document.tags?.length ? <nav aria-label="글 관련 키워드" style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:24}}>{document.tags.map(tag => <span key={tag} style={{font:'500 12px/1.6 Pretendard',padding:'5px 9px',background:'#edf2eb',borderRadius:12}}>#{tag}</span>)}</nav> : null}
 
-        {document.sourceNote && (
-          <div style={{ marginTop: 28, borderLeft: '3px solid var(--hot)', background: 'var(--paper2)', padding: '12px 15px' }}>
-            <div style={{ font: '700 11px/1 Pretendard', color: 'var(--hot)', marginBottom: 6 }}>근거와 확인처</div>
-            <SourceNote text={document.sourceNote} />
-          </div>
-        )}
+        {/* 2026-11-30(사용자 지적): 글 끝 «근거와 확인처» 칸을 두지 않는다. 출처는 숫자 문장 안 기관명·판단표 아래 한 줄로만.
+            sourceNote 데이터는 남겨 두되 화면에 그리지 않는다(사블_품질기준_공통.md «근거 칸 문구 규칙»). */}
 
         {choices ? <QuickChoice guide={choices} summary /> : !deferredShopping && <AffiliatePanel placement={placement} fallback={affiliateSlots} />}
 

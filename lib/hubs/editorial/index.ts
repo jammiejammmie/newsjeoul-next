@@ -12,6 +12,7 @@ import { ENERGY_VOUCHER_20261026 } from './energy-voucher-20261026'
 import { HOT_ELECTRONICS_20261026 } from './hot-electronics-20261026'
 import { REFRESH_20261026 } from './refresh-20261026'
 import { PRACTICAL_GUIDES } from './practical-guides'
+import { BOILER_AWAY_20261130 } from './boiler-away-20261130'
 import type { MetadataRoute } from 'next'
 import type { HubDocument } from '../index'
 import type { HubAffiliateSlot } from '../types'
@@ -41,7 +42,7 @@ for (const [hub, docs] of Object.entries(PRACTICAL_GUIDES)) {
   EDITORIAL_DOCUMENTS[hub] = [...(EDITORIAL_DOCUMENTS[hub] ?? []), ...docs]
 }
 
-for (const [hub, docs] of [...Object.entries(REFRESH_20261026), ...Object.entries(HOT_ELECTRONICS_20261026), ...Object.entries(ENERGY_VOUCHER_20261026), ...Object.entries(BUDS_RECOVERY_20261026), ...Object.entries(FLIP_WIDGET_20261026), ...Object.entries(HUMIDIFIER_20261027), ...Object.entries(HUMIDIFIER_PURIFIER_20261027), ...Object.entries(HUMIDIFIER_CONDENSATION_20261027), ...Object.entries(CARBON_MAT_20261027), ...Object.entries(LG_GRAM_DISPLAY_20261027), ...Object.entries(FOLD8_CHARGING_20261027), ...Object.entries(FLIP8_FILM_20261027), ...Object.entries(ROBOT_VACUUM_PARTS_20261027)]) {
+for (const [hub, docs] of [...Object.entries(REFRESH_20261026), ...Object.entries(HOT_ELECTRONICS_20261026), ...Object.entries(ENERGY_VOUCHER_20261026), ...Object.entries(BUDS_RECOVERY_20261026), ...Object.entries(FLIP_WIDGET_20261026), ...Object.entries(HUMIDIFIER_20261027), ...Object.entries(HUMIDIFIER_PURIFIER_20261027), ...Object.entries(HUMIDIFIER_CONDENSATION_20261027), ...Object.entries(CARBON_MAT_20261027), ...Object.entries(LG_GRAM_DISPLAY_20261027), ...Object.entries(FOLD8_CHARGING_20261027), ...Object.entries(FLIP8_FILM_20261027), ...Object.entries(ROBOT_VACUUM_PARTS_20261027), ...Object.entries(BOILER_AWAY_20261130)]) {
   const merged = new Map((EDITORIAL_DOCUMENTS[hub] ?? []).map(doc => [doc.slug, doc]))
   for (const doc of docs) merged.set(doc.slug, doc)
   EDITORIAL_DOCUMENTS[hub] = [...merged.values()]

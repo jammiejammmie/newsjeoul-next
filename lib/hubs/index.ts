@@ -1,4 +1,5 @@
-import { mergeEditorialDocuments } from './editorial'
+import { mergeEditorialDocuments, EDITORIAL_DOCUMENTS } from './editorial'
+import { lintAffiliateWeb } from './affiliate-web'
 import { createClient } from '@supabase/supabase-js'
 import type { HubAffiliateSlot, HubConfig } from './types'
 import { galaxyZFold8 } from './galaxy-z-fold8'
@@ -20,6 +21,7 @@ import { melonStreaming } from './melon-streaming'
 import { energyVoucher } from './energy-voucher'
 import { humidifier } from './humidifier'
 import { carbonHeatedMat } from './carbon-heated-mat'
+import { winterHeating } from './winter-heating'
 
 export type * from './types'
 
@@ -39,9 +41,18 @@ const HUBS: HubConfig[] = [
   galaxyBook5Pro, lgGram2026, robotVacuum2026, youthSavingsAccount,
   // 2026-08-12 — 음악 스트리밍(첫 구독 서비스 허브)
   melonStreaming, energyVoucher, humidifier, carbonHeatedMat,
+  // 2026-11-30 — 겨울 난방(보일러 외출모드 기준 글, 생활 가이드라 제휴 허용 · DEC-042)
+  winterHeating,
 ]
 
 export const ALL_HUBS = HUBS
+
+// 수익 동선 규칙(DEC-042)을 어긴 편집 글이 있으면 빌드를 멈춘다(lib/hubs/affiliate-web.ts).
+{
+  const known = new Set(HUBS.flatMap((h) => (h.affiliate.allowed ? h.affiliate.slots.map((s) => s.slot) : [])))
+  const problems = Object.entries(EDITORIAL_DOCUMENTS).flatMap(([hub, docs]) => docs.flatMap((d) => lintAffiliateWeb(`/hub/${hub}/${d.slug}`, d, known)))
+  if (problems.length) throw new Error('가이드 수익 동선 규칙 위반:' + String.fromCharCode(10) + problems.join(String.fromCharCode(10)))
+}
 export const HUB_SLUGS = HUBS.map((h) => h.slug)
 
 export function getHubConfig(slug: string): HubConfig | null {
@@ -90,6 +101,23 @@ export async function getDbHubSlugs(): Promise<string[]> {
   }
 }
 
+// 가이드 글 수익 동선(DEC-042 «거미줄»): 링크마다 «왜 눌러야 하나» 1~2문장 → 바로 아래 상품 카드.
+// 상황별 추천표 칸은 같은 글 안의 카드(#p-{slot})로 잇는다 — 같은 제휴 주소를 두 번 박지 않는다.
+// 규칙 검사는 lib/hubs/affiliate-web.ts(빌드 때 실패) 한 곳.
+export type HubInlineProduct = { slot: string; why: string }
+export type HubPickRow = { situation: string; pick: string; slot?: string }
+export type HubDocBlock = {
+  heading: string
+  content: string
+  products?: HubInlineProduct[]
+  pickTable?: { caption: string; rows: HubPickRow[] }
+  /** 사실·구매평 분석 표(첫 칸이 행 제목). 링크는 넣지 않는다. */
+  table?: { caption: string; head: string[]; rows: string[][] }
+  /** 우리가 만든 도표·구매평 인용 카드 그림(AI 사진 흉내 금지). */
+  figures?: { src: string; alt: string; caption?: string; width: number; height: number }[]
+}
+export type HubRelatedGuide = { title: string; href: string; why: string }
+
 export type HubDocument = {
   tags?: string[]
   affiliateSlotIds?: string[]
@@ -97,8 +125,14 @@ export type HubDocument = {
   format: string
   title: string
   lead: string | null
-  blocks: { heading: string; content: string }[]
+  blocks: HubDocBlock[]
   sourceNote: string | null
+  /** 글 끝 «함께 보면 좋은 가이드» 3~5개(DEC-042). 이유 한 줄 필수. */
+  relatedGuides?: HubRelatedGuide[]
+  /** true 면 맨 위에 요약 카드 + 목차(앵커)를 둔다(긴 기준 글용). */
+  toc?: boolean
+  /** 제목 바로 아래 첫 사진(레퍼런스 상위 글처럼 첫 화면에 실물). */
+  hero?: { src: string; alt: string; caption?: string; width: number; height: number }
   generatedBy: string
   updatedAt: string
 }
