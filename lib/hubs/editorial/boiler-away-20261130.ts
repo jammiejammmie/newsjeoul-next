@@ -14,7 +14,7 @@ export const BOILER_AWAY_20261130: Record<string, HubDocument[]> = {
     affiliateSlotIds: [],
     toc: true,
     tags: ['보일러외출모드', '보일러외출모드가스비', '보일러외출모드온도', '보일러외출모드온수', '보일러외출모드동파', '외출모드예약모드차이', '장기간외출시보일러', '지역난방외출모드', '외풍차단', '외풍차단비닐후기', '난방비절약방법', '겨울난방'],
-    sourceNote: '2026년 11월 30일 확인. 제조사·공공기관 안내와 언론 보도, 쇼핑몰 구매평 408건을 편집부가 모아 정리했습니다. 직접 써 본 후기가 아니라 실제 구매자 후기를 분석한 글입니다.\n정책브리핑 「알쏭달쏭 난방비 절약법 Q&A」(2017-12-06): https://www.korea.kr/news/policyNewsView.do?newsId=148845570\n세계일보 「실내 vs 온돌난방은 단열 등 고려해야…지역난방, 장기간 안써도 켜 놔야」(2025-12-01, 경동나비엔·한국지역난방공사·한국에너지공단 인용): https://www.segye.com/newsView/20251201501679\n이투데이 「귀뚜라미, 한파 대응 난방 전략 공개」(2026-01-21): https://www.etoday.co.kr/news/view/2547648\n린나이 공식 블로그 「보일러 외출모드 vs 전원 끄기」(2026-11-12): https://blog.naver.com/rinnaikorea_official/224472955637\n서울시 기후환경본부 보일러 카드뉴스(수정 2026-10-23): https://news.seoul.go.kr/env/archives/571253\n모델별 외출·예약 설명서 찾는 곳: 귀뚜라미 http://www.kiturami.co.kr · 경동나비엔 https://www.kdnavien.co.kr · 린나이 https://www.rinnai.co.kr · 대성쎌틱 https://www.daesung.co.kr\n독자 질문 분석: 네이버 지식iN·카페 검색 결과에 노출된 질문 20건(2026-11-30 확인, 개인 식별 정보 제외).\n구매평 분석: 다나와 상품의견 — 창문 단열 에어캡(에이스 단열뽁뽁이 10m) 200건, 방풍비닐 커튼(다샵 창문·현관 방풍비닐·EVA 방풍비닐) 208건, 2026-11-30 수집. 작성자 정보는 저장하지 않았고 인용은 20자 이내.',
+    sourceNote: null,
     relatedGuides: [
       { title: '2026 에너지바우처 동절기 신청, 대상·금액·잔액조회', href: '/hub/energy-voucher/winter-application-balance-2026', why: '난방비를 지원받을 수 있는지, 받았다면 잔액이 얼마인지 먼저 확인할 때' },
       { title: '탄소매트 고르는 법: 최고온도·예열·세탁·전기료', href: '/hub/carbon-heated-mat/buying-temperature-wash-cost', why: '보일러 온도를 올리지 않고 잠자리만 데우는 매트를 고를 때' },

@@ -9,7 +9,6 @@ import { InlineProducts, PickTable, RelatedGuides, DataTable, BlockFigures, Toc 
 import AffiliateFrame from '@/components/editorial/AffiliateFrame'
 import ArticleText from '@/components/editorial/ArticleText'
 import { searchEntryPlacement } from '@/lib/affiliate-placements'
-import SourceNote from '@/components/editorial/SourceNote'
 import { editorialSlots } from '@/lib/hubs/editorial'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -257,12 +256,8 @@ export default async function HubDocPage(
 
         {document.tags?.length ? <nav aria-label="글 관련 키워드" style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:24}}>{document.tags.map(tag => <span key={tag} style={{font:'500 12px/1.6 Pretendard',padding:'5px 9px',background:'#edf2eb',borderRadius:12}}>#{tag}</span>)}</nav> : null}
 
-        {document.sourceNote && (
-          <div style={{ marginTop: 28, borderLeft: '3px solid var(--hot)', background: 'var(--paper2)', padding: '12px 15px' }}>
-            <div style={{ font: '700 11px/1 Pretendard', color: 'var(--hot)', marginBottom: 6 }}>근거와 확인처</div>
-            <SourceNote text={document.sourceNote} />
-          </div>
-        )}
+        {/* 2026-11-30(사용자 지적): 글 끝 «근거와 확인처» 칸을 두지 않는다. 출처는 숫자 문장 안 기관명·판단표 아래 한 줄로만.
+            sourceNote 데이터는 남겨 두되 화면에 그리지 않는다(사블_품질기준_공통.md «근거 칸 문구 규칙»). */}
 
         {choices ? <QuickChoice guide={choices} summary /> : !deferredShopping && <AffiliatePanel placement={placement} fallback={affiliateSlots} />}
 
