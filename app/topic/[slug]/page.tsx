@@ -11,6 +11,8 @@ import { generateArticleSchema } from '@/lib/schema/article'
 import { generateBreadcrumbSchema } from '@/lib/schema/breadcrumb'
 import { generateFaqSchema } from '@/lib/schema/faq'
 import ReadTracker from '@/components/ReadTracker'
+import { stripPersonaSentences } from '@/lib/editorial/strip-persona'
+import { EDITORIAL_NAME } from '@/lib/site-info'
 
 const TYPE_LABEL: Record<string, string> = {
   company: '기업', person: '인물', organization: '기관', country: '국가',
@@ -64,13 +66,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const draft = topic.ai_context?.draft
   const title = `${topic.name} — 뉴스저울`
-  const desc = draft?.lead || topic.summary || topic.description || `${topic.name}에 대한 지금까지의 흐름을 정리했습니다.`
+  const desc = stripPersonaSentences(draft?.lead) || topic.summary || topic.description || `${topic.name}에 대한 지금까지의 흐름을 정리했습니다.`
 
   return {
     title,
     description: desc,
     alternates: { canonical: `${BASE}/topic/${topic.slug}` },
-    openGraph: { title: topic.name, description: desc, url: `${BASE}/topic/${topic.slug}`, images: [{ url: `${BASE}/og?type=topic&title=${encodeURIComponent(topic.name)}`, width: 1200, height: 630 }] },
+    openGraph: { type: 'article', title: topic.name, description: desc, url: `${BASE}/topic/${topic.slug}`, images: [{ url: `${BASE}/og?type=topic&title=${encodeURIComponent(topic.name)}`, width: 1200, height: 630 }] },
     twitter: { card: 'summary_large_image', title: topic.name, description: desc },
   }
 }
@@ -91,13 +93,24 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   // Editorial Engine이 이미 장문을 발행했으면(editorial_status='published') 그 결과물을 그대로
   // 보여준다 — Topic 화면을 위해 Editorial Engine을 만든 게 아니라 그 반대(PM 지시, 2026-07-11).
   // 아직 발행 전(pending/planned/degraded)이면 기존 요약 기반 폴백을 그대로 쓴다.
-  const draft = topic.editorial_status === 'published' ? topic.ai_context?.draft : null
+  const rawDraft = topic.editorial_status === 'published' ? topic.ai_context?.draft : null
+  // 2026-11-30: 가상 필자 1인칭 문장 제거(lib/editorial/strip-persona.ts). 운영 데이터는 그대로 두고 화면에서만 뺀다.
+  const draft = rawDraft ? {
+    ...rawDraft,
+    lead: stripPersonaSentences(rawDraft.lead),
+    blocks: (rawDraft.blocks || []).map((b: any) => ({ ...b, content: stripPersonaSentences(b.content) })).filter((b: any) => b.content),
+    perspective_markers: (rawDraft.perspective_markers || []).map((m: any) => ({ ...m, claim: stripPersonaSentences(m.claim), basis: stripPersonaSentences(m.basis) })),
+    closing_door: rawDraft.closing_door ? { wider: stripPersonaSentences(rawDraft.closing_door.wider), deeper: stripPersonaSentences(rawDraft.closing_door.deeper) } : rawDraft.closing_door,
+  } : null
+  // 원문 출처 — 대표 기사 링크가 있는 보도만, 같은 주소는 한 번만.
+  const sourceLinks = Array.from(new Map(
+    stories.filter((s: any) => s.rep?.url).map((s: any) => [s.rep.url, { title: s.title, url: s.rep.url, outlet: s.rep.source_name, date: s.published_at }])
+  ).values()).slice(0, 8) as { title: string; url: string; outlet?: string; date?: string }[]
   const plan = topic.ai_context?.plan
   const weight = Math.round(topic.importance_score ?? 0)
   // "몇 g" 실제 산정 근거(PM 지시 2026-07-17) — update-topic-weight-background.js가 채운 값.
   // 아직 한 번도 계산 전이면(weight 필드 없음) 근거 없이 숫자만 있던 기존 상태이므로 이유를 숨긴다.
   const weightInfo = topic.ai_context?.weight
-  const editorsAssigned = plan?.editors_assigned || []
   const displayKeywords = draft?.display_keywords || []
   // Expansion Engine(PM 지시 2026-07-19) — 이 Topic에서 파생된 다른 앵글 글들(가이드/비교/배경/FAQ 등)
   const expansionDrafts = topic.ai_context?.expansion_drafts || []
@@ -166,11 +179,10 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
         <h1 style={{ fontSize: 'clamp(26px,4vw,42px)', fontWeight: 800, lineHeight: 1.28, letterSpacing: '-0.015em', color: 'var(--text)', marginBottom: 22 }}>
           {topic.name}
         </h1>
-        {editorsAssigned.length > 0 && (
-          <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 14 }}>
-            {editorsAssigned.map((e: any) => `${e.name} 에디터(${e.perspective})`).join(' · ')}가 정리했습니다
-          </div>
-        )}
+        {/* 2026-11-30: 가상 에디터 이름 대신 실제 발행 명의와 작성 방식을 밝힌다(소개 쪽 편집 원칙). */}
+        <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 14 }}>
+          {EDITORIAL_NAME} · 국내 보도 {stories.length}건을 AI가 정리 · <Link href="/about" style={{ color: 'var(--muted)' }}>작성 방식</Link>
+        </div>
         <p style={{ fontSize: 18, fontWeight: 500, color: 'var(--text)', lineHeight: 1.9 }}>
           {renderWithLeadEmphasis(draft?.lead || topic.summary || topic.description || '')}
         </p>
@@ -343,6 +355,23 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
       )}
 
       <AffiliatePanel placement={searchEntryPlacement(`/topic/${topic.slug}`)} />
+
+      {/* 원문 출처 — 2026-11-30: 근거가 된 언론 보도 원문으로 바로 가는 링크(GEO 감사 «출처 링크 0» 후속) */}
+      {sourceLinks.length > 0 && (
+        <section style={{ marginBottom: 28 }}>
+          <h2 style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 12 }}>원문 출처</h2>
+          <ol style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {sourceLinks.map((src) => (
+              <li key={src.url} style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--text2)' }}>
+                <a href={src.url} target="_blank" rel="noopener nofollow" style={{ color: 'var(--link)' }}>{src.title}</a>
+                {(src.outlet || src.date) && (
+                  <span style={{ color: 'var(--muted)' }}> — {[src.outlet, src.date ? new Date(src.date).toLocaleDateString('ko-KR') : null].filter(Boolean).join(' · ')}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       {/* 근거 기사 — 항상 노출, 기본 접힘 */}
       {stories.length > 0 && (

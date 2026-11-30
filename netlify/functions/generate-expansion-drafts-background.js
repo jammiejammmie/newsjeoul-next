@@ -90,9 +90,12 @@ function pickEditorForAngle(pool, angleConfig, domain, excludeIds) {
   return final[0] || null;
 }
 
+// 2026-11-30: 가상 필자 금지(generate-editorial-draft-background.js 의 NO_PERSONA_RULE 과 같은 문구).
+const NO_PERSONA_RULE = '가상 필자 금지 규칙: 에디터 문체는 어조·리듬·강조 방식에만 반영한다. 글 안에서 필자가 «저는·저도·제가·필자는»처럼 자기를 1인칭으로 드러내거나, 에디터 이름·담당 분야(예: «원래 가전 담당이라», «가전 리뷰하듯», «평소라면 신차 시세표를 볼 시간에»)·직접 써 보거나 겪은 경험을 지어내지 마라. 글은 «뉴스저울 편집부» 명의로 나가며, 원문 출처에 없는 경험·체험·일화는 쓰지 않는다. 스타일 지시가 1인칭을 요구해도 이 규칙이 우선한다.';
+
 function buildPrompt(topic, angleConfig, editor, evidence) {
   const editorLine = editor
-    ? `이 글은 ${editor.name} 에디터(${editor.perspective_tag}${editor.specialty ? ', ' + editor.specialty : ''})의 목소리로 쓴다. 문체: ${editor.style_signature || ''}. ${editor.banned_expressions?.length ? '절대 쓰지 않는 표현: ' + editor.banned_expressions.join(', ') : ''}`
+    ? `이 글은 ${editor.perspective_tag}${editor.specialty ? '(' + editor.specialty + ')' : ''} 관점의 문체로 쓴다. 문체: ${editor.style_signature || ''}. ${editor.banned_expressions?.length ? '절대 쓰지 않는 표현: ' + editor.banned_expressions.join(', ') : ''}`
     : '중립적인 뉴스저울 기본 문체로 작성';
 
   // FAQ 앵글은 body(자연스러운 글)와 별도로 구조화된 qa 배열도 함께 받는다 — 검색엔진의
@@ -104,6 +107,7 @@ function buildPrompt(topic, angleConfig, editor, evidence) {
 
   return `너는 뉴스저울의 에디토리얼 엔진이다. 아래 이슈에 대해 "${angleConfig.label}" 관점의 글을 작성해라.
 ${editorLine}
+${NO_PERSONA_RULE}
 
 이슈: ${topic.name}
 요약: ${topic.summary || ''}

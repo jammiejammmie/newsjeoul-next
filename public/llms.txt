@@ -1,0 +1,37 @@
+# 뉴스저울 (Newsjeoul)
+
+> 공식 자료와 국내 언론 보도를 바탕으로 생활·디지털 선택을 돕는 가이드와 이슈 정리를 싣는 한국어 온라인 매체. 모든 글은 «뉴스저울 편집부» 명의이며 AI 도구의 도움을 받아 작성한다. 일부 글에는 쿠팡 파트너스 제휴 링크가 있고, 그 자리에 표시한다.
+
+## 매체 정보
+- [소개와 편집 원칙](https://newsjeoul.co.kr/about): 무엇을 싣는지, 글을 어떻게 만드는지, 지키는 원칙과 제휴 표시
+- [연락처](https://newsjeoul.co.kr/contact)
+- [개인정보처리방침](https://newsjeoul.co.kr/privacy)
+- [이용약관](https://newsjeoul.co.kr/terms)
+
+## 생활·디지털 가이드
+- [에너지바우처](https://newsjeoul.co.kr/hub/energy-voucher): 신청 대상·잔액·사용처
+- [청년 월세 지원](https://newsjeoul.co.kr/hub/youth-monthly-rent): 자격 조건과 신청 절차
+- [청년 적금](https://newsjeoul.co.kr/hub/youth-savings-account)
+- [전기차 보조금](https://newsjeoul.co.kr/hub/ev-subsidy)
+- [가습기](https://newsjeoul.co.kr/hub/humidifier): 방식별 차이·세척·전기요금
+- [탄소 매트](https://newsjeoul.co.kr/hub/carbon-heated-mat)
+- [로봇청소기 2026](https://newsjeoul.co.kr/hub/robot-vacuum-2026)
+- [갤럭시 Z 폴드8](https://newsjeoul.co.kr/hub/galaxy-z-fold8)
+- [갤럭시 Z 플립8](https://newsjeoul.co.kr/hub/galaxy-z-flip8)
+- [갤럭시 S25 울트라](https://newsjeoul.co.kr/hub/galaxy-s25-ultra)
+- [갤럭시 버즈4](https://newsjeoul.co.kr/hub/galaxy-buds4)
+- [갤럭시 북5 프로](https://newsjeoul.co.kr/hub/galaxy-book5-pro)
+- [아이폰 17 프로](https://newsjeoul.co.kr/hub/iphone-17-pro)
+- [LG 그램 2026](https://newsjeoul.co.kr/hub/lg-gram-2026)
+- [멜론 스트리밍](https://newsjeoul.co.kr/hub/melon-streaming)
+- [엑셀](https://newsjeoul.co.kr/hub/excel)
+- [아우디 Q9](https://newsjeoul.co.kr/hub/audi-q9)
+
+## 도구
+- [전기차 보조금 계산기](https://newsjeoul.co.kr/tools/ev-subsidy)
+
+## 이슈 정리
+- [전체 이슈](https://newsjeoul.co.kr/topic): 국내 언론 보도를 묶어 AI가 정리한 이슈별 글. 각 글에 원문 기사 링크가 있다.
+
+## Optional
+- [사이트맵](https://newsjeoul.co.kr/sitemap.xml)

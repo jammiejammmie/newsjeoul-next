@@ -345,3 +345,10 @@ LG 공식 포트 비교표와 직결/독 비용 자체 도식을 본문 문단 �
 
 ## DEC-036 — 창문 결로와 가습기 교체 질문 (2026-10-27)
 출처: 최신 사용자 반복 발행·간격·공식 검증 위임. 디자인팀 제안: 해당 없음. 개발팀 제안: 기존 도식·원고 경로 재사용. PM 최종 결정: 위임 범위에서 결로 원인 단정 없이 점검·구매 판단 원고 준비. 물통 용량 후보는 기존 글과 겹쳐 보류. 새 원고는 20:02:30 이후에만 운영 공개 가능하며 이번에는 ready, 예약 아님. docs/runs/2026-10-27-1858-ready.json 참조.
+
+## DEC-037 — 운영 정보 쪽 신설·가상 필자 표기 중단·얇은 entity 색인 제외 (2026-11-30)
+출처: 사용자 «지적된 것 바로 고치기» 승인(배포 포함), 근거 D:/04_조사/뉴스저울_GEO/GEO-AUDIT-REPORT.md(종합 41/100). 디자인팀 제안: 해당 없음. 개발팀 제안: 감사 «즉시·높음» 항목 일괄 수정. PM 최종 결정: 사용자 승인 범위.
+- /about(편집 원칙)·/privacy·/terms·/contact 신설, 바닥글·사이트맵 연결. 내용은 코드로 확인한 사실만(분석·광고 스크립트 없음, Netlify·Supabase·Google Fonts·쿠팡 파트너스). 공개 연락 수단은 미정 — lib/site-info.ts PUBLIC_CONTACT 한 곳.
+- /entity: 설명+분석 300자 이상·연결 이슈 3개 이상만 색인(lib/seo/entity-index.ts, 페이지 robots·사이트맵 같은 함수). 2026-11-30 실측 통과 0개 → 전부 noindex·사이트맵 제외(삭제 아님).
+- /topic: «○○ 에디터가 정리했습니다» 표기를 «뉴스저울 편집부 · 보도 N건을 AI가 정리»로 바꿈. Persona Registry(문체 다양화)는 유지하되 생성 지시문에 가상 필자 1인칭·지어낸 경험 금지(NO_PERSONA_RULE). 기존 발행분은 운영 DB를 고치지 않고 화면에서 해당 문장만 제거(lib/editorial/strip-persona.ts — 실측 1,000토픽 5,170문단 중 73문단 해당 → 0). 대표 기사 원문 링크를 «원문 출처»로 표시.
+- 스키마: NewsArticle author=편집부 Organization·publisher(정사각 로고 /logo-512.png)·image, entity product→Thing(아파트=Product 오분류), Organization alternateName·description·sameAs(실재 확인 계정만). public/llms.txt 추가.

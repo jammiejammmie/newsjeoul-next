@@ -3,6 +3,7 @@ import './globals.css'
 import './local-font.css'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
+import { PUBLISHER_SCHEMA, SITE_DESCRIPTION, SAME_AS, SITE_URL } from '@/lib/site-info'
 
 const TAGLINE = '뉴스저울 — 알고 고르면, 달라집니다'
 const DESC = '고장 해결부터 수리·교체 비교까지. 공식 자료로 확인하고 필요한 선택을 돕는 생활·디지털 가이드.'
@@ -30,12 +31,13 @@ export const metadata: Metadata = {
 // 사이트 전체 1회성 스키마(Organization/WebSite+SearchAction) — 페이지별 NewsArticle/BreadcrumbList
 // 등(lib/schema/*)과 별개로, 검색엔진이 "이 사이트 자체가 무엇인지" 이해하는 최상위 신호.
 // PM 지시(2026-07-22 "Schema.org 강화") — 기존엔 페이지별 스키마만 있고 사이트 단위 스키마가 없었음.
+// 2026-11-30: GEO 감사 후속 — 정사각 로고·alternateName·description·sameAs(실재 계정만)·소개 쪽.
 const ORGANIZATION_SCHEMA = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: '뉴스저울',
-  url: 'https://newsjeoul.co.kr',
-  logo: 'https://newsjeoul.co.kr/og?type=weight&title=%EB%89%B4%EC%8A%A4%EC%A0%80%EC%9A%B8',
+  ...PUBLISHER_SCHEMA,
+  description: SITE_DESCRIPTION,
+  sameAs: SAME_AS,
+  publishingPrinciples: `${SITE_URL}/about`,
 }
 const WEBSITE_SCHEMA = {
   '@context': 'https://schema.org',

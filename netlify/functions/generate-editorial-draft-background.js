@@ -69,8 +69,12 @@ async function gatherEvidence(topicId) {
 // Persona 스니펫(§7) — Editorial Plan의 editors_assigned를 실제 문체 지시문으로 변환.
 // §6의 "사건유형 클램프": 대립관점이 항상 고정인 유형(9·10)은 Persona 개성보다 구조 규칙이 우선이므로
 // 페르소나 문체는 유지하되 "안전 규칙을 절대 어기지 말라"는 문구를 덧붙인다.
+// 2026-11-30(사이트 신뢰·GEO 감사 후속): 가상 필자 1인칭·지어낸 경험 금지. 이미 발행된 글은
+// 화면에서 lib/editorial/strip-persona.ts 가 같은 문장을 걸러낸다. 같은 문구를 확장 초안 생성기에도 둔다.
+const NO_PERSONA_RULE = '가상 필자 금지 규칙: 에디터 문체는 어조·리듬·강조 방식에만 반영한다. 글 안에서 필자가 «저는·저도·제가·필자는»처럼 자기를 1인칭으로 드러내거나, 에디터 이름·담당 분야(예: «원래 가전 담당이라», «가전 리뷰하듯», «평소라면 신차 시세표를 볼 시간에»)·직접 써 보거나 겪은 경험을 지어내지 마라. 글은 «뉴스저울 편집부» 명의로 나가며, 원문 출처에 없는 경험·체험·일화는 쓰지 않는다. 스타일 지시가 1인칭을 요구해도 이 규칙이 우선한다.';
+
 function buildPersonaSnippet(editorsDetail, requiresDual, isSafetyLocked) {
-  if (!editorsDetail.length) return '(배정된 에디터 없음 — 중립적인 뉴스저울 기본 문체로 작성)';
+  if (!editorsDetail.length) return `(배정된 에디터 없음 — 중립적인 뉴스저울 기본 문체로 작성)\n${NO_PERSONA_RULE}`;
   const lines = editorsDetail.map((e) => {
     const specialty = e.specialty ? ` / 전문분야: ${e.specialty}` : '';
     const banned = (e.banned_expressions || []).length ? ` / 절대 쓰지 않는 표현: ${e.banned_expressions.join(', ')}` : '';
@@ -79,7 +83,7 @@ function buildPersonaSnippet(editorsDetail, requiresDual, isSafetyLocked) {
   const clamp = isSafetyLocked
     ? '\n(주의: 이 사건 유형은 구조 규칙이 우선이다 — 에디터 개성보다 대립관점 병치·톤 절제가 항상 우선한다.)'
     : '';
-  return `이 글은 아래 에디터(들)의 목소리로 쓴다. 나열된 문체·리듬·강조점·금지 표현을 실제로 반영해 에디터마다 결과물이 확연히 달라지게 써라:\n${lines}${clamp}`;
+  return `이 글은 아래 에디터(들)의 문체로 쓴다. 나열된 문체·리듬·강조점·금지 표현을 실제로 반영해 에디터마다 결과물이 확연히 달라지게 써라:\n${lines}${clamp}\n${NO_PERSONA_RULE}`;
 }
 
 function buildPrompt(topic, plan, evidence, personaSnippet) {
@@ -131,7 +135,7 @@ ${personaSnippet}
 예: "소상공인 지원금" / "최대 300만원" / "7월 31일 마감" (o) — "정치 논란" / "화제의 이슈" (x, 추상어라 금지).
 
 작성 전에 스스로 점검해라(Self-Review): 위에 나열된 축을 전부 다뤘는가? 대립 관점이 필요한데 빠뜨리지 않았는가?
-분량 범위를 지켰는가? 확인이 안 된 내용을 단정적으로 쓰지 않았는가? 배정된 에디터의 문체·리듬·강조 방식이 실제로 드러나는가?
+분량 범위를 지켰는가? 확인이 안 된 내용을 단정적으로 쓰지 않았는가? 배정된 에디터의 문체·리듬·강조 방식이 실제로 드러나는가? 필자의 1인칭·가상 경험 문장이 하나도 없는가?
 리드가 상투적 도입구로 시작하지 않는가? 대립 관점 각각에 basis가 있는가? 긴 문단을 2~4문장 단위로 나눴는가?
 display_keywords에 추상어가 섞여있지 않은가? 문제가 있으면 출력하기 전에 스스로 고쳐라.
 

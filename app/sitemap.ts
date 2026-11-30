@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js'
 import { ROUTABLE_CONTENT_TYPES } from '@/lib/content-types'
 import { ALL_HUBS } from '@/lib/hubs'
 import { TOOL_ROUTES } from '@/lib/tools'
+import { filterIndexableEntities } from '@/lib/seo/entity-index'
 
 export const revalidate = 1800  // 30분마다 재생성 (pipeline이 3시간 주기이므로 충분)
 
@@ -23,6 +24,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/discoveries`, lastModified: '2026-10-27T00:55:30+09:00', changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/`,      changeFrequency: 'daily', priority: 1.0 },
     { url: `${BASE_URL}/topic`, changeFrequency: 'daily', priority: 0.9 },
+    // 2026-11-30: 운영 정보 쪽(소개·편집 원칙·연락처·개인정보처리방침·약관)
+    ...['about', 'contact', 'privacy', 'terms'].map((p) => ({
+      url: `${BASE_URL}/${p}`,
+      lastModified: '2026-11-30T00:00:00+09:00',
+      changeFrequency: 'yearly' as const,
+      priority: 0.3,
+    })),
     ...TOOL_ROUTES.map((t) => ({
       url: `${BASE_URL}/tools/${t.slug}`,
       changeFrequency: t.changeFrequency,
@@ -79,7 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )
     const [{ data: topics }, { data: entities }] = await Promise.all([
       supabase.from('topics').select('slug, category, updated_at, ai_context').eq('status', 'active').order('updated_at', { ascending: false }).limit(1000),
-      supabase.from('entities').select('slug, updated_at').eq('status', 'active').order('updated_at', { ascending: false }).limit(1000),
+      supabase.from('entities').select('id, slug, updated_at, description, ai_analysis').eq('status', 'active').order('updated_at', { ascending: false }).limit(1000),
     ])
 
     const categoryRoutes: MetadataRoute.Sitemap = [...new Set((topics || []).map((t: any) => t.category).filter(Boolean))]
@@ -116,7 +124,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // slug가 한글인 entity가 많다. <loc>은 인코딩된 URL이어야 하므로(sitemap 프로토콜)
     // 여기서 인코딩한다 — 페이지의 canonical도 같은 형태로 맞춰뒀다(2026-08-10).
-    const entityRoutes: MetadataRoute.Sitemap = (entities || []).map((e: any) => ({
+    // 2026-11-30: 얇은 entity 는 사이트맵에서 뺀다(페이지 robots noindex 와 같은 기준 — lib/seo/entity-index.ts).
+    const indexableEntities = await filterIndexableEntities((entities || []) as any[])
+    const entityRoutes: MetadataRoute.Sitemap = indexableEntities.map((e: any) => ({
       url: `${BASE_URL}/entity/${encodeURIComponent(e.slug)}`,
       lastModified: e.updated_at ? new Date(e.updated_at) : new Date(),
       changeFrequency: 'weekly',

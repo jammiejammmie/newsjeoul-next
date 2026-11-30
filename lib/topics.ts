@@ -435,7 +435,8 @@ export async function getTopicStories(topicId: string, limit = 20) {
     .from('topic_stories')
     // 2026-08-17: silence_score 제거(buzz_score 전환). 컬럼을 실제로 드롭하면 select에 이름이
     // 남아 있는 것만으로 PostgREST가 400을 반환하므로, 소비하지 않는 컬럼은 여기서도 반드시 뺀다.
-    .select('relevance_score, stories(id, title, controversy_score, created_at, published_at)')
+    .select('relevance_score, stories(id, title, controversy_score, created_at, published_at, rep:articles!stories_representative_article_id_fkey(url, source_name))')
+    // 2026-11-30: 대표 기사 원문 링크(rep.url·source_name)를 함께 가져와 이슈 글에 출처로 표시한다(GEO 감사 «출처 링크 0»).
     .eq('topic_id', topicId)
     .order('relevance_score', { ascending: false })
     .limit(limit)

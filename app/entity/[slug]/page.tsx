@@ -7,6 +7,7 @@ import { entityIcon } from '@/lib/icons'
 import SignatureCard from '@/components/SignatureCard'
 import { generateEntitySchema } from '@/lib/schema/article'
 import { generateBreadcrumbSchema } from '@/lib/schema/breadcrumb'
+import { filterIndexableEntities } from '@/lib/seo/entity-index'
 
 export const dynamic = 'force-dynamic'
 
@@ -65,11 +66,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // canonical·OG는 인코딩된 형태로 낸다 — 한글이 그대로 들어간 URL은 크롤러·XML에서
   // 표기가 갈려 같은 페이지가 두 주소로 보일 수 있다.
   const canonicalUrl = `${BASE}/entity/${encodeURIComponent(entity.slug)}`
+  // 2026-11-30: 얇은 쪽은 색인 제외(링크는 따라가게 둔다). 기준은 lib/seo/entity-index.ts 한 곳.
+  const indexable = (await filterIndexableEntities([entity])).length > 0
 
   return {
     title,
     description: desc,
     alternates: { canonical: canonicalUrl },
+    ...(indexable ? {} : { robots: { index: false, follow: true } }),
     openGraph: { title: entity.name, description: desc, url: canonicalUrl, images: [{ url: `${BASE}/og?type=topic&title=${encodeURIComponent(entity.name)}`, width: 1200, height: 630 }] },
     twitter: { card: 'summary_large_image', title: entity.name, description: desc },
   }

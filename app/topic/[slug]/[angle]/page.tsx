@@ -2,10 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
-import { getTopicBySlug } from '@/lib/topics'
+import { getTopicBySlug, getTopicStories } from '@/lib/topics'
 import { generateArticleSchema } from '@/lib/schema/article'
 import { generateBreadcrumbSchema } from '@/lib/schema/breadcrumb'
 import { generateFaqSchema } from '@/lib/schema/faq'
+import { stripPersonaSentences } from '@/lib/editorial/strip-persona'
+import { EDITORIAL_NAME } from '@/lib/site-info'
 
 export const revalidate = 600
 // app/topic/[slug]/page.tsx와 동일한 이유로 추가 — generateStaticParams 없이는 Netlify에서
@@ -53,8 +55,15 @@ async function getDraft(slug: string, angle: string) {
   // /topic/lee-brazil-visit-economic-cooperation/compare). 크롤러에게 500은 "나중에 다시 와라"라
   // 계속 재시도하게 만들고 사이트 신뢰도까지 깎는다. 그릴 수 없는 draft는 404로 처리한다.
   if (!isRenderable(draft)) return null
+  // 2026-11-30: 가상 필자 1인칭 문장 제거(운영 데이터는 그대로, 화면에서만) — lib/editorial/strip-persona.ts
+  const clean = {
+    ...draft,
+    lead: stripPersonaSentences(draft.lead),
+    body: stripPersonaSentences(draft.body),
+    qa: Array.isArray(draft.qa) ? draft.qa.map((q: any) => ({ ...q, answer: stripPersonaSentences(q.answer) })).filter((q: any) => q.answer) : draft.qa,
+  }
   // 형제 링크도 같은 이유로 그릴 수 있는 것만 남긴다 — 죽은 링크를 만들지 않는다.
-  return { topic, draft, siblings: drafts.filter((d) => d.angle !== angle && isRenderable(d)) }
+  return { topic, draft: clean, siblings: drafts.filter((d) => d.angle !== angle && isRenderable(d)) }
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; angle: string }> }): Promise<Metadata> {
@@ -69,7 +78,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description: desc,
     alternates: { canonical: url },
-    openGraph: { title: draft.title, description: desc, url, images: [{ url: `${BASE}/og?type=topic&title=${encodeURIComponent(draft.title)}`, width: 1200, height: 630 }] },
+    openGraph: { type: 'article', title: draft.title, description: desc, url, images: [{ url: `${BASE}/og?type=topic&title=${encodeURIComponent(draft.title)}`, width: 1200, height: 630 }] },
     twitter: { card: 'summary_large_image', title: draft.title, description: desc },
   }
 }
@@ -80,7 +89,14 @@ export default async function ExpansionDraftPage({ params }: { params: Promise<{
   if (!found) notFound()
   const { topic, draft, siblings } = found
   // 형제 앵글이 2개 미만이면 관련 Topic으로 채워 항상 3개 이상 내부링크를 보장한다.
-  const relatedTopics = siblings.length < 2 ? await getRelatedTopicsForLink(topic.id) : []
+  const [relatedTopics, stories] = await Promise.all([
+    siblings.length < 2 ? getRelatedTopicsForLink(topic.id) : Promise.resolve([]),
+    getTopicStories(topic.id, 12),
+  ])
+  // 원문 출처(2026-11-30) — 원 Topic의 근거 보도 원문 링크, 같은 주소는 한 번만.
+  const sourceLinks = Array.from(new Map(
+    stories.filter((s: any) => s.rep?.url).map((s: any) => [s.rep.url, { title: s.title, url: s.rep.url, outlet: s.rep.source_name, date: s.published_at }])
+  ).values()).slice(0, 6) as { title: string; url: string; outlet?: string; date?: string }[]
 
   const jsonLd = generateArticleSchema({
     headline: draft.title,
@@ -124,9 +140,9 @@ export default async function ExpansionDraftPage({ params }: { params: Promise<{
           {draft.label.toUpperCase()}
         </div>
         <h1 style={{ fontSize: 'clamp(24px,3.6vw,36px)', fontWeight: 800, lineHeight: 1.28, marginBottom: 18 }}>{draft.title}</h1>
-        {draft.editor && (
-          <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 14 }}>{draft.editor.name} 에디터({draft.editor.perspective})가 정리했습니다</div>
-        )}
+        <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 14 }}>
+          {EDITORIAL_NAME} · 국내 보도를 AI가 정리 · <Link href="/about" style={{ color: 'var(--muted)' }}>작성 방식</Link>
+        </div>
         <p style={{ fontSize: 18, fontWeight: 500, color: 'var(--text)', lineHeight: 1.9, marginBottom: 24 }}>{draft.lead}</p>
         {renderBody(draft.body)}
 
@@ -140,6 +156,22 @@ export default async function ExpansionDraftPage({ params }: { params: Promise<{
               </div>
             ))}
           </div>
+        )}
+
+        {sourceLinks.length > 0 && (
+          <section style={{ marginTop: 28 }}>
+            <h2 style={{ fontSize: 11, fontWeight: 700, color: 'var(--muted)', marginBottom: 10, textTransform: 'uppercase' }}>원문 출처</h2>
+            <ol style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {sourceLinks.map((src) => (
+                <li key={src.url} style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--text2)' }}>
+                  <a href={src.url} target="_blank" rel="noopener nofollow" style={{ color: 'var(--link)' }}>{src.title}</a>
+                  {(src.outlet || src.date) && (
+                    <span style={{ color: 'var(--muted)' }}> — {[src.outlet, src.date ? new Date(src.date).toLocaleDateString('ko-KR') : null].filter(Boolean).join(' · ')}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
         )}
 
         {/* 내부링크 — 원 Topic 및 다른 앵글로 연결(탐험 경로) */}
