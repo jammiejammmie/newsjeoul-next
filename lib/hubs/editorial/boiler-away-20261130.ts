@@ -67,7 +67,6 @@ export const BOILER_AWAY_20261130: Record<string, HubDocument[]> = {
         },
         products: [
           { slot: 'heat-door-vinyl', why: '현관이나 베란다 쪽 방에서 찬바람이 들어온다면, 구매평에서 «외풍 차단»을 가장 많이 말한 방풍비닐부터 보세요. 불만 1위가 «치수»였으니 문틀 가로·세로를 재고 고르고, 기본 양면테이프가 약하다는 말이 많아 벨크로나 추가 테이프를 함께 챙기면 덜 떨어집니다.' },
-          { slot: 'heat-window-aircap', why: '창이 크거나 홑창이라 창가만 유독 서늘하다면 창문용 에어캡이 가장 손쉬운 방법입니다. 구매평 불만 1위가 «생각보다 얇다»였으니 두께 표기(mm)를 확인하고, 결로가 심한 창은 물기를 닦은 뒤 붙여야 잘 붙어 있습니다.' },
         ]
       },
       {
@@ -83,7 +82,6 @@ export const BOILER_AWAY_20261130: Record<string, HubDocument[]> = {
         pickTable: { caption: '상황별로 먼저 할 것과 같이 보면 좋은 것', rows: [
           { situation: '그날 돌아온다', pick: '끄지 말고 평소보다 2~3도 낮추기', slot: 'heat-hygrometer' },
           { situation: '현관·베란다 쪽에서 바람이 든다', pick: '방풍비닐로 바람길부터 막기', slot: 'heat-door-vinyl' },
-          { situation: '창가만 유독 서늘하다', pick: '보일러 온도보다 창 단열부터', slot: 'heat-window-aircap' },
           { situation: '문틈·창틀에서 바람이 느껴진다', pick: '틈에만 문풍지', slot: 'heat-draft-stopper' },
           { situation: '통창·발코니 창이라 붙이기 어렵다', pick: '바닥까지 닿는 커튼', slot: 'heat-thermal-curtain' },
           { situation: '명절·출장으로 며칠 비운다', pick: '외출모드 + 플러그 꽂아 두고 밸브 열어 두기', slot: 'heat-pipe-insulation' },
