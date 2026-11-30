@@ -77,7 +77,7 @@ export function PickTable({ caption, rows }: { caption: string; rows: HubPickRow
 export function RelatedGuides({ items }: { items: HubRelatedGuide[] }) {
   if (!items.length) return null
   return (
-    <section className="related-guides" aria-label="함께 보면 좋은 가이드">
+    <section id="sec-related" className="related-guides" aria-label="함께 보면 좋은 가이드">
       <h2>함께 보면 좋은 가이드</h2>
       <ul>
         {items.map((g) => (
@@ -102,5 +102,29 @@ export function DataTable({ caption, head, rows }: { caption: string; head: stri
         </tbody>
       </table>
     </div>
+  )
+}
+
+/** 우리가 만든 도표·구매평 인용 카드 그림. */
+export function BlockFigures({ items }: { items: { src: string; alt: string; caption?: string; width: number; height: number }[] }) {
+  return (
+    <div className={`block-figures${items.length > 1 ? ' block-figures-grid' : ''}`}>
+      {items.map((f) => (
+        <figure key={f.src}>
+          <Image src={f.src} alt={f.alt} width={f.width} height={f.height} unoptimized loading="lazy" />
+          {f.caption && <figcaption>{f.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+/** 긴 기준 글 목차 — 필요한 칸으로 바로 이동. */
+export function Toc({ items }: { items: { id: string; label: string }[] }) {
+  return (
+    <nav className="doc-toc" aria-label="이 글의 목차">
+      <strong>이 글에서 바로 가기</strong>
+      <ol>{items.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+    </nav>
   )
 }

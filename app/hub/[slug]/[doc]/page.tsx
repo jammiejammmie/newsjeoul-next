@@ -5,7 +5,7 @@ import QuickChoice from '@/components/editorial/QuickChoice'
 import { QUICK_CHOICES } from '@/lib/hubs/editorial/quick-choices'
 import ArticleVisual, { ArticleDecisionVisual } from '@/components/editorial/ArticleVisual'
 import AffiliatePanel from '@/components/editorial/AffiliatePanel'
-import { InlineProducts, PickTable, RelatedGuides, DataTable } from '@/components/editorial/InlineProducts'
+import { InlineProducts, PickTable, RelatedGuides, DataTable, BlockFigures, Toc } from '@/components/editorial/InlineProducts'
 import AffiliateFrame from '@/components/editorial/AffiliateFrame'
 import ArticleText from '@/components/editorial/ArticleText'
 import { searchEntryPlacement } from '@/lib/affiliate-placements'
@@ -199,10 +199,12 @@ export default async function HubDocPage(
 
         {choices && <QuickChoice guide={choices} />}
         <ArticleVisual path={`/hub/${slug}/${document.slug}`} />
+        {document.toc && <ArticleDecisionVisual path={`/hub/${slug}/${document.slug}`} />}
+        {document.toc && <Toc items={[...bodyBlocks.map((b, i) => ({ id: `sec-${i}`, label: b.heading })), ...(faq.length ? [{ id: 'sec-faq', label: FAQ_HEADING }] : []), ...(document.relatedGuides?.length ? [{ id: 'sec-related', label: '함께 보면 좋은 가이드' }] : [])]} />}
         <article id="article-details" style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
           {bodyBlocks.map((b, i) => (
             <section key={i}>
-              <h2 style={{ margin: '0 0 9px', font: '800 17px/1.4 Pretendard' }}>{b.heading}</h2>
+              <h2 id={`sec-${i}`} style={{ margin: '0 0 9px', font: '800 17px/1.4 Pretendard', scrollMarginTop: 80 }}>{b.heading}</h2>
               {b.content.split(/\n{2,}/).map((para, j) => {
                 // 모델이 '- '로 시작하는 목록을 쓰는 경우가 많다. 그대로 흘리면 한 줄로 붙어버린다.
                 const lines = para.split('\n')
@@ -222,11 +224,12 @@ export default async function HubDocPage(
                   <p key={j} style={{ margin: '0 0 11px', font: '500 14.5px/1.8 Pretendard', color: 'var(--body)' }}><ArticleText text={para} /></p>
                 )
               })}
+              {b.figures?.length ? <BlockFigures items={b.figures} /> : null}
               {b.table && <DataTable caption={b.table.caption} head={b.table.head} rows={b.table.rows} />}
               {b.pickTable && <PickTable caption={b.pickTable.caption} rows={b.pickTable.rows} />}
               {b.products?.length ? <InlineProducts items={b.products} showDisclosure={i === firstProductBlock} /> : null}
               <ArticleInlineVisual path={`/hub/${slug}/${document.slug}`} index={i} />
-              {i === 2 && <ArticleDecisionVisual path={`/hub/${slug}/${document.slug}`} />}
+              {i === 2 && !document.toc && <ArticleDecisionVisual path={`/hub/${slug}/${document.slug}`} />}
               {(deferredShopping ? i === bodyBlocks.length - 1 : i === 1 && bodyBlocks.length >= 4) && <AffiliatePanel placement={placement} fallback={affiliateSlots} title="관련 상품 가격·옵션 비교" position="middle" />}
             </section>
           ))}
@@ -235,7 +238,7 @@ export default async function HubDocPage(
         {/* FAQ — 본문 뒤, 근거 앞. 질문 그대로 검색해 들어온 사람에게는 이 자리가 본문이다.
             <details>로 두면 접힌 답이 크롤러에 보이지 않을 수 있어 항상 펼쳐진 마크업으로 둔다. */}
         {faq.length > 0 && (
-          <section style={{ marginTop: 30 }}>
+          <section id="sec-faq" style={{ marginTop: 30, scrollMarginTop: 80 }}>
             <h2 style={{ margin: '0 0 12px', font: '800 17px/1.4 Pretendard', borderBottom: '2px solid var(--ink)', paddingBottom: 7 }}>
               {FAQ_HEADING}
             </h2>

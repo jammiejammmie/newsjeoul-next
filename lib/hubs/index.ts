@@ -113,6 +113,8 @@ export type HubDocBlock = {
   pickTable?: { caption: string; rows: HubPickRow[] }
   /** 사실·구매평 분석 표(첫 칸이 행 제목). 링크는 넣지 않는다. */
   table?: { caption: string; head: string[]; rows: string[][] }
+  /** 우리가 만든 도표·구매평 인용 카드 그림(AI 사진 흉내 금지). */
+  figures?: { src: string; alt: string; caption?: string; width: number; height: number }[]
 }
 export type HubRelatedGuide = { title: string; href: string; why: string }
 
@@ -127,6 +129,8 @@ export type HubDocument = {
   sourceNote: string | null
   /** 글 끝 «함께 보면 좋은 가이드» 3~5개(DEC-042). 이유 한 줄 필수. */
   relatedGuides?: HubRelatedGuide[]
+  /** true 면 맨 위에 요약 카드 + 목차(앵커)를 둔다(긴 기준 글용). */
+  toc?: boolean
   generatedBy: string
   updatedAt: string
 }
