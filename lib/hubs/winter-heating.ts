@@ -20,7 +20,7 @@ export const winterHeating: HubConfig = {
   timelineTitle: '자료 확인 이력', timeline: [{date:'2026-11-30',text:'정책브리핑·제조사·한국지역난방공사 안내 대조, 외출모드 기준 글 작성'}],
   affiliate: {allowed:true,slots:[
     { slot: 'heat-hygrometer', label: '디지털 온습도계', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=177857493&itemId=6909117104&vendorItemId=96118053210&traceid=V0-153-6c30ed4f14370c6d&requestid=20261130123630149049712899&token=31850C%7CGM&pt=0&slot=1' },
-    { slot: 'heat-door-vinyl', label: '방풍비닐 커튼', network: 'coupang', kind: 'accessory' },
+    { slot: 'heat-door-vinyl', label: '방풍비닐 커튼', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9801442218&itemId=29349703508&vendorItemId=96262962934&traceid=V0-153-b1f6d6ef7e886cfd&clickBeacon=b4975c60-ec85-11f1-b37d-f58ae4fe9a14%7E3&requestid=20261130151722901282971635&token=31850C%7CMIXED&pt=1&slot=1' },
     { slot: 'heat-draft-stopper', label: '문풍지·틈막이', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9851295488&itemId=29508402053&vendorItemId=96415588334&traceid=V0-153-dfe54d7a1c1de2ab&requestid=20261130123630956211364328&token=31850C%7CGM&pt=0&slot=1' },
     { slot: 'heat-window-aircap', label: '창문 단열 에어캡', network: 'coupang', kind: 'accessory' },
     { slot: 'heat-thermal-curtain', label: '단열 커튼', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=8565605861&itemId=24810100122&vendorItemId=91817658128&traceid=V0-153-e5da1e9caead618d&requestid=20261130123632670309635253&token=31850C%7CGM&pt=0&slot=1' },
