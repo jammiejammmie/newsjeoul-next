@@ -143,7 +143,7 @@ export const galaxyS25Ultra: HubConfig = {
 
   schema: {
     brand: 'Samsung',
-    price: 946660,
+    price: 946600,
     currency: 'KRW',
   },
 }

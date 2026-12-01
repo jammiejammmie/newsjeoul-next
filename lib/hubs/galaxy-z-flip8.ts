@@ -159,7 +159,7 @@ export const galaxyZFlip8: HubConfig = {
 
   schema: {
     brand: 'Samsung',
-    price: 1548360,
+    price: 1532000,
     currency: 'KRW',
     releaseDate: '2026-08-07',
   },
