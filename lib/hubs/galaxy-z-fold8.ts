@@ -190,7 +190,7 @@ export const galaxyZFold8: HubConfig = {
     allowed: true,
     slots: [
       { slot: 'fold8-body', label: '갤럭시 Z 폴드8 자급제', network: 'coupang', kind: 'device', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9640170508&itemId=28803754028&vendorItemId=95739034494&traceid=V0-153-cc91bad335e9984e&requestid=20261011060703658119627464&token=31850C%7CGM&pt=0&slot=1' },
-      { slot: 'fold8-case', label: '폴드8 힌지보호 케이스', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9689563502&itemId=28979076792&vendorItemId=95908447849&traceid=V0-153-375f379e20105802&requestid=20261120091547303261089043&token=31850C%7CMIXED&tcsa-1&pt=1&slot=6' },
+      { slot: 'fold8-case', label: '폴드8 힌지보호 케이스', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9797395785&itemId=29336488975&vendorItemId=96250113941&traceid=V0-153-61e0fa93be9cdb9b&requestid=20261205093706726005968423&token=31850C%7CMIXED&pt=0&slot=10' },
       { slot: 'fold8-charger', label: '45W 고속 충전기', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9769411511&itemId=29241313091&vendorItemId=92235791758&traceid=V0-153-bcac8dd495498b51&requestid=20261127102800118062445901&token=31850C%7CGM&pt=0&slot=1' },
       { slot: 'fold8-film', label: '폴드8 보호필름', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=8763687766&itemId=28730151648&vendorItemId=95670276175&traceid=V0-153-35ee0177a5161e04&clickBeacon=06136e20-de2c-11f1-97a0-437d6539f8ee%7E3&requestid=20261112090008610123153697&token=31850C%7CMIXED&pt=1&slot=1' },
     ],
