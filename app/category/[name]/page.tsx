@@ -3,7 +3,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getTopicsByCategory, isBriefTopic } from '@/lib/topics'
 import { categoryIcon } from '@/lib/icons'
-import SignatureCard from '@/components/SignatureCard'
+import BriefBadge from '@/components/BriefBadge'
+import '../../../components/editorial/editorial.css'
+import '../../discoveries/list.css'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,36 +25,66 @@ export default async function CategoryPage({ params }: { params: Promise<{ name:
   const topics = await getTopicsByCategory(category, 50)
   if (!topics.length) notFound()
 
+  const icon = categoryIcon(category)
+
   return (
-    <div style={{ maxWidth: 800, margin: '0 auto', padding: '0 16px' }}>
-      <div style={{ padding: '16px 0 0' }}>
-        <Link href="/" style={{ fontSize: 12, color: 'var(--muted)', textDecoration: 'none' }}>← 뉴스저울로</Link>
-      </div>
+    <div className="nj-home-wrap nj-home-content nj-list">
+      <nav className="nj-list-crumb" aria-label="현재 위치">
+        <Link href="/">홈</Link><span aria-hidden="true">›</span>
+        <Link href="/topic">이슈</Link><span aria-hidden="true">›</span><span aria-current="page">{category}</span>
+      </nav>
 
-      <div style={{ padding: '16px 0 24px' }}>
-        <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 8 }}>
-          분야별 세상 보기
-        </p>
-        <h1 style={{ fontFamily: "'Noto Serif KR',serif", fontSize: 'clamp(20px,3.5vw,28px)', color: 'var(--text)' }}>
-          {categoryIcon(category)} {category}
-        </h1>
-        <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8 }}>이 분야 이슈 {topics.length}개</p>
-      </div>
+      <header className="nj-list-header">
+        <h1><span aria-hidden="true">{icon}</span> {category} 이슈</h1>
+        <p className="nj-list-lead">뉴스저울이 추적 중인 {category} 분야 이슈 {topics.length}개를 살펴보세요.</p>
+        <p className="nj-home-disclosure">뉴스저울의 일부 가이드에는 쿠팡 파트너스 링크가 있으며, 이를 통해 구매하면 일정액의 수수료를 받습니다.</p>
+      </header>
 
-      <div className="nj-topic-grid">
-        {topics.map((t: any) => (
-          <SignatureCard
-            key={t.id}
-            href={`/topic/${t.slug}`}
-            seed={t.slug}
-            icon={categoryIcon(category)}
-            brief={isBriefTopic(t)}
-            title={t.name}
-            subtitle={t.summary || t.description}
-            size="md"
-          />
-        ))}
-      </div>
+      <nav className="nj-list-toc" aria-label="목차">
+        <ol>
+          <li><a href="#category-summary">주요 이슈 요약</a></li>
+          <li><a href="#category-topics">이슈 목록</a></li>
+        </ol>
+      </nav>
+
+      <section className="nj-list-section" id="category-summary" aria-labelledby="category-summary-title">
+        <h2 id="category-summary-title">주요 이슈 요약</h2>
+        <table className="nj-list-table">
+          <thead><tr><th scope="col">이슈</th><th scope="col">요약</th></tr></thead>
+          <tbody>
+            {topics.slice(0, 3).map(topic => (
+              <tr key={topic.id}>
+                <th scope="row"><Link href={`/topic/${topic.slug}`}>{topic.name}</Link></th>
+                <td>{topic.summary || topic.description || '상세에서 확인'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="nj-list-section" id="category-topics" aria-labelledby="category-topics-title">
+        <h2 id="category-topics-title">이슈 목록 <span>{topics.length}개</span></h2>
+        <ul className="nj-list-grid">
+          {topics.map(topic => (
+            <li key={topic.id}>
+              <Link href={`/topic/${topic.slug}`} className="nj-home-guide nj-list-card">
+                <div className="nj-home-guide-art nj-list-art nj-list-topic-art">
+                  <span aria-hidden="true">{icon}</span>
+                </div>
+                <div className="nj-home-guide-copy">
+                  <div className="nj-list-card-labels">
+                    <span className="nj-home-guide-format">{category}</span>
+                    {isBriefTopic(topic) && <BriefBadge size="sm" />}
+                  </div>
+                  <h3>{topic.name}</h3>
+                  {(topic.summary || topic.description) && <p>{topic.summary || topic.description}</p>}
+                  <span className="nj-list-card-link" aria-hidden="true">이슈 읽기 →</span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   )
 }

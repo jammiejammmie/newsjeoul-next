@@ -1,13 +1,15 @@
 import { hubPenName } from '@/lib/editors'
 import AffiliatePanel from '@/components/editorial/AffiliatePanel'
 import { searchEntryPlacement } from '@/lib/affiliate-placements'
+import { COUPANG_DISCLOSURE } from '@/lib/affiliate-products'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import '@/components/editorial/editorial.css'
 import '../hub.css'
 import {
   getHubConfig, getHubMeta, getHubNews, getHubTopics, HUB_SLUGS,
-  resolveHubConfig, getDbHubSlugs, getHubDocuments, hubDocHref,
+  resolveHubConfig, getDbHubSlugs, getHubDocuments, hubDocHref, findAffiliateSlot,
 } from '@/lib/hubs'
 import type { HubDocument } from '@/lib/hubs'
 import type { HubConfig, HubGuide } from '@/lib/hubs/types'
@@ -71,32 +73,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 /** 에버그린 4포맷 한 칸 */
 function EvergreenBlock({ label, items }: { label: string; items: HubGuide[] }) {
   return (
-    <div className="nj-hub-card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <span style={{ font: '700 11px/1 Pretendard', color: 'var(--hot)', letterSpacing: '.06em' }}>{label}</span>
-      {items.map((g, i) => {
+    <div className="nj-hub-card nj-hub-guide-card">
+      <h3>{label}</h3>
+      {items.map((g) => {
         const inner = (
           <>
             {g.title}
             {g.badge && (
-              <span style={{ font: '700 10.5px/1 Pretendard', color: 'var(--paper)', background: g.badge === '계산' ? 'var(--hot)' : 'var(--ink)', padding: '2px 5px', marginLeft: 6 }}>
-                {g.badge}
-              </span>
+              <span className="nj-hub-guide-badge">{g.badge}</span>
             )}
             {g.updatedAt && (
-              <span style={{ font: '500 11px/1 Pretendard', color: 'var(--mute2)', marginLeft: 6 }}>· {fmtShort(g.updatedAt)} 갱신</span>
+              <span className="nj-hub-guide-date"> · {fmtShort(g.updatedAt)} 갱신</span>
             )}
           </>
         )
-        const style: React.CSSProperties = {
-          display: 'block', font: '600 14.5px/1.45 Pretendard',
-          paddingBottom: i < items.length - 1 ? 7 : 0,
-          borderBottom: i < items.length - 1 ? '1px dotted var(--line)' : 'none',
-        }
         // href가 없으면 링크로 만들지 않는다 — 아직 쓰지 않은 문서로 보내면 404가 쌓이고
         // 색인 품질이 떨어진다(설계서 §10.3 방어선).
         return g.href
-          ? <Link key={g.title} href={g.href} style={style}>{inner}</Link>
-          : <span key={g.title} style={{ ...style, color: 'var(--body2)' }}>{inner}</span>
+          ? <Link key={g.title} href={g.href} className="nj-hub-guide-entry">{inner}</Link>
+          : <span key={g.title} className="nj-hub-guide-entry">{inner}</span>
       })}
     </div>
   )
@@ -119,9 +114,10 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
   const trend = hub.trend
   const maxTrend = trend ? Math.max(...trend.points.map((p) => p.value)) : 0
   const slots = hub.affiliate.allowed ? hub.affiliate.slots : []
-  // 실제 목적지가 연결된 첫 슬롯. 화면의 고지 문구와 Offer의 url이 같은 사실을 근거로 삼는다.
-  const primaryAffiliate = slots.find((a) => a.targetUrl)
-  const hasLiveAffiliate = Boolean(primaryAffiliate)
+  const placement = searchEntryPlacement(`/hub/${slug}`)
+  const hasLiveAffiliate = placement
+    ? placement.slots.some((id) => findAffiliateSlot(id)?.entry.targetUrl)
+    : slots.some((slot) => slot.targetUrl)
 
   // ── 구조화 데이터 (설계서 §10.5: 허브 = Product/FAQPage, 저자 = Person) ──
   const personSchema = {
@@ -195,11 +191,28 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
     },
   }
 
-  // 추이가 없는 허브(프로그램·일부 제도)는 목차에서도 그 항목을 뺀다 — 없는 앵커로 보내지 않는다.
+  const guideGroups = (['howto', 'troubleshoot', 'compare', 'buying'] as const).map((format) => {
+    const { label, items } = hub.evergreen[format]
+    const entries = items.map((item) => ({
+      ...item,
+      // 실제 문서로 연결되는 주소가 있을 때만 링크한다.
+      href: item.href ?? (item.slug && docs.some((doc) => doc.slug === item.slug)
+        ? `${BASE}/hub/${hub.slug}/${item.slug}`
+        : hubDocHref(hub.slug, docs, item.title)),
+    }))
+    const additional = docs
+      .filter((doc) => doc.format === format && !items.some((item) => item.slug === doc.slug || item.title === doc.title))
+      .map((doc) => ({
+        title: doc.title, href: `${BASE}/hub/${hub.slug}/${doc.slug}`, updatedAt: doc.updatedAt.slice(0, 10),
+      }))
+    return { format, label, entries: [...entries, ...additional] }
+  }).filter(({ entries }) => entries.length > 0)
+
+  // 해당 콘텐츠가 있는 섹션만 목차에서 연결한다.
   const TOC = [
+    ...(guideGroups.length ? [{ id: 'guides', label: '가이드' }] : []),
     { id: 'news', label: '최신 소식' },
     ...(trend ? [{ id: 'trend', label: trend.title }] : []),
-    { id: 'guides', label: '가이드' },
     ...(hub.tools?.length ? [{ id: 'tools', label: '계산기' }] : []),
     { id: 'specs', label: hub.specsTitle },
     { id: 'timeline', label: '타임라인' },
@@ -207,52 +220,79 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
   ]
 
   return (
-    <div className="nj-hub">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(entitySchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
+    <div className="nj-hub nj-home-content nj-hub-landing">
+      <div className="nj-home-wrap">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(entitySchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
 
-      {/* 브레드크럼 */}
-      <div style={{ maxWidth: 1120, margin: '0 auto', padding: '11px 24px', borderBottom: '1px solid var(--line)', display: 'flex', gap: 7, alignItems: 'center', font: '500 12px/1 Pretendard', color: 'var(--mute)', flexWrap: 'wrap' }}>
-        <Link href="/" style={{ color: 'var(--mute)' }}>홈</Link>
-        {hub.breadcrumb.map((b) => (<span key={b} style={{ display: 'contents' }}><span>›</span><span>{b}</span></span>))}
-        <span>›</span>
-        <span style={{ color: 'var(--ink)', fontWeight: 600 }}>{hub.title}</span>
-      </div>
-
-      {/* 허브 헤더 */}
-      <header style={{ maxWidth: 1120, margin: '0 auto', padding: '20px 24px', borderBottom: '1px solid var(--ink)' }}>
-        <span style={{ font: '700 11px/1 Pretendard', color: 'var(--hot)', letterSpacing: '.1em' }}>{hub.trackingNote}</span>
-        <h1 style={{ margin: '10px 0 0', font: '800 clamp(28px,4vw,38px)/1.15 Pretendard', letterSpacing: '-.04em' }}>{hub.title}</h1>
-        <p style={{ margin: '10px 0 0', font: '400 15px/1.7 Pretendard', color: 'var(--body)', maxWidth: 640 }}>{hub.definition}</p>
-
-        <div className="nj-hub-stats" style={{ marginTop: 14 }}>
-          {hub.stats.map((s) => (
-            <div className="nj-hub-stat" key={s.label}>
-              <span style={{ font: '500 11px/1 Pretendard', color: 'var(--mute)' }}>{s.label}</span>
-              <b style={{ font: '800 18px/1.1 Pretendard', color: s.emphasis ? 'var(--hot)' : 'var(--ink)' }}>{s.value}</b>
-              {s.note && <span style={{ font: `500 11px/1 Pretendard`, color: s.emphasis ? 'var(--hot)' : 'var(--mute2)' }}>{s.note}</span>}
-            </div>
+        <nav className="nj-hub-breadcrumb" aria-label="현재 위치">
+          <Link href="/">홈</Link>
+          {hub.breadcrumb.map((b) => (
+            <span key={b}><span aria-hidden="true">› </span>{b}</span>
           ))}
-        </div>
+          <span aria-current="page"><span aria-hidden="true">› </span>{hub.title}</span>
+        </nav>
 
-        {/* 갱신 메타 — 최초/최종/횟수 */}
-        <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap', font: '500 12px/1.6 Pretendard', color: 'var(--mute)', marginTop: 12 }}>
-          <span>최초 작성 {fmtDate(meta.createdAt)}</span>
-          <time dateTime={meta.updatedAt} style={{ color: 'var(--ink)', fontWeight: 700 }}>최종 갱신 {fmtDate(meta.updatedAt)}</time>
-          <span>갱신 {meta.updateCount}회</span>
-        </div>
-      </header>
+        <header className="nj-hub-heading">
+          <h1>{hub.title}</h1>
+          <div className="nj-hub-update">
+            <time dateTime={meta.updatedAt}>최종 갱신 {fmtDate(meta.updatedAt)}</time>
+            <span>최초 작성 {fmtDate(meta.createdAt)}</span>
+            <span>갱신 {meta.updateCount}회</span>
+          </div>
+          <p className="nj-hub-summary">{hub.definition}</p>
+          {hasLiveAffiliate && <p className="nj-hub-disclosure">{COUPANG_DISCLOSURE}</p>}
+        </header>
 
-      {/* 목차 탭 */}
-      <nav style={{ maxWidth: 1120, margin: '0 auto', background: 'var(--tabbar)', borderBottom: '1px solid var(--ink)', display: 'flex', flexWrap: 'wrap', padding: '0 12px' }}>
-        {TOC.map((t, i) => (
-          <a key={t.id} href={`#${t.id}`} style={{ font: `${i === 0 ? 700 : 500} 13px/1 Pretendard`, padding: '11px 12px', color: i === 0 ? 'var(--hot)' : 'var(--ink)' }}>{t.label}</a>
-        ))}
-      </nav>
+        {hub.stats.length > 0 && (
+          <section id="compare" className="nj-hub-overview" aria-labelledby="hub-overview">
+            <h2 id="hub-overview">핵심 정보</h2>
+            <table className="nj-hub-table" aria-labelledby="hub-overview">
+              <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+              <tbody>
+                {hub.stats.map((s) => (
+                  <tr key={s.label}>
+                    <th scope="row">{s.label}</th>
+                    <td>
+                      <strong className={s.emphasis ? 'nj-hub-highlight' : undefined}>{s.value}</strong>
+                      {s.note && <span className="nj-hub-stat-note">{s.note}</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="nj-hub-tracking">{hub.trackingNote}</p>
+          </section>
+        )}
 
-      <div className="nj-hub-grid">
-        <div className="nj-hub-main" style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
+        <section className="nj-hub-verdict" aria-labelledby="hub-verdict">
+          <h2 id="hub-verdict">에디터 판단</h2>
+          <p>{hub.verdict}</p>
+          <p className="nj-hub-byline">{hub.editor.name} 에디터</p>
+        </section>
+
+        <nav className="nj-hub-toc" aria-label="목차">
+          <h2>목차</h2>
+          <ol>
+            {TOC.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.label}</a></li>)}
+          </ol>
+        </nav>
+
+        <div className="nj-hub-sections">
+          {guideGroups.length > 0 && (
+            <section id="guides">
+              <div className="nj-hub-h2">
+                <h2>분석해 정리한 가이드 <span className="sub">공식 자료·사용자 리포트 종합 · 계속 갱신</span></h2>
+              </div>
+              <div className="nj-hub-guide-grid">
+                {guideGroups.map(({ format, label, entries }) => (
+                  <EvergreenBlock key={format} label={label} items={entries} />
+                ))}
+              </div>
+            </section>
+          )}
+
 
           {/* 최신 소식 — articles 실연동 */}
           <section id="news" style={{ scrollMarginTop: 12 }}>
@@ -270,13 +310,10 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
                   href={n.url || undefined}
                   target={n.url ? '_blank' : undefined}
                   rel={n.url ? 'noopener nofollow' : undefined}
-                  style={{
-                    display: 'grid', gridTemplateColumns: '1fr auto', gap: 10, alignItems: 'baseline',
-                    padding: '9px 0', borderBottom: i < news.length - 1 ? '1px solid var(--line2)' : 'none',
-                  }}
+                  className="nj-hub-news"
                 >
                   <span style={{ font: `${i === 0 ? '700 16px' : '600 14.5px'}/1.45 Pretendard` }}>{n.title}</span>
-                  <span style={{ font: '500 11px/1 Pretendard', color: 'var(--mute2)', whiteSpace: 'nowrap' }}>
+                  <span className="nj-hub-news-source">
                     {n.source ? `${n.source} · ` : ''}{timeAgo(n.publishedAt)}
                   </span>
                 </a>
@@ -292,7 +329,7 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
             )}
           </section>
 
-          {/* 수치 추이(있는 허브만) + 에디터 판단 1문장 */}
+          {/* 수치 추이(있는 허브만) */}
           {trend && (
             <section id="trend" style={{ scrollMarginTop: 12 }}>
               <div className="nj-hub-h2">
@@ -323,50 +360,18 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
             </section>
           )}
 
-          {/* 에디터 판단 1문장 — 추이가 없는 허브에도 항상 노출한다(§3.2·§4.1-2).
-              수치만 보여주고 판단을 빼면 AI 요약에 그대로 먹힌다. */}
-          <section style={{ borderLeft: '3px solid var(--hot)', background: 'var(--card)', border: '1px solid var(--line)', borderLeftWidth: 3, padding: '14px 16px' }}>
-            <span style={{ display: 'block', font: '700 11px/1 Pretendard', color: 'var(--hot)', letterSpacing: '.06em', marginBottom: 7 }}>에디터 판단</span>
-            <p style={{ margin: 0, font: '400 14px/1.7 Pretendard', color: 'var(--body)' }}>
-              {hub.verdict} <b style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>— {hub.editor.name} 에디터</b>
-            </p>
-          </section>
-
-          {/* 에버그린 4포맷 */}
-          <section id="guides" style={{ scrollMarginTop: 12 }}>
-            <div className="nj-hub-h2">
-              <h2>분석해 정리한 가이드 <span className="sub">공식 자료·사용자 리포트 종합 · 계속 갱신</span></h2>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: '14px 20px' }}>
-              {(['howto', 'troubleshoot', 'compare', 'buying'] as const).map((key) => (
-                <EvergreenBlock
-                  key={key}
-                  label={hub.evergreen[key].label}
-                  // 설정의 href가 있으면 그대로, 없으면 생성된 문서가 있을 때만 링크가 붙는다.
-                  items={[
-                    ...hub.evergreen[key].items.map((i) => ({
-                      ...i, href: i.href ?? (i.slug && docs.some(d => d.slug === i.slug) ? `${BASE}/hub/${hub.slug}/${i.slug}` : hubDocHref(hub.slug, docs, i.title)),
-                    })),
-                    ...docs.filter(d => d.format === key && !hub.evergreen[key].items.some(i => i.slug === d.slug || i.title === d.title))
-                      .map(d => ({title:d.title,href:`${BASE}/hub/${hub.slug}/${d.slug}`,updatedAt:d.updatedAt.slice(0,10)})),
-                  ]}
-                />
-              ))}
-            </div>
-          </section>
-
           {/* 계산기·도구 — 설정에 선언된 허브만 렌더된다(§4.1-3).
               허브가 늘어도 템플릿은 그대로 두고 config에 tools만 추가하면 된다. */}
           {hub.tools?.length ? (
             <section id="tools" style={{ scrollMarginTop: 12 }}>
               <div className="nj-hub-h2"><h2>계산기 <span className="sub">입력값으로 직접 계산</span></h2></div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 10 }}>
+              <div className="nj-hub-tools">
                 {hub.tools.map((tool) => (
                   <Link key={tool.href} href={tool.href}
-                    style={{ display: 'block', background: 'var(--card)', border: '1px solid var(--line)', padding: '13px 15px' }}>
+                    className="nj-hub-card">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
                       <b style={{ font: '800 14px/1.4 Pretendard' }}>{tool.title}</b>
-                      <span style={{ font: '800 12px/1 Pretendard', color: 'var(--accent)' }}>→</span>
+                      <span style={{ font: '800 12px/1 Pretendard', color: 'var(--hot)' }}>→</span>
                     </div>
                     <p style={{ margin: '5px 0 0', font: '500 12.5px/1.6 Pretendard', color: 'var(--mute)' }}>{tool.description}</p>
                   </Link>
@@ -377,15 +382,14 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
 
           {/* 스펙 */}
           <section id="specs" style={{ scrollMarginTop: 12 }}>
-            <div className="nj-hub-h2"><h2>{hub.specsTitle} <span className="sub">공식 자료 기준</span></h2></div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '0 24px' }}>
-              {hub.specs.map((s) => (
-                <div key={s.label} style={{ display: 'grid', gridTemplateColumns: '96px 1fr', gap: 10, font: '500 13.5px/1.5 Pretendard', padding: '7px 0', borderBottom: '1px dotted var(--line)' }}>
-                  <span style={{ color: 'var(--mute)' }}>{s.label}</span>
-                  <span>{s.value}</span>
-                </div>
-              ))}
-            </div>
+            <div className="nj-hub-h2"><h2 id="hub-specs-title">{hub.specsTitle} <span className="sub">공식 자료 기준</span></h2></div>
+            <table className="nj-hub-table" aria-labelledby="hub-specs-title">
+              <tbody>
+                {hub.specs.map((s) => (
+                  <tr key={s.label}><th scope="row">{s.label}</th><td>{s.value}</td></tr>
+                ))}
+              </tbody>
+            </table>
           </section>
 
           {/* 타임라인 */}
@@ -404,15 +408,14 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
             <div className="nj-hub-h2"><h2>자주 묻는 질문 <span className="sub">검색으로 들어온 질문을 모아 답합니다</span></h2></div>
             {hub.faq.map((f, i) => (
               <div key={f.q} style={{ padding: '11px 0', borderBottom: i < hub.faq.length - 1 ? '1px solid var(--line2)' : 'none', display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ font: '700 15px/1.4 Pretendard' }}>{f.q}</span>
+                <h3>{f.q}</h3>
                 <span style={{ font: '400 13.5px/1.65 Pretendard', color: 'var(--body)' }}>{f.a}</span>
               </div>
             ))}
           </section>
         </div>
 
-        {/* 우측 sticky 레일 */}
-        <aside className="nj-hub-rail">
+        <aside className="nj-hub-resources" aria-label="담당 에디터와 관련 링크">
           {/* 담당 에디터 */}
           <div className="nj-hub-card" style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
             <span style={{ font: '700 11px/1 Pretendard', color: 'var(--mute)', letterSpacing: '.06em' }}>이 페이지를 담당합니다</span>
@@ -431,20 +434,20 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
           {/* 지금 사기 — 쿠팡 파트너스 (/go/{slot}).
               링크 금지 카테고리(§8.3 신차·정책)는 슬롯 자체가 없고, 대신 왜 없는지를 밝힌다.
               설계서 §6.3-2와 같은 원리다: "링크 없는 섹션의 존재가 신뢰의 증거"다. */}
-          {searchEntryPlacement(`/hub/${slug}`) ? (
-            <AffiliatePanel placement={searchEntryPlacement(`/hub/${slug}`)} />
+          {placement ? (
+            <AffiliatePanel placement={placement} showDisclosure={false} titleHeading="h3" />
           ) : hub.affiliate.allowed ? (
             <div>
               <div className="nj-hub-rail-h" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span>지금 사기</span>
+                <h3>가격·구성 확인</h3>
                 <span style={{ font: '500 10px/1 Pretendard', color: 'var(--mute)' }}>광고</span>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+              <div className="nj-hub-buy-grid">
                 {slots.map((a) => {
                   const inner = (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                       <span style={{ font: '600 12px/1.3 Pretendard' }}>{a.label}</span>
-                      <b style={{ font: '800 12px/1 Pretendard', color: a.targetUrl ? 'var(--hot)' : 'var(--mute2)' }}>
+                      <b className={a.targetUrl ? 'nj-hub-buy-cta' : 'nj-hub-guide-date'}>
                         {a.targetUrl ? '판매가·구성 확인 →' : '링크 준비 중'}
                       </b>
                     </div>
@@ -452,7 +455,7 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
                   // 제휴 링크는 rel="sponsored nofollow" 필수(§8.1 — 누락 시 페널티 사유).
                   // targetUrl이 없는 슬롯은 링크로 만들지 않는다(빈 목적지로 보내지 않는다).
                   return a.targetUrl ? (
-                    <a key={a.slot} href={`/go/${a.slot}`} rel="sponsored nofollow" target="_blank" className="nj-hub-card" style={{ padding: '8px 9px' }}>
+                    <a key={a.slot} href={`/go/${a.slot}`} rel="sponsored nofollow" target="_blank" className="nj-hub-card nj-hub-buy-link">
                       {inner}
                     </a>
                   ) : (
@@ -460,11 +463,6 @@ export default async function HubPage({ params }: { params: Promise<{ slug: stri
                   )
                 })}
               </div>
-              <span style={{ display: 'block', font: '500 10px/1.5 Pretendard', color: 'var(--mute2)', marginTop: 7 }}>
-                {hasLiveAffiliate
-                  ? '이 페이지는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.'
-                  : '제휴 링크가 연결되면 쿠팡 파트너스 고지 문구가 함께 표시됩니다.'}
-              </span>
             </div>
           ) : (
             <div>

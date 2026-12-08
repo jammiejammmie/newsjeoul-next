@@ -119,6 +119,7 @@ export function BlockFigures({ items, priority = false }: { items: { src: string
 
 /** 긴 기준 글 목차 — 필요한 칸으로 바로 이동. */
 export function Toc({ items }: { items: { id: string; label: string }[] }) {
+  if (!items.length) return null
   return (
     <nav className="doc-toc" aria-label="이 글의 목차">
       <strong>이 글에서 바로 가기</strong>

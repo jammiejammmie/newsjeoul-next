@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap");
+
 /* 토픽 허브 전용 스타일 — 노차장 시안(뉴스저울 홈.dc.html §4a) 팔레트.
  *
  * 왜 전역 토큰을 쓰지 않고 별도 파일인가:
@@ -84,4 +86,212 @@
   .nj-hub-main { border-right: none; padding: 16px 16px 32px; }
   .nj-hub-rail { position: static; border-top: 1px solid var(--line); }
   .nj-hub-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 허브 첫 화면은 홈의 머리글, 푸터, 바깥 여백과 색상 토큰을 재사용한다. */
+.nj-hub.nj-hub-landing {
+  --ink: var(--home-text);
+  --paper: var(--home-bg);
+  --line: var(--home-line);
+  --line2: var(--home-line);
+  --body: var(--home-text);
+  --body2: var(--home-muted);
+  --mute: var(--home-muted);
+  --mute2: var(--home-muted);
+  --hot: var(--home-accent);
+
+  font-size: 15.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.nj-hub-landing :is(h1, h2, h3) {
+  font-family: var(--home-serif);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.03em;
+}
+
+.nj-hub-landing h2 { font-size: 18px; }
+.nj-hub-landing h3 { font-size: 15px; line-height: 1.4; }
+
+.nj-hub-breadcrumb,
+.nj-hub-update {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: var(--mute);
+  font-size: 12px;
+}
+
+.nj-hub-breadcrumb [aria-current],
+.nj-hub-update time { color: var(--ink); font-weight: 700; }
+
+.nj-hub-heading { margin-block: 20px 16px; }
+.nj-hub-heading h1 { font-size: 40px; }
+.nj-hub-update { margin-top: 4px; }
+
+.nj-hub-summary {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--hot);
+  border-radius: 14px;
+  background: var(--card);
+  line-height: 1.65;
+}
+
+.nj-hub-disclosure,
+.nj-hub-tracking {
+  margin-top: 6px;
+  color: var(--mute);
+  font-size: 12px;
+}
+
+.nj-hub-overview h2 { margin-bottom: 8px; }
+
+.nj-hub-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.nj-hub-table th,
+.nj-hub-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.nj-hub-table th:first-child { width: 24%; }
+.nj-hub-table thead { background: var(--home-soft); }
+.nj-hub-table th { color: var(--mute); font-weight: 650; }
+.nj-hub-highlight { color: var(--hot); }
+.nj-hub-stat-note { margin-inline-start: 10px; color: var(--mute); font-size: 13px; }
+
+.nj-hub-verdict,
+.nj-hub-toc {
+  margin-block: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+}
+
+.nj-hub-verdict { background: var(--home-soft); }
+.nj-hub-verdict p { margin-top: 5px; }
+.nj-hub-byline { color: var(--mute); font-size: 12px; font-weight: 650; }
+
+.nj-hub-toc { background: var(--card); border: 1px solid var(--line); }
+.nj-hub-toc ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px 22px;
+  margin-top: 8px;
+  padding-left: 22px;
+  list-style: decimal;
+  font-size: 13.5px;
+}
+
+.nj-hub-toc a,
+.nj-hub-landing a.nj-hub-guide-entry {
+  color: var(--hot);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nj-hub-sections { display: grid; gap: 24px; margin-top: 22px; }
+.nj-hub-landing [id] { scroll-margin-top: 16px; }
+.nj-hub-landing .nj-hub-h2 { gap: 10px; border-bottom: 1px solid var(--line); }
+.nj-hub-landing .sub { margin-left: 4px; font: 500 12px/1.5 Pretendard, sans-serif; }
+.nj-hub-landing .nj-hub-card { min-width: 0; padding: 14px; border-radius: 14px; }
+
+.nj-hub-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.nj-hub-guide-card { min-height: 320px; }
+.nj-hub-guide-card h3 { margin-bottom: 6px; color: var(--home-green); font-size: 21px; }
+.nj-hub-guide-entry { display: block; padding-block: 7px; font-size: 14px; line-height: 1.45; }
+.nj-hub-guide-entry + .nj-hub-guide-entry { border-top: 1px solid var(--line); }
+.nj-hub-guide-badge {
+  display: inline-block;
+  margin-inline-start: 5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+.nj-hub-guide-date { color: var(--mute); font-size: 11px; }
+
+.nj-hub-news {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-block: 9px;
+}
+
+.nj-hub-news + .nj-hub-news { border-top: 1px solid var(--line); }
+.nj-hub-news-source { color: var(--mute); font-size: 11px; }
+.nj-hub-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.nj-hub-landing a.nj-hub-tag { background: var(--home-soft); color: var(--home-green); border-radius: 999px; }
+
+.nj-hub-resources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 14px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.nj-hub-resources > :is(.affiliate-panel, :last-child) { grid-column: 1 / -1; }
+.nj-hub-resources > .affiliate-panel { margin: 0; border-radius: 14px; }
+.nj-hub-resources .affiliate-product { border-radius: 14px; }
+.nj-hub-resources .affiliate-product .affiliate-cta {
+  align-self: flex-start;
+  min-height: 0;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: var(--home-accent);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.nj-hub-resources .nj-hub-rail-h { border-bottom: 1px solid var(--line); }
+.nj-hub-buy-grid { display: grid; gap: 8px; }
+.nj-hub-landing .nj-hub-buy-link { padding: 9px 12px; }
+.nj-hub-buy-cta {
+  align-self: flex-start;
+  margin-top: 5px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: var(--home-green);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .nj-hub-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .nj-hub-heading { margin-top: 17px; }
+  .nj-hub-heading h1 { font-size: 36px; }
+  .nj-hub-table th:first-child { width: 32%; }
+  .nj-hub-table th, .nj-hub-table td { padding-inline: 8px; }
+  .nj-hub-stat-note { display: block; margin-inline-start: 0; }
+  .nj-hub-toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nj-hub-guide-grid { gap: 10px; }
+  .nj-hub-landing .nj-hub-guide-card { min-height: 0; padding: 10px; }
+  .nj-hub-guide-card h3 { font-size: 18px; }
+  .nj-hub-resources { grid-template-columns: minmax(0, 1fr); }
+  .nj-hub-buy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

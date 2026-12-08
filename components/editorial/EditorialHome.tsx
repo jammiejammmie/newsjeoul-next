@@ -1,31 +1,166 @@
-import { DISCOVERY_ROUTES } from '@/lib/hubs/editorial/discoveries'
+﻿'use client'
+
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
-import './visuals.css'
-import type { Metadata } from 'next'
 import Link from 'next/link'
-import { EDITORIAL_DOCUMENTS } from '@/lib/hubs/editorial'
-import GuideExplorer from './GuideExplorer'
 import CostCompare from './CostCompare'
-import AffiliatePanel from './AffiliatePanel'
-import AffiliateFrame from './AffiliateFrame'
 import './editorial.css'
-export const metadata: Metadata = {
-  title: '뉴스저울 — 알고 고르면, 달라집니다',
-  description: '고장 해결부터 수리·교체 비교까지. 공식 자료로 확인하고, 필요한 지출을 판단하는 생활·디지털 가이드.',
-  alternates: { canonical: 'https://newsjeoul.co.kr/' },
-  openGraph: { title: '뉴스저울 — 알고 고르면, 달라집니다', description: '고장 해결부터 수리·교체 비교까지. 필요한 선택을 돕는 가이드.', url: 'https://newsjeoul.co.kr/', type: 'website' },
+
+export type HomeGuide = {
+  href: string
+  title: string
+  lead: string
+  category: string
+  format: string
+  image?: { src: string; illustration?: boolean }
+  updatedAt?: string
+  updatedLabel?: string
 }
-const format: Record<string,string> = { buying:'구매 판단',troubleshoot:'문제 해결',howto:'사용법',compare:'비교' }
-export default function EditorialHome() {
- const guides=Object.entries(EDITORIAL_DOCUMENTS).flatMap(([hub,docs])=>docs.map(d=>({href:`/hub/${hub}/${d.slug}`,title:d.title,lead:d.lead??'',category:DISCOVERY_ROUTES.includes(`/hub/${hub}/${d.slug}`)?'신박한 발견':({'energy-voucher':'생활·지원 제도','galaxy-buds4':'이어폰·오디오','galaxy-book5-pro':'노트북·주변기기','lg-gram-2026':'노트북·주변기기','robot-vacuum-2026':'생활가전','humidifier':'생활가전','carbon-heated-mat':'생활가전','melon-streaming':'구독 생활'} as Record<string,string>)[hub]??'스마트폰',format:format[d.format]??'가이드'})))
- const shopping = { slots: ['gram26-body','rv26-roborock','fold8-body'], context: '뉴스저울에서 다룬 제품의 판매 옵션을 비교하세요. 가격·재고·구성은 판매 페이지에서 확인할 수 있습니다.' }
- return <AffiliateFrame home placement={{ ...shopping, slots: ['book5-hub','buds4-case'] }}><div className="editorial-home">
-  <div className="editorial-mast"><span>THE EVERYDAY DECISION JOURNAL</span><span>문제를 풀고, 선택을 가볍게.</span></div>
-  <section className="editorial-hero"><div className="hero-copy"><span className="eyebrow">뉴스저울 생활 가이드</span><h1>알고 고르면,<br/><em>달라집니다.</em></h1><p>잘 쓰는 방법부터 다시 살 때의 기준까지.<br/>궁금한 순간에 꺼내 보는 실용적인 답.</p><a href="#guides" className="editorial-button">나에게 필요한 가이드 <span aria-hidden="true">↗</span></a></div><Link href="/hub/galaxy-buds4/single-bud-replacement" className="hero-feature"><div className="feature-art" aria-hidden="true"><Image src="/images/editorial/buds.webp" alt="" width={1200} height={800} unoptimized loading="eager" /><span>AI 제작 · 이어폰 개념 일러스트</span></div><div className="feature-body"><span className="eyebrow">이어폰 / 구매 판단</span><h2>한쪽을 잃었는데,<br/>둘 다 다시 사야 할까?</h2><p>단품 견적부터 새 세트 비교까지.<br/>버즈4 한쪽 분실 후 확인할 순서.</p><span className="feature-arrow" aria-hidden="true">↗</span></div></Link></section>
-  <div className="editorial-values"><span><b>01</b> 사기 전에 해결부터</span><span><b>02</b> 공식 자료와 판단을 구분</span><span><b>03</b> 가격보다 내 조건에 맞게</span></div>
-  <AffiliatePanel placement={shopping} title="관심 제품, 쿠팡에서 바로 비교" position="home-top" />
-  <section className="editorial-note"><span className="eyebrow">신박한 발견</span><h2>신기한 기능, 내게도 필요할까요?</h2><p>화면 달린 허브부터 귀에 거는 이어폰까지. 신기함 다음의 사용 조건과 추가 비용을 확인합니다.</p><Link href="/discoveries" className="editorial-button">신박한 발견 둘러보기 →</Link></section><GuideExplorer guides={guides}/><AffiliatePanel placement={{ ...shopping, slots: ['flip8-body','rv26-dreame'] }} title="읽고 비교했다면, 판매 옵션 확인" position="home-bottom" /><CostCompare/>
-  <section className="editorial-more"><div><span className="eyebrow">EXPLORE MORE</span><h2>관심 분야를 더 깊게.</h2><p>기존 가이드와 뉴스도 계속 찾아볼 수 있습니다.</p></div><div className="editorial-hubs">{[{label:'노트북',href:'/hub/galaxy-book5-pro'},{label:'생활가전',href:'/hub/robot-vacuum-2026'},{label:'겨울 가습기',href:'/hub/humidifier'},{label:'겨울 탄소매트',href:'/hub/carbon-heated-mat'},{label:'구독 생활',href:'/hub/melon-streaming'},{label:'지원 제도',href:'/hub/youth-savings-account'}].map(x=><Link key={x.href} href={x.href}>{x.label}<span aria-hidden="true">↗</span></Link>)}</div></section>
-  <aside className="editorial-note"><h2>읽는 사람의 선택이 먼저입니다.</h2><p>공식 자료를 바탕으로 AI가 작성한 가이드입니다. 직접 사용·시험한 후기와 구분하며, 확인하지 않은 가격이나 최저가를 약속하지 않습니다. 일부 글에는 쿠팡 파트너스 링크가 있으며, 이를 통해 구매하면 일정액의 수수료를 제공받습니다.</p></aside>
- </div></AffiliateFrame>
+
+type FeaturedGuide = HomeGuide & { image: NonNullable<HomeGuide['image']> }
+
+const INITIAL_COUNT = 10
+
+function FeaturedCarousel({ guides }: { guides: FeaturedGuide[] }) {
+  const track = useRef<HTMLUListElement>(null)
+  const [position, setPosition] = useState({ first: 1, atStart: true, atEnd: false })
+
+  useEffect(() => {
+    const list = track.current
+    if (!list) return
+
+    function updatePosition() {
+      if (!list) return
+      const itemWidth = list.children[1]?.getBoundingClientRect().left
+      const firstLeft = list.firstElementChild?.getBoundingClientRect().left
+      const step = itemWidth !== undefined && firstLeft !== undefined ? itemWidth - firstLeft : 0
+      setPosition({
+        first: step > 0 ? Math.floor((list.scrollLeft + 1) / step) + 1 : 1,
+        atStart: list.scrollLeft < 1,
+        atEnd: list.scrollWidth - list.clientWidth - list.scrollLeft < 2,
+      })
+    }
+
+    const observer = new ResizeObserver(updatePosition)
+    observer.observe(list)
+    list.addEventListener('scroll', updatePosition, { passive: true })
+    return () => {
+      observer.disconnect()
+      list.removeEventListener('scroll', updatePosition)
+    }
+  }, [])
+
+  function move(direction: number) {
+    const list = track.current
+    const first = list?.firstElementChild
+    const second = first?.nextElementSibling
+    if (!list || !first || !second) return
+
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left
+    const distance = list.scrollLeft / step
+    const next = direction > 0 ? Math.floor(distance + 0.005) + 1 : Math.ceil(distance - 0.005) - 1
+    list.scrollTo({ left: next * step })
+  }
+
+  return (
+    <section className="nj-featured" aria-label="대표 가이드">
+      <ul className="nj-featured-track" id="featured-guides" ref={track}>
+        {guides.map((guide, index) => (
+          <li key={guide.href}>
+            <Link href={guide.href} className="nj-featured-card">
+              <Image src={guide.image.src} alt="" fill sizes="(max-width: 760px) 85vw, 315px" unoptimized
+                loading={index === 0 ? 'eager' : 'lazy'} />
+              {guide.image.illustration && <span className="nj-featured-credit">AI 재현 이미지</span>}
+              <div className="nj-featured-copy">
+                <span>{guide.category} · {guide.format}</span>
+                <h2>{guide.title}</h2>
+                <p>{guide.lead}</p>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <span className="nj-featured-position" aria-live="polite" aria-atomic="true">
+        <span className="sr-only">첫 번째로 보이는 가이드 위치 </span>{position.first} / {guides.length}
+      </span>
+      <button className="nj-featured-prev" type="button" aria-controls="featured-guides"
+        aria-label="이전 대표 가이드" disabled={position.atStart} onClick={() => move(-1)}>‹</button>
+      <button className="nj-featured-next" type="button" aria-controls="featured-guides"
+        aria-label="다음 대표 가이드" disabled={position.atEnd} onClick={() => move(1)}>›</button>
+    </section>
+  )
+}
+
+export default function EditorialHome({ guides, featured }: {
+  guides: HomeGuide[]
+  featured: FeaturedGuide[]
+}) {
+  const [category, setCategory] = useState('전체')
+  const [limit, setLimit] = useState(INITIAL_COUNT)
+  const categories = Array.from(new Set(guides.map(guide => guide.category)))
+  const filtered = category === '전체' ? guides : guides.filter(guide => guide.category === category)
+
+  return (
+    <div className="nj-home-content nj-home-wrap">
+      <FeaturedCarousel guides={featured} />
+      <p className="nj-home-disclosure">쿠팡 파트너스 링크로 구매 시 일정액의 수수료를 받습니다.</p>
+
+      <section id="guides" className="nj-home-guides" aria-labelledby="home-guides-title">
+        <div className="nj-home-guides-heading">
+          <h2 id="home-guides-title">많이 읽은 가이드</h2>
+          <p>자주 마주치는 생활·디지털 질문을 편집부가 골랐습니다.</p>
+        </div>
+        <div className="nj-home-filters" role="group" aria-label="가이드 분야">
+          {['전체', ...categories].map(label => (
+            <button key={label} type="button" aria-pressed={category === label} onClick={() => {
+              setCategory(label)
+              setLimit(INITIAL_COUNT)
+            }}>{label}</button>
+          ))}
+        </div>
+        <p className="sr-only" aria-live="polite">{filtered.length}개 중 {Math.min(limit, filtered.length)}개 표시</p>
+        <ol className="nj-home-grid" aria-label={`${category} 가이드`}>
+          {filtered.slice(0, limit).map((guide, index) => (
+            <li key={guide.href}>
+              <Link href={guide.href} className="nj-home-guide">
+                <div className="nj-home-guide-art">
+                  {guide.image ? <Image src={guide.image.src} alt="" fill sizes="(max-width: 760px) 45vw, 207px" unoptimized />
+                    : <span className="nj-home-guide-placeholder" aria-hidden="true">{guide.category}</span>}
+                  <span className="nj-home-guide-number" aria-hidden="true">{index + 1}</span>
+                  {guide.image?.illustration && <span className="nj-home-guide-credit">AI 재현</span>}
+                </div>
+                <div className="nj-home-guide-copy">
+                  <p className="nj-home-guide-category">{guide.category}</p>
+                  <h3>{guide.title}</h3>
+                  <span className="nj-home-guide-format">{guide.format}</span>
+                  {guide.updatedAt && <time dateTime={guide.updatedAt}>{guide.updatedLabel} 업데이트</time>}
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ol>
+        {filtered.length > limit && (
+          <button className="nj-home-more-guides" type="button" onClick={() => setLimit(limit + INITIAL_COUNT)}>가이드 더 보기</button>
+        )}
+      </section>
+
+      <section className="nj-home-intro" aria-labelledby="home-title">
+        <div>
+          <h1 id="home-title">알고 고르면,<br /><mark>달라집니다.</mark></h1>
+          <p>고장 해결부터 수리·교체 비교까지. 뉴스저울은 공식 자료를 바탕으로 필요한 선택을 돕습니다.</p>
+          <Link href="/about" className="nj-home-cta">뉴스저울 소개 <span aria-hidden="true">→</span></Link>
+        </div>
+        <dl className="nj-home-stats">
+          <div><dt>가이드</dt><dd>{guides.length}</dd></div>
+          <div><dt>생활·디지털 분야</dt><dd>{categories.length}</dd></div>
+          <div><dt>대표 가이드</dt><dd>{featured.length}</dd></div>
+          <div><dt>비교 가이드</dt><dd>{guides.filter(guide => guide.format === '비교').length}</dd></div>
+        </dl>
+        <details className="nj-home-cost">
+          <summary>수리·교체 비용 계산기</summary>
+          <CostCompare />
+        </details>
+      </section>
+    </div>
+  )
 }
