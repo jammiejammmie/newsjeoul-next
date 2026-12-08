@@ -5,12 +5,13 @@ import type { HubAffiliateSlot } from '@/lib/hubs'
 import type { AffiliatePlacement } from '@/lib/affiliate-placements'
 import './affiliate.css'
 
-export default function AffiliatePanel({ placement, fallback = [], title = '쿠팡에서 상품 보기', compact = false, position = 'bottom' }: {
+export default function AffiliatePanel({ placement, fallback = [], title = '쿠팡에서 상품 보기', compact = false, position = 'bottom', showDisclosure = true }: {
   placement: AffiliatePlacement | null
   fallback?: HubAffiliateSlot[]
   title?: string
   compact?: boolean
   position?: string
+  showDisclosure?: boolean
 }) {
   const candidates = placement
     ? placement.slots.flatMap(id => { const found = findAffiliateSlot(id); return found?.entry.targetUrl ? [found.entry] : [] })
@@ -21,7 +22,7 @@ export default function AffiliatePanel({ placement, fallback = [], title = '쿠�
     <aside aria-label="쿠팡 파트너스 광고" data-affiliate-panel data-affiliate-position={position} className={`affiliate-panel${compact ? ' affiliate-compact' : ''}`}>
       <span className="affiliate-label">광고 · 쿠팡 파트너스</span>
       <strong className="affiliate-title">{title}</strong>
-      <p className="affiliate-disclosure">{COUPANG_DISCLOSURE}</p>
+      {showDisclosure && <p className="affiliate-disclosure">{COUPANG_DISCLOSURE}</p>}
       {placement?.context && <p className="affiliate-context">{placement.context}</p>}
       <div className="affiliate-products">
         {slots.map(slot => {

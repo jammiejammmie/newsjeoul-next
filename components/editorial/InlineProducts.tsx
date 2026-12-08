@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { affiliateProduct, productImage, COUPANG_DISCLOSURE } from '@/lib/affiliate-products'
+import { affiliateProduct, productImage } from '@/lib/affiliate-products'
 import { findAffiliateSlot } from '@/lib/hubs'
 import type { HubInlineProduct, HubPickRow, HubRelatedGuide } from '@/lib/hubs'
 import './affiliate.css'
@@ -8,7 +8,6 @@ import './affiliate.css'
 // 가이드 글 수익 동선(DEC-042 «거미줄»). 규칙 검사는 lib/hubs/affiliate-web.ts.
 // - 상품마다 «왜 눌러야 하나» 1~2문장 바로 아래 카드 하나. 링크가 아직 없는 슬롯은 이유까지 통째로 숨긴다
 //   (이유만 남은 문단·죽은 버튼 금지).
-// - 고지 문구는 AffiliatePanel 과 같은 문장(lib/affiliate-products.ts COUPANG_DISCLOSURE)을 쓴다.
 
 function live(slot: string) {
   const found = findAffiliateSlot(slot)
@@ -21,12 +20,11 @@ function priceLine(checkedAt?: string, price?: number) {
   return `${price.toLocaleString('ko-KR')}원${day ? ` · ${day} 확인` : ''} · 가격은 바뀔 수 있어요`
 }
 
-export function InlineProducts({ items, showDisclosure }: { items: HubInlineProduct[]; showDisclosure: boolean }) {
+export function InlineProducts({ items }: { items: HubInlineProduct[] }) {
   const rows = items.flatMap((it) => { const e = live(it.slot); return e ? [{ it, e }] : [] })
   if (!rows.length) return null
   return (
     <div className="inline-products">
-      {showDisclosure && <p className="affiliate-disclosure inline-disclosure">광고 · {COUPANG_DISCLOSURE}</p>}
       {rows.map(({ it, e }) => {
         const p = affiliateProduct(e)
         const img = productImage(p)

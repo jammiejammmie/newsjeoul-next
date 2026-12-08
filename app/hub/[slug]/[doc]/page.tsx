@@ -8,6 +8,7 @@ import AffiliatePanel from '@/components/editorial/AffiliatePanel'
 import { InlineProducts, PickTable, RelatedGuides, DataTable, BlockFigures, Toc } from '@/components/editorial/InlineProducts'
 import AffiliateFrame from '@/components/editorial/AffiliateFrame'
 import ArticleText from '@/components/editorial/ArticleText'
+import { COUPANG_DISCLOSURE } from '@/lib/affiliate-products'
 import { searchEntryPlacement } from '@/lib/affiliate-placements'
 import { editorialSlots } from '@/lib/hubs/editorial'
 import type { Metadata } from 'next'
@@ -16,7 +17,7 @@ import { notFound } from 'next/navigation'
 import '../../hub.css'
 import '../../doc-v2.css'
 import { splitTerm } from '@/lib/hubs/editorial/doc-design'
-import { resolveHubConfig, getHubDocument, getHubDocuments } from '@/lib/hubs'
+import { findAffiliateSlot, resolveHubConfig, getHubDocument, getHubDocuments } from '@/lib/hubs'
 import type { HubAffiliateSlot } from '@/lib/hubs'
 
 const BASE = 'https://newsjeoul.co.kr'
@@ -120,8 +121,11 @@ export default async function HubDocPage(
   // 링크 금지 허브(§8.3 신차·정책)는 슬롯 자체가 없으므로 섹션이 통째로 빠진다.
   const affiliateSlots = hub.affiliate.allowed ? (document.affiliateSlotIds ? editorialSlots(document, hub.affiliate.slots) : pickSlots(document.format, hub.affiliate.slots)) : []
 
-  const choices = QUICK_CHOICES[`/hub/${slug}/${document.slug}`]
-  const placement = choices ? { slots: choices.slots ?? affiliateSlots.map(s => s.slot), context: choices.adContext ?? '선택한 조건에 맞춰 상품명·옵션·구성품을 확인하세요.' } : searchEntryPlacement(`/hub/${slug}/${document.slug}`)
+  const path = `/hub/${slug}/${document.slug}`
+  const choices = QUICK_CHOICES[path]
+  const placement = !hub.affiliate.allowed ? null : choices
+    ? { slots: choices.slots ?? affiliateSlots.map(s => s.slot), context: choices.adContext ?? '선택한 조건에 맞춰 상품명·옵션·구성품을 확인하세요.' }
+    : searchEntryPlacement(path)
 
   // This full buying guide presents product cards only after the selection and cost sections.
   const deferredShopping = (slug === 'humidifier' && document.slug === 'winter-type-cleaning-running-cost')
@@ -129,8 +133,13 @@ export default async function HubDocPage(
     || (slug === 'galaxy-z-flip8' && document.slug === 'screen-film-warning')
     || (slug === 'robot-vacuum-2026' && document.slug === 'consumable-model-code-check')
   const { body: bodyBlocks, faq } = splitFaq(document.blocks)
-  // 가이드 수익 동선(DEC-042): 첫 카드가 나오는 칸에 고지 한 번.
-  const firstProductBlock = bodyBlocks.findIndex((b) => b.products?.length)
+  const hasLiveSlot = (slot: string) => Boolean(findAffiliateSlot(slot)?.entry.targetUrl)
+  const hasAffiliate = hub.affiliate.allowed && (
+    (placement ? placement.slots.some(hasLiveSlot) : affiliateSlots.length > 0)
+    || bodyBlocks.some((block) => block.products?.some(({ slot }) => hasLiveSlot(slot)))
+    || choices?.rows.some(({ href }) => href.startsWith('/go/') && hasLiveSlot(href.slice(4)))
+  )
+  const disclosure = hasAffiliate && <p className="affiliate-disclosure">{COUPANG_DISCLOSURE}</p>
 
   const schema = {
     '@context': 'https://schema.org',
@@ -191,6 +200,7 @@ export default async function HubDocPage(
         {document.lead && (
           <p className="d2-lead">{document.lead}</p>
         )}
+        {!document.toc && !choices && disclosure}
 
         {/* 2026-11-30(사용자 지적): 작성자 줄은 «필명 · 갱신일»만. «AI 도구로 정리»·«편집부 필명» 문구는 화면에서 뺀다 —
             필명·AI 도구 사용 고지는 /editors 한 곳(이름 링크)과 화면 밖 구조 데이터에 둔다. */}
@@ -203,14 +213,16 @@ export default async function HubDocPage(
         </div>
 
         {choices && <QuickChoice guide={choices} />}
-        <ArticleVisual path={`/hub/${slug}/${document.slug}`} />
+        {!document.toc && choices && disclosure}
+        <ArticleVisual path={path} />
         {/* 요약 카드(답)를 먼저, 실사 그림은 옆(PC)·아래(모바일). 첫 화면 그림은 우선 불러온다(LCP). */}
         {(document.toc || document.hero) && (
           <div className={`d2-lede${document.toc && document.hero ? '' : ' d2-lede-single'}`}>
-            {document.toc && <ArticleDecisionVisual path={`/hub/${slug}/${document.slug}`} />}
+            {document.toc && <ArticleDecisionVisual path={path} />}
             {document.hero && <BlockFigures items={[document.hero]} priority />}
           </div>
         )}
+        {document.toc && disclosure}
         {document.toc && <Toc items={[...bodyBlocks.map((b, i) => ({ id: `sec-${i}`, label: b.heading })), ...(faq.length ? [{ id: 'sec-faq', label: FAQ_HEADING }] : []), ...(document.relatedGuides?.length ? [{ id: 'sec-related', label: '함께 보면 좋은 가이드' }] : [])]} />}
         <article id="article-details" className="d2-article">
           {bodyBlocks.map((b, i) => (
@@ -242,10 +254,10 @@ export default async function HubDocPage(
               {b.figures?.length ? <BlockFigures items={b.figures} /> : null}
               {b.table && <DataTable caption={b.table.caption} head={b.table.head} rows={b.table.rows} />}
               {b.pickTable && <PickTable caption={b.pickTable.caption} rows={b.pickTable.rows} />}
-              {b.products?.length ? <InlineProducts items={b.products} showDisclosure={i === firstProductBlock} /> : null}
-              <ArticleInlineVisual path={`/hub/${slug}/${document.slug}`} index={i} />
-              {i === 2 && !document.toc && <ArticleDecisionVisual path={`/hub/${slug}/${document.slug}`} />}
-              {(deferredShopping ? i === bodyBlocks.length - 1 : i === 1 && bodyBlocks.length >= 4) && <AffiliatePanel placement={placement} fallback={affiliateSlots} title="관련 상품 가격·옵션 비교" position="middle" />}
+              {hub.affiliate.allowed && b.products?.length ? <InlineProducts items={b.products} /> : null}
+              <ArticleInlineVisual path={path} index={i} />
+              {i === 2 && !document.toc && <ArticleDecisionVisual path={path} />}
+              {(deferredShopping ? i === bodyBlocks.length - 1 : i === 1 && bodyBlocks.length >= 4) && <AffiliatePanel placement={placement} fallback={affiliateSlots} title="관련 상품 가격·옵션 비교" position="middle" showDisclosure={false} />}
             </section>
           ))}
         </article>
@@ -275,7 +287,7 @@ export default async function HubDocPage(
         {/* 2026-11-30(사용자 지적): 글 끝 «근거와 확인처» 칸을 두지 않는다. 출처는 숫자 문장 안 기관명·판단표 아래 한 줄로만.
             sourceNote 데이터는 남겨 두되 화면에 그리지 않는다(사블_품질기준_공통.md «근거 칸 문구 규칙»). */}
 
-        {choices ? <QuickChoice guide={choices} summary /> : !deferredShopping && <AffiliatePanel placement={placement} fallback={affiliateSlots} />}
+        {choices ? <QuickChoice guide={choices} summary /> : !deferredShopping && <AffiliatePanel placement={placement} fallback={affiliateSlots} showDisclosure={false} />}
 
         <div className="d2-back">
           <Link href={`/hub/${slug}`}>

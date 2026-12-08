@@ -2,7 +2,7 @@ import snapshot from './hubs/coupang-snapshot.json'
 import type { HubAffiliateSlot } from './hubs/types'
 type Product = {key:string;name:string;price:number;image?:string;checkedAt?:string}
 const products = snapshot as Record<string,Product>
-/** 쿠팡 파트너스 고지 문장 한 곳(AffiliatePanel·InlineProducts 공용). */
+/** 쿠팡 파트너스 공통 고지 문장. */
 export const COUPANG_DISCLOSURE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
 export function affiliateProduct(slot:HubAffiliateSlot): Product | undefined {
  const p=products[slot.slot]; if(!p || !slot.targetUrl)return
