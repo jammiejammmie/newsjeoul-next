@@ -116,7 +116,7 @@ export const galaxyBook5Pro: HubConfig = {
   affiliate: {
     allowed: true,
     slots: [
-      { slot: 'book5-body', label: '갤럭시북5 프로', network: 'coupang', kind: 'device', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9799804694&itemId=29344177361&vendorItemId=91898171251&traceid=V0-153-1db8c3d491dc26f2&clickBeacon=40298330-f1d0-11f1-ae94-bff2eacfd9cf%7E3&requestid=20261207085335607112604361&token=31850C%7CMIXED&pt=1&slot=1' },
+      { slot: 'book5-body', label: '갤럭시북5 프로', network: 'coupang', kind: 'device', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9099527936&itemId=26748375545&vendorItemId=91690952824&traceid=V0-153-e4eb549e07f5b4c2&clickBeacon=48355160-f2cc-11f1-9c8b-e6ee0ad09ccc%7E3&requestid=20261208145742321130575788&token=31850C%7CMIXED&pt=1&slot=1' },
       { slot: 'book5-hub', label: 'USB-C 멀티허브', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=8830592845&itemId=25731053941&vendorItemId=92719635714&traceid=V0-153-b695772c4829b301&clickBeacon=cca83a80-ea01-11f1-9153-a2bb5f79c92a%7E3&requestid=20261127102807382125049397&token=31850C%7CMIXED&pt=1&slot=1' },
       { slot: 'book5-pouch', label: '노트북 파우치', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=6589286352&itemId=24901713774&vendorItemId=91908220501&traceid=V0-153-10f05df9ca1954a2&clickBeacon=56388bf0-ef4e-11f1-b4ea-9be6f903cc16%7E3&requestid=20261204041835761024727873&token=31850C%7CMIXED&pt=1&slot=1' },
     ],
@@ -139,7 +139,7 @@ export const galaxyBook5Pro: HubConfig = {
 
   schema: {
     brand: 'Samsung',
-    price: 3299000,
+    price: 3099000,
     currency: 'KRW',
   },
 }
