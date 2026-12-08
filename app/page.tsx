@@ -36,7 +36,11 @@ const featureImages = {
   '/hub/lg-gram-2026/ram-ssd-1sey4q': { src: '/images/editorial/gram.webp', illustration: true },
   '/hub/robot-vacuum-2026/troubleshoot-vtxdcs': { src: '/images/editorial/robot.webp', illustration: true },
   '/hub/galaxy-z-fold8/fold8-vs-ultra-reading-camera': { src: '/images/editorial/fold.webp', illustration: true },
-  '/hub/humidifier/window-condensation-before-buying': { src: '/images/editorial/condensation-blog-check.png' },
+  '/hub/humidifier/window-condensation-before-buying': { src: '/images/editorial/home-humidifier.webp', illustration: true },
+  '/hub/galaxy-buds4/case-not-charging': { src: '/images/editorial/home-case.webp', illustration: true },
+  '/hub/galaxy-buds4/buds4-vs-buds4-pro': { src: '/images/editorial/home-compare.webp', illustration: true },
+  '/hub/galaxy-buds4/eartip-fit': { src: '/images/editorial/home-eartip.webp', illustration: true },
+  '/hub/galaxy-buds4/with-iphone': { src: '/images/editorial/home-iphone.webp', illustration: true },
 } satisfies Record<string, NonNullable<HomeGuide['image']>>
 
 const dateFormat = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', timeZone: 'Asia/Seoul' })
