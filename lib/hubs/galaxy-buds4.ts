@@ -154,7 +154,7 @@ export const galaxyBuds4: HubConfig = {
 
   schema: {
     brand: 'Samsung',
-    price: 236300,
+    price: 243180,
     currency: 'KRW',
   },
 }
