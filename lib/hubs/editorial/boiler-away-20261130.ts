@@ -17,10 +17,10 @@ export const BOILER_AWAY_20261130: Record<string, HubDocument[]> = {
     tags: ['보일러외출모드', '보일러외출모드가스비', '보일러외출모드온도', '보일러외출모드온수', '보일러외출모드동파', '외출모드예약모드차이', '장기간외출시보일러', '지역난방외출모드', '외풍차단', '외풍차단비닐후기', '난방비절약방법', '겨울난방'],
     sourceNote: null,
     relatedGuides: [
-      { title: '2026 에너지바우처 동절기 신청, 대상·금액·잔액조회', href: '/hub/energy-voucher/winter-application-balance-2026', why: '난방비를 지원받을 수 있는지, 받았다면 잔액이 얼마인지 먼저 확인할 때' },
+      { title: '2026 에너지바우처 동절기 신청, 대상·금액·잔액조회 (12월 확인)', href: '/hub/energy-voucher/winter-application-balance-2026', why: '난방비를 지원받을 수 있는지, 받았다면 잔액이 얼마인지 먼저 확인할 때' },
       { title: '탄소매트 고르는 법: 최고온도·예열·세탁·전기료', href: '/hub/carbon-heated-mat/buying-temperature-wash-cost', why: '보일러 온도를 올리지 않고 잠자리만 데우는 매트를 고를 때' },
       { title: '가습기 켜면 창문 결로, 새 가습기·제습기부터 사야 할까?', href: '/hub/humidifier/window-condensation-before-buying', why: '에어캡·방풍비닐을 붙인 뒤 창에 물방울이 맺히기 시작했을 때' },
-      { title: '겨울 가습기 고르는 법: 가열식·기화식·초음파식 비교', href: '/hub/humidifier/winter-type-cleaning-running-cost', why: '난방으로 건조해진 집에 가습기를 들일지 고민할 때' },
+      { title: '겨울 가습기 고르는 법: 전기료·세척까지 3가지 방식 비교', href: '/hub/humidifier/winter-type-cleaning-running-cost', why: '난방으로 건조해진 집에 가습기를 들일지 고민할 때' },
     ],
     blocks: [
       {

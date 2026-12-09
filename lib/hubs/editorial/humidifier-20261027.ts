@@ -4,7 +4,7 @@ export const HUMIDIFIER_20261027: Record<string, HubDocument[]> = {
   "humidifier": [
     {
       "slug": "winter-type-cleaning-running-cost",
-      "title": "겨울 가습기 고르는 법: 가열식·기화식·초음파식, 전기료와 세척 비교",
+      "title": "겨울 가습기 고르는 법: 전기료·세척까지 3가지 방식 비교",
       "format": "buying",
       "lead": "밤새 쓸 가습기는 본체 가격보다 전력·필터·세척 부담을 함께 봐야 합니다. 기화식은 필터와 팬 소음, 가열식은 뜨거운 증기와 전력, 초음파식은 물이 닿는 부품의 세척 조건부터 비교하세요.",
       "generatedBy": "ai-source-checked",

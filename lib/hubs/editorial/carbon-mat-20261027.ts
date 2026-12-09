@@ -3,7 +3,7 @@ import type { HubDocument } from '../index'
 export const CARBON_MAT_20261027: Record<string, HubDocument[]> = {
   'carbon-heated-mat': [{
     slug: 'buying-temperature-wash-cost',
-    title: '탄소매트 고르는 법: 최고온도·예열·세탁·전기료를 한 번에 비교하기',
+    title: '탄소매트 고르는 법: 최고온도·예열·세탁·전기료 4가지 비교',
     format: 'buying',
     lead: '탄소매트라는 이름만으로 전자파·전기료·보온 성능이 정해지지 않습니다. 침대에서 쓸 방향과 크기를 먼저 정하고, 최대 표면온도·온도편차·예열시간·세탁 조건·정확한 KC 인증 모델을 함께 확인하세요.',
     generatedBy: 'ai-source-checked',

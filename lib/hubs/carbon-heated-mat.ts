@@ -10,7 +10,7 @@ export const carbonHeatedMat: HubConfig = {
   verdict: '탄소라는 이름보다 실제 발열 구역·온도편차·세탁 제한·정확한 인증 모델을 먼저 확인하세요.',
   evergreen: {
     howto: {label:'사용·세탁',items:[]}, troubleshoot: {label:'과열·고장',items:[]}, compare: {label:'종류 비교',items:[]},
-    buying: {label:'겨울 구매 판단',items:[{title:'탄소매트 고르는 법: 최고온도·예열·세탁·전기료를 한 번에 비교하기',slug:'buying-temperature-wash-cost',badge:'표',updatedAt:'2026-10-27'}]}
+    buying: {label:'겨울 구매 판단',items:[{title:'탄소매트 고르는 법: 최고온도·예열·세탁·전기료 4가지 비교',slug:'buying-temperature-wash-cost',badge:'표',updatedAt:'2026-10-27'}]}
   },
   specsTitle: '구매할 때 비교할 항목',
   specs: [{label:'온도',value:'최고온도와 위치별 편차'},{label:'설치',value:'발열 구역·머리 방향·전원선'},{label:'관리',value:'세탁 횟수·코스·건조 조건'},{label:'비용',value:'본체·별도 패드·사용 전력'}],

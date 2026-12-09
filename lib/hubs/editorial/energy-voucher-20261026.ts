@@ -4,12 +4,12 @@ export const ENERGY_VOUCHER_20261026: Record<string, HubDocument[]> = {
  'energy-voucher': [{
   "slug": "winter-application-balance-2026",
   "format": "howto",
-  "title": "2026 에너지바우처 동절기 신청, 대상·금액·잔액조회 한 번에 확인",
+  "title": "2026 에너지바우처 동절기 신청, 대상·금액·잔액조회 (12월 확인)",
   "lead": "신청은 2026년 12월 31일까지, 동절기 사용은 2027년 5월 31일까지입니다. 기초생활수급 자격과 세대원 특성을 함께 충족해야 하며, 작년에 받았어도 이사했다면 신청 상태를 다시 확인해야 합니다.",
   "generatedBy": "ai-source-checked",
-  "updatedAt": "2026-10-26T10:55:00+09:00",
+  "updatedAt": "2026-12-10T06:40:00+09:00",
   "affiliateSlotIds": [],
-  "sourceNote": "2026-10-26 확인. 공식 원문을 대조한 AI 작성 안내이며 개인별 수급 결정을 대신하지 않습니다. 지원 기준·연간 금액·일정: https://www.energyv.or.kr/info/support_info.do\n자동·신규·대리 신청과 서류: https://www.energyv.or.kr/info/apl_info.do\n요금차감·국민행복카드 사용: https://www.energyv.or.kr/info/use_info.do\n현재 잔액조회 경로: https://www.energyv.or.kr/info/balance_inquiry.do\n동절기 안내 보도자료 · 2026-09-30: https://www.energy.or.kr/front/board/View3.do?boardMngNo=3&boardNo=10025025\n2026 사업·사전 예외 지급 안내 · 2026-06-22: https://www.energy.or.kr/front/board/View3.do?boardMngNo=3&boardNo=10024988",
+  "sourceNote": "2026-10-26 확인, 2026-12-10 신청·사용 기간·지원금액·대상 재확인. 공식 원문을 대조한 AI 작성 안내이며 개인별 수급 결정을 대신하지 않습니다. 지원 기준·연간 금액·일정: https://www.energyv.or.kr/info/support_info.do\n자동·신규·대리 신청과 서류: https://www.energyv.or.kr/info/apl_info.do\n요금차감·국민행복카드 사용: https://www.energyv.or.kr/info/use_info.do\n현재 잔액조회 경로: https://www.energyv.or.kr/info/balance_inquiry.do\n동절기 안내 보도자료 · 2026-09-30: https://www.energy.or.kr/front/board/View3.do?boardMngNo=3&boardNo=10025025\n2026 사업·사전 예외 지급 안내 · 2026-06-22: https://www.energy.or.kr/front/board/View3.do?boardMngNo=3&boardNo=10024988",
   "blocks": [
     {
       "heading": "1. 기초생활수급자면 모두 받을까? 두 조건을 함께 봅니다",

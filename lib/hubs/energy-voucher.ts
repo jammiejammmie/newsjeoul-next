@@ -16,7 +16,7 @@ export const energyVoucher: HubConfig = {
   newsKeywords:['에너지바우처'], newsExclude:['소상공인'],
   verdict:'연간 총액을 겨울에 새로 받는 돈으로 생각하지 마세요. 올해 신청 상태와 여름 사용액, 현재 난방 고지서 정보를 함께 확인하는 것이 먼저입니다.',
   evergreen: {
-    howto:{label:'신청부터 사용까지',items:[{title:'2026 에너지바우처 동절기 신청, 대상·금액·잔액조회 한 번에 확인',slug:'winter-application-balance-2026',badge:'표',updatedAt:'2026-10-26'}]},
+    howto:{label:'신청부터 사용까지',items:[{title:'2026 에너지바우처 동절기 신청, 대상·금액·잔액조회 (12월 확인)',slug:'winter-application-balance-2026',badge:'표',updatedAt:'2026-12-10'}]},
     troubleshoot:{label:'이사·잔액·미사용',items:[]},
     compare:{label:'사용 방식과 중복지원',items:[]},
     buying:{label:'신청 준비',items:[]},
