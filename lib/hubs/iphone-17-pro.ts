@@ -159,7 +159,7 @@ export const iphone17Pro: HubConfig = {
 
   schema: {
     brand: 'Apple',
-    price: 1614750,
+    price: 1680500,
     currency: 'KRW',
   },
 }
