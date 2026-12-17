@@ -124,7 +124,7 @@ export const lgGram2026: HubConfig = {
   affiliate: {
     allowed: true,
     slots: [
-      { slot: 'gram26-body', label: 'LG 그램 2026', network: 'coupang', kind: 'device', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9877229267&itemId=29592271695&vendorItemId=96496068935&traceid=V0-153-679152da9db1f3a6&requestid=20261217084431024107839661&token=31850C%7CMIXED&pt=0&slot=8' },
+      { slot: 'gram26-body', label: 'LG 그램 2026', network: 'coupang', kind: 'device', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9878028901&itemId=29594931904&vendorItemId=96498587719&traceid=V0-153-35f0c12f3eaf3818&requestid=20261218064559854309724684&token=31850C%7CMIXED&pt=0&slot=8' },
       { slot: 'gram26-hub', label: 'USB-C 멀티허브', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9648099447&itemId=28834928626&vendorItemId=95769494562&traceid=V0-153-f0cb092da874a2a8&requestid=20261204041837450019442798&token=31850C%7CGM&pt=0&slot=2' },
       { slot: 'gram26-skin', label: '그램 키스킨', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9338585641&itemId=27671067574&vendorItemId=94633223776&traceid=V0-153-2f490e9e2844347b&clickBeacon=4aa95ea0-f2cc-11f1-9612-e7092873c23e%7E3&requestid=20261208145746439033413397&token=31850C%7CMIXED&pt=1&slot=1' },
     ],
@@ -146,7 +146,7 @@ export const lgGram2026: HubConfig = {
 
   schema: {
     brand: 'LG',
-    price: 2618000,
+    price: 27000,
     currency: 'KRW',
   },
 }
