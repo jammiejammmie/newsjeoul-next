@@ -132,7 +132,7 @@ export const robotVacuum2026: HubConfig = {
     slots: [
       { slot: 'rv26-roborock', label: '로보락 S10 MaxV Slim', network: 'coupang', kind: 'device', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9360875400&itemId=27775039726&vendorItemId=94735440608&traceid=V0-153-0e576ee32b6beae5&requestid=20261013090633210123081959&token=31850C%7CMIXED&pt=0&slot=1' },
       { slot: 'rv26-dreame', label: '드리미 매트릭스10 울트라', network: 'coupang', kind: 'device', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=8847758208&itemId=25790686999&vendorItemId=92778445186&traceid=V0-153-cb6fa2ecec5736b3&clickBeacon=44384240-fa63-11f1-9e5d-b20d8177304b%7E3&requestid=20261218064607800223519122&token=31850C%7CMIXED&pt=1&slot=1' },
-      { slot: 'rv26-parts', label: '로봇청소기 소모품', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9458816476&itemId=28144165255&vendorItemId=96353788743&traceid=V0-153-228ba8354e19eef0&clickBeacon=b7a97ef0-f929-11f1-bfff-0ce093b75e68%7E3&requestid=20261216172139477238641105&token=31850C%7CMIXED&pt=1&slot=1' },
+      { slot: 'rv26-parts', label: '로봇청소기 소모품', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=8098667185&itemId=22900027945&vendorItemId=89934546107&traceid=V0-153-2bdf943ae5428378&requestid=20261219063405877258719097&token=31850C%7CGM&pt=0&slot=3' },
     ],
   },
 
