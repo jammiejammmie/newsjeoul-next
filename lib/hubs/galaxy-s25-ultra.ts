@@ -120,7 +120,7 @@ export const galaxyS25Ultra: HubConfig = {
     allowed: true,
     slots: [
       { slot: 's25u-body', label: 'S25 울트라 자급제', network: 'coupang', kind: 'device', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=8493748833&itemId=24580285351&vendorItemId=91974927110&traceid=V0-153-4ea9d7659b43ec03&requestid=20261214162140291315478813&token=31850C%7CMIXED&pt=0&slot=6' },
-      { slot: 's25u-spen', label: 'S25 울트라 호환 S펜', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=8631414198&itemId=25627538586&vendorItemId=92617743298&traceid=V0-153-9062c1d63e591488&clickBeacon=3d1b1f50-fa63-11f1-acb0-3289e31dfda6%7E3&requestid=20261218064555859131391345&token=31850C%7CMIXED&pt=1&slot=1' },
+      { slot: 's25u-spen', label: 'S25 울트라 호환 S펜', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9317727393&itemId=27613870306&vendorItemId=94576973974&traceid=V0-153-bf480e720e205163&clickBeacon=f2d51db0-fbed-11f1-8cd2-480ee957ee96%7E3&requestid=20261220055122444005149192&token=31850C%7CMIXED&pt=1&slot=1' },
       { slot: 's25u-film', label: 'S25 울트라 보호필름', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=8955650520&itemId=28992799103&vendorItemId=93177804016&traceid=V0-153-f5c3ac59d9b9759c&requestid=20261108062445785212377398&token=31850C%7CGM&pt=0&slot=9' },
     ],
   },
