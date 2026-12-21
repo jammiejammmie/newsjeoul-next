@@ -1,3 +1,4 @@
+import { BUDS4_FIRST_SETUP, FOLD8_SELF_CHECK } from './galaxy-setup-corrections'
 import { MELON_FAMILY_ACCOUNT } from './melon-family-account'
 import { HUMIDIFIER_CONDENSATION_20261027 } from './humidifier-condensation-20261027'
 import { HUMIDIFIER_PURIFIER_20261027 } from './humidifier-purifier-20261027'
@@ -21,7 +22,8 @@ import type { HubAffiliateSlot } from '../types'
 // Versioned, source-checked content. No generation request, credential or DB write.
 export const EDITORIAL_DOCUMENTS: Record<string, HubDocument[]> = {
   'melon-streaming': [MELON_FAMILY_ACCOUNT],
-  'galaxy-buds4': [{
+  'galaxy-z-fold8': [FOLD8_SELF_CHECK],
+  'galaxy-buds4': [BUDS4_FIRST_SETUP, {
     slug: 'single-bud-replacement',
     format: 'buying',
     title: '한쪽을 잃어버렸을 때 한쪽만 사는 법',

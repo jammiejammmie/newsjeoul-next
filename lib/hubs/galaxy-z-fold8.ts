@@ -109,7 +109,7 @@ export const galaxyZFold8: HubConfig = {
         { title: '화면 중앙 주름에 터치가 안 될 때', slug: 'crease-touch-dead' },
         { title: '무선 충전이 갑자기 끊기는 3가지 원인', slug: 'wireless-charging-drops' },
         { title: '앱이 접힌 화면에서 강제 종료될 때', slug: 'app-crash-folded' },
-        { title: 'A/S 접수 전에 확인할 자가진단 순서', slug: 'self-check-before-service' },
+        { title: '갤럭시 Z 폴드8 자가진단: 화면·터치 이상, A/S 전에 확인할 것', slug: 'self-check-before-service' },
       ],
     },
     compare: {

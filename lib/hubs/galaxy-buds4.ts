@@ -40,7 +40,7 @@ export const galaxyBuds4: HubConfig = {
         { title: '지능형 ANC를 환경별로 길들이는 설정', slug: 'anc-settings' },
         { title: '핀치 컨트롤 제스처 바꿔 쓰는 법', slug: 'pinch-controls' },
         { title: '여러 기기 사이에서 자동 전환 설정', slug: 'auto-switch' },
-        { title: '처음 연결하고 해두면 편한 설정', slug: 'first-setup' },
+        { title: '갤럭시 버즈4 연결 방법: 처음 설정하고 팝업이 안 뜰 때', slug: 'first-setup' },
         // 2026-08-12 보강. 통화 중 주변 소리와 배터리 관리는 실사용에서 가장 자주
         // 되묻는 두 가지인데 문서가 없었다.
         { title: '통화 중 주변 소리를 조절하는 법', slug: 'call-ambient-sound' },
