@@ -19,8 +19,10 @@ const {searchEntryPlacement}=load('lib/affiliate-placements.ts')
 const {findAffiliateSlot}=load('lib/hubs/index.ts')
 const Panel=load('components/editorial/AffiliatePanel.tsx').default
 const {renderToStaticMarkup}=require('react-dom/server')
+assert.equal(searchEntryPlacement('/hub/melon-streaming/family-account'), null)
+assert.equal(findAffiliateSlot('gram26-body'), null)
 const paths=[
- '/hub/melon-streaming/family-account','/topic/yoo-jaesuk-son-jiho-update',
+ '/topic/yoo-jaesuk-son-jiho-update',
  '/hub/youth-savings-account/job-change','/hub/melon-streaming/streaming-light-vs-regular',
  '/hub/galaxy-z-flip8/cover-widget-missing','/hub/galaxy-buds4/single-bud-replacement',
  '/hub/galaxy-s25-ultra/s-1xzjlx','/hub/melon-streaming',

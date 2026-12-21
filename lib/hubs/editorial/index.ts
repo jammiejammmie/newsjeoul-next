@@ -1,3 +1,4 @@
+import { MELON_FAMILY_ACCOUNT } from './melon-family-account'
 import { HUMIDIFIER_CONDENSATION_20261027 } from './humidifier-condensation-20261027'
 import { HUMIDIFIER_PURIFIER_20261027 } from './humidifier-purifier-20261027'
 import { CARBON_MAT_20261027 } from './carbon-mat-20261027'
@@ -19,6 +20,7 @@ import type { HubAffiliateSlot } from '../types'
 
 // Versioned, source-checked content. No generation request, credential or DB write.
 export const EDITORIAL_DOCUMENTS: Record<string, HubDocument[]> = {
+  'melon-streaming': [MELON_FAMILY_ACCOUNT],
   'galaxy-buds4': [{
     slug: 'single-bud-replacement',
     format: 'buying',

@@ -1,6 +1,7 @@
 /** Existing search-entry pages: URLs and article text remain untouched. */
 export type AffiliatePlacement = { slots: string[]; context: string; productPrompts?: Record<string, [string, string, string]> }
 export function searchEntryPlacement(path: string): AffiliatePlacement | null {
+  if (path === '/hub/melon-streaming/family-account') return null
   if (path === '/hub/melon-streaming' || path.startsWith('/hub/melon-streaming/')) {
     return { slots: ['buds4-body'], context: '음악 감상 기기 광고입니다. 멜론 이용권 판매나 계정 공유 서비스가 아닙니다.' }
   }

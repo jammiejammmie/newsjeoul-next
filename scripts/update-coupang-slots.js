@@ -68,7 +68,7 @@ const SLOT_QUERIES = {
   'book5-hub':     { file: 'galaxy-book5-pro.ts',  kw: '노트북 USB C 멀티허브 HDMI 이더넷', must: [['허브', 'hub'], ['hdmi', 'c타입', 'usb']], exclude: [] },
   'book5-pouch':   { file: 'galaxy-book5-pro.ts',  kw: '갤럭시북5 프로 파우치',            must: [['갤럭시북', '노트북'], ['파우치', '슬리브', '케이스']], exclude: [] },
 
-  'gram26-body':   { primary: true, file: 'lg-gram-2026.ts',      kw: 'LG 그램 프로 16Z95U 2026',         must: [['그램', 'gram'], ['16z90u', '16z95u', '17z90u', '17z95u', '2026']], exclude: ['키스킨', '파우치', '필름', '그램북'] },
+  // gram26-body는 정확한 노트북 판매 구성이 확인되기 전까지 자동 갱신하지 않는다.
   'gram26-hub':    { file: 'lg-gram-2026.ts',      kw: 'LG 그램 USB C 멀티허브 HDMI',      must: [['허브', 'hub'], ['hdmi', 'c타입', 'usb']], exclude: [] },
   'gram26-skin':   { file: 'lg-gram-2026.ts',      kw: 'LG 그램 16 키스킨 2026',           must: [['그램', 'gram'], ['키스킨', '파우치', '필름']], exclude: [] },
 

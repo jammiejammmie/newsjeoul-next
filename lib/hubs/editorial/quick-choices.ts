@@ -1,12 +1,10 @@
 export type Choice = { condition: string; option: string; benefit: string; tradeoff: string; href: string; action: string }
 export type QuickChoices = { rows: Choice[]; notice?: string; adContext?: string; slots?: string[] }
 const gram: QuickChoices = {
- notice: '본문의 16Z95U-GS5WK와 광고의 그램 AI 14는 다른 제품입니다. 화면 크기·RAM 증설 여부·OS 구성을 서로 옮겨 적용하지 마세요.',
- adContext: '다른 모델 비교 광고: 등록된 상품은 그램 AI 14입니다. 본문의 16Z95U-GS5WK 판매 링크가 아니며 같은 사양을 보장하지 않습니다.',
  rows: [
  {condition:'앱을 여러 개 켜고 오래 쓸 계획',option:'필요 메모리부터 결정',benefit:'현재 작업에서 부족한 메모리를 먼저 확인하면 CPU 이름만 보고 고르는 일을 줄입니다.',tradeoff:'큰 메모리가 모든 작업을 빠르게 하지는 않습니다. 실제 사용량과 예산을 함께 보세요.',href:'/hub/lg-gram-2026/ram-ssd-1sey4q',action:'RAM 선택 기준 읽기'},
  {condition:'설치 없이 바로 사용하고 싶다면',option:'Windows 포함 구성 검토',benefit:'기기값과 OS·설치 준비를 한 번에 비교할 수 있습니다.',tradeoff:'Home·Pro, 정품 사용권과 설치 서비스는 구분해야 합니다.',href:'/hub/lg-gram-2026/freedos-vs-windows-total-cost',action:'OS 포함 비용 비교'},
- {condition:'다른 크기의 그램도 비교한다면',option:'그램 AI 14 판매 옵션',benefit:'현재 등록된 다른 모델의 RAM·SSD·OS 조합과 판매가를 확인할 수 있습니다.',tradeoff:'본문의 16형 모델과 다릅니다. 크기와 전체 모델 코드를 먼저 대조하세요.',href:'/go/gram26-body',action:'다른 모델 · AI 14 옵션 보기'},
+ {condition:'본문의 16형 모델을 확인한다면',option:'LG 공식 사양 확인',benefit:'16Z95U-GS5WK의 메모리와 저장장치 사양을 확인할 수 있습니다.',tradeoff:'판매처의 윈도우 옵션과 최종 가격은 별도로 확인하세요.',href:'https://www.lge.co.kr/product/notebook/16z95u-gs5wk',action:'LG 공식 사양 확인'},
  ]
 }
 const fold: QuickChoices = { slots:['flip8-body','fold8-body'], rows:[

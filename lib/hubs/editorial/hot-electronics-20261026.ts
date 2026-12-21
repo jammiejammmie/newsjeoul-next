@@ -115,9 +115,7 @@ export const HOT_ELECTRONICS_20261026: Record<string, HubDocument[]> = {
       "lead": "CPU 이름보다 나중에 바꾸기 어려운 메모리부터 확인하세요. 16Z95U-GS5WK의 실제 사양을 예로 들어 RAM과 SSD를 구분합니다.",
       "generatedBy": "ai-source-checked",
       "updatedAt": "2026-10-26T06:00:00+09:00",
-      "affiliateSlotIds": [
-        "gram26-body"
-      ],
+      "affiliateSlotIds": [],
       "sourceNote": "2026-10-26 확인. https://www.lge.co.kr/product/notebook/16z95u-gs5wk . 공식 자료를 바탕으로 AI가 작성했습니다. 직접 사용·측정한 후기가 아닙니다. 선택 기준과 계산 예시는 편집 판단이며 실제 가격·재고·검색 순위를 보장하지 않습니다.",
       "blocks": [
         {
@@ -138,7 +136,7 @@ export const HOT_ELECTRONICS_20261026: Record<string, HubDocument[]> = {
         },
         {
           "heading": "주문 직전 모델 코드 체크",
-          "content": "상품 제목의 “그램 2026”만으로 RAM·OS·GPU 구성을 알 수 없습니다. 전체 모델 코드와 사양표를 주문서에 대조하세요. 아래 쿠팡 링크도 특정 32GB 구성을 보장하지 않으므로 옵션을 확인해야 합니다.\n\n주변기기 예산은 [노트북 USB-C 충전기 호환 조건](/hub/galaxy-book5-pro/usb-c-charger-phone-vs-laptop)에서 따로 계산하고, 다른 구성은 [그램 2026 허브](/hub/lg-gram-2026)에서 이어서 비교하세요."
+          "content": "상품 제목의 “그램 2026”만으로 RAM·OS·GPU 구성을 알 수 없습니다. 전체 모델 코드와 사양표를 주문서에 대조하세요. 판매처에서 32GB를 선택할 수 있는지는 정확한 모델 코드와 옵션을 별도로 확인하세요.\n\n주변기기 예산은 [노트북 USB-C 충전기 호환 조건](/hub/galaxy-book5-pro/usb-c-charger-phone-vs-laptop)에서 따로 계산하고, 다른 구성은 [그램 2026 허브](/hub/lg-gram-2026)에서 이어서 비교하세요."
         }
       ]
     },
@@ -149,9 +147,7 @@ export const HOT_ELECTRONICS_20261026: Record<string, HubDocument[]> = {
       "lead": "프리도스 가격에 정품 Windows와 설치 준비 비용을 더하면 비교가 달라집니다. 이미 쓰던 라이선스가 있다는 이유만으로 무료 이전을 가정하지 마세요.",
       "generatedBy": "ai-source-checked",
       "updatedAt": "2026-10-26T06:00:00+09:00",
-      "affiliateSlotIds": [
-        "gram26-body"
-      ],
+      "affiliateSlotIds": [],
       "sourceNote": "2026-10-26 확인. https://support.microsoft.com/ko-kr/windows/activation/activate-windows 및 https://www.lge.co.kr/product/notebook/16z95u-gs5wk . 공식 자료를 바탕으로 AI가 작성했습니다. 직접 사용·측정한 후기가 아닙니다. 선택 기준과 계산 예시는 편집 판단이며 실제 가격·재고·검색 순위를 보장하지 않습니다.",
       "blocks": [
         {
@@ -172,7 +168,7 @@ export const HOT_ELECTRONICS_20261026: Record<string, HubDocument[]> = {
         },
         {
           "heading": "구매 화면에서 확인할 네 줄",
-          "content": "- 전체 모델 코드와 CPU·RAM·SSD\n- Windows 포함 여부와 에디션\n- 판매자가 제공하는 것이 정품 라이선스인지 설치 작업뿐인지\n- 초기 불량·반품과 소프트웨어 지원 범위\n\n아래 광고에서 실제 옵션을 확인하고 [그램 허브](/hub/lg-gram-2026)에서 관련 가이드를 이어 보세요. 외부 모니터까지 살 예정이라면 [노트북 멀티허브 선택](/hub/galaxy-book5-pro/buying-ak231s)도 총예산에 포함합니다."
+          "content": "- 전체 모델 코드와 CPU·RAM·SSD\n- Windows 포함 여부와 에디션\n- 판매자가 제공하는 것이 정품 라이선스인지 설치 작업뿐인지\n- 초기 불량·반품과 소프트웨어 지원 범위\n\n판매처에서 실제 옵션을 확인하고 [그램 허브](/hub/lg-gram-2026)에서 관련 가이드를 이어 보세요. 외부 모니터까지 살 예정이라면 [노트북 멀티허브 선택](/hub/galaxy-book5-pro/buying-ak231s)도 총예산에 포함합니다."
         }
       ]
     }
