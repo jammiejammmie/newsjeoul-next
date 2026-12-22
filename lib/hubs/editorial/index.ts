@@ -1,3 +1,4 @@
+import { FOLD8_CREASE_TOUCH } from './fold8-crease-touch'
 import { BUDS4_FIRST_SETUP, FOLD8_SELF_CHECK } from './galaxy-setup-corrections'
 import { MELON_FAMILY_ACCOUNT } from './melon-family-account'
 import { HUMIDIFIER_CONDENSATION_20261027 } from './humidifier-condensation-20261027'
@@ -22,7 +23,7 @@ import type { HubAffiliateSlot } from '../types'
 // Versioned, source-checked content. No generation request, credential or DB write.
 export const EDITORIAL_DOCUMENTS: Record<string, HubDocument[]> = {
   'melon-streaming': [MELON_FAMILY_ACCOUNT],
-  'galaxy-z-fold8': [FOLD8_SELF_CHECK],
+  'galaxy-z-fold8': [FOLD8_SELF_CHECK, FOLD8_CREASE_TOUCH],
   'galaxy-buds4': [BUDS4_FIRST_SETUP, {
     slug: 'single-bud-replacement',
     format: 'buying',
