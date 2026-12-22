@@ -2,7 +2,13 @@
 export type AffiliatePlacement = { slots: string[]; context: string; productPrompts?: Record<string, [string, string, string]> }
 export function searchEntryPlacement(path: string): AffiliatePlacement | null {
   if (path === '/hub/melon-streaming/family-account') return null
-  if (path === '/hub/melon-streaming' || path.startsWith('/hub/melon-streaming/')) {
+  if (path === '/hub/melon-streaming') {
+    return {
+      slots: ['buds4-body'], context: '음악 감상 기기 광고입니다. 멜론 이용권 판매나 계정 공유 서비스가 아닙니다.',
+      productPrompts: { 'buds4-body': ['음악 감상용 버즈4, 어떤 구성으로 판매될까?', '새 이어폰이 필요한 경우에만 일반형의 색상·본체 구성·보증 주체를 확인하세요.', '이어폰 구성·판매 조건 보기'] },
+    }
+  }
+  if (path.startsWith('/hub/melon-streaming/')) {
     return { slots: ['buds4-body'], context: '음악 감상 기기 광고입니다. 멜론 이용권 판매나 계정 공유 서비스가 아닙니다.' }
   }
   const placements: Record<string, AffiliatePlacement> = {
