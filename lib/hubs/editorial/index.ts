@@ -1,3 +1,4 @@
+import { LG_GRAM_BATTERY_20261224 } from './lg-gram-battery-20261224'
 import { BUDS4_AUTO_SWITCH } from './buds4-auto-switch'
 import { FOLD8_CREASE_TOUCH } from './fold8-crease-touch'
 import { BUDS4_FIRST_SETUP, FOLD8_SELF_CHECK } from './galaxy-setup-corrections'
@@ -23,6 +24,7 @@ import type { HubAffiliateSlot } from '../types'
 
 // Versioned, source-checked content. No generation request, credential or DB write.
 export const EDITORIAL_DOCUMENTS: Record<string, HubDocument[]> = {
+  'lg-gram-2026': LG_GRAM_BATTERY_20261224,
   'melon-streaming': [MELON_FAMILY_ACCOUNT],
   'galaxy-z-fold8': [FOLD8_SELF_CHECK, FOLD8_CREASE_TOUCH],
   'galaxy-buds4': [BUDS4_FIRST_SETUP, BUDS4_AUTO_SWITCH, {

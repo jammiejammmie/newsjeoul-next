@@ -19,8 +19,8 @@ export const lgGram2026: HubConfig = {
   stats: [
     { label: '과거 참고가', value: '225만원', note: 'Ryzen AI 400 · 08.10' },
     { label: '무게', value: '1,199g', note: '16형 프로 기준', emphasis: true },
-    { label: '배터리', value: '77Wh', note: '최대 27시간' },
-    { label: '고속충전', value: '30분', note: '9시간 이상 사용' },
+    { label: '배터리', value: '77Wh', note: '16Z95U 동영상 시험 최대 27시간' },
+    { label: '고속충전', value: '30분', note: '충전율은 사용 조건에 따라 다름' },
   ],
 
   createdAt: '2026-08-10',
@@ -47,7 +47,7 @@ export const lgGram2026: HubConfig = {
             + '메뉴 이름과 경로는 제조사 소프트웨어 버전에 따라 다르므로 단정하지 말고 찾는 방법을 '
             + '알려줘라. 사용 시간을 늘리는 전반적 설정은 다른 문서 소관이다.',
         },
-        { title: '배터리 27시간에 가깝게 쓰는 설정' },
+        { title: 'LG 그램 배터리 27시간은 어떤 기준일까? 절전 설정', slug: '27-1han68' },
         { title: '엑사원 온디바이스 AI로 실제로 되는 것' },
         { title: 'LG 그램 2026 모니터 2대 연결, 멀티허브가 꼭 필요할까?', slug: 'howto-d3qn0e', badge: '표', updatedAt: '2026-10-27' },
         { title: '처음 켜고 해두면 편한 설정 순서' },
@@ -87,8 +87,8 @@ export const lgGram2026: HubConfig = {
   specsTitle: '스펙',
   specs: [
     { label: '무게', value: '1,199g (16형 프로)' },
-    { label: '배터리', value: '77Wh · 최대 27시간' },
-    { label: '고속충전', value: '30분 충전으로 9시간 이상' },
+    { label: '배터리', value: '16Z95U 77Wh · 동영상 시험 최대 27시간' },
+    { label: '고속충전', value: '30분 충전율은 모델·조건에 따라 다름' },
     { label: '소재', value: '에어로미늄 (마그네슘·알루미늄 합금)' },
     { label: '내구성', value: '스크래치 저항 35% 이상 향상' },
     { label: '온디바이스 AI', value: 'EXAONE 3.5' },
@@ -107,7 +107,7 @@ export const lgGram2026: HubConfig = {
     },
     {
       q: '배터리 27시간은 어떤 기준인가요?',
-      a: '제조사 측정 기준이며 실사용과는 차이가 납니다. 화면 밝기와 작업 종류가 가장 큰 변수라, 실측에 가깝게 쓰는 설정을 따로 정리했습니다.',
+      a: 'LG 16Z95U(Ryzen AI 7, 77Wh)의 150니트 밝기, 무선 기능 끔, 이어폰 기본 볼륨 동영상 재생 시험 기준입니다. 웹이나 렌더링의 사용 시간을 보장하지 않습니다.',
     },
     {
       q: '엑셀 작업용으로 충분한가요?',
