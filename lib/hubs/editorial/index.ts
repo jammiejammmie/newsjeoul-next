@@ -1,3 +1,4 @@
+import { BUDS4_AUTO_SWITCH } from './buds4-auto-switch'
 import { FOLD8_CREASE_TOUCH } from './fold8-crease-touch'
 import { BUDS4_FIRST_SETUP, FOLD8_SELF_CHECK } from './galaxy-setup-corrections'
 import { MELON_FAMILY_ACCOUNT } from './melon-family-account'
@@ -24,7 +25,7 @@ import type { HubAffiliateSlot } from '../types'
 export const EDITORIAL_DOCUMENTS: Record<string, HubDocument[]> = {
   'melon-streaming': [MELON_FAMILY_ACCOUNT],
   'galaxy-z-fold8': [FOLD8_SELF_CHECK, FOLD8_CREASE_TOUCH],
-  'galaxy-buds4': [BUDS4_FIRST_SETUP, {
+  'galaxy-buds4': [BUDS4_FIRST_SETUP, BUDS4_AUTO_SWITCH, {
     slug: 'single-bud-replacement',
     format: 'buying',
     title: '한쪽을 잃어버렸을 때 한쪽만 사는 법',

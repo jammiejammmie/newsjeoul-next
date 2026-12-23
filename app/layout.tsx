@@ -75,7 +75,7 @@ function HomeHeader() {
           <button type="submit">검색</button>
         </form>
         <nav aria-label="빠른 링크" className="nj-home-quick">
-          <a href="#compare">비용 비교</a>
+          <a href="/#compare">비용 비교</a>
           <Link href="/topic">이슈</Link>
         </nav>
       </div>
