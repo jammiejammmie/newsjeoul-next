@@ -136,7 +136,7 @@ export const galaxyZFlip8: HubConfig = {
     allowed: true,
     slots: [
       { slot: 'flip8-body', label: '갤럭시 Z 플립8 자급제', network: 'coupang', kind: 'device', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9640170465&itemId=28803753690&vendorItemId=96214420571&traceid=V0-153-4c2c221c4459f682&requestid=20261223074319284008850927&token=31850C%7CMIXED&pt=0&slot=7' },
-      { slot: 'flip8-case', label: '플립8 전용 케이스', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=6977141174&itemId=28853174430&vendorItemId=95786896465&traceid=V0-153-249362bae5ba6ced&requestid=20261218064553450282986659&token=31850C%7CMIXED&pt=0&slot=9' },
+      { slot: 'flip8-case', label: '플립8 전용 케이스', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9684860257&itemId=28962452441&vendorItemId=95902601254&traceid=V0-153-e64535c6c7ccd74d&clickBeacon=fe3f0210-03db-11f2-9671-e272bbae6b5f%7E3&requestid=20261230080259980140109171&token=31850C%7CMIXED&pt=1&slot=5' },
       { slot: 'flip8-film', label: '플립8 보호필름', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=6713230115&itemId=11126366411&vendorItemId=91502982870&traceid=V0-153-8ce1cf244979e86b&clickBeacon=a0814920-f9aa-11f1-b63a-dc1cceed09bd%7E3&requestid=20261217084425666315465468&token=31850C%7CMIXED&pt=1&slot=2' },
     ],
   },
