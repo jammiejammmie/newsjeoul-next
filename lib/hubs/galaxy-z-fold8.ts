@@ -190,9 +190,9 @@ export const galaxyZFold8: HubConfig = {
     allowed: true,
     slots: [
       { slot: 'fold8-body', label: '갤럭시 Z 폴드8 자급제', network: 'coupang', kind: 'device', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9640170508&itemId=28803754028&vendorItemId=95739034494&traceid=V0-153-cc91bad335e9984e&requestid=20261011060703658119627464&token=31850C%7CGM&pt=0&slot=1' },
-      { slot: 'fold8-case', label: '폴드8 힌지보호 케이스', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9699575567&itemId=29014863634&vendorItemId=95970162723&traceid=V0-153-dfbe3930eaba6fc7&requestid=20261230080256712315993452&token=31850C%7CMIXED&pt=0&slot=10' },
+      { slot: 'fold8-case', label: '폴드8 힌지보호 케이스', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9055834287&itemId=28695142348&vendorItemId=95636349613&traceid=V0-153-f2f4c5c5f83de82a&clickBeacon=f89fcb70-056e-11f2-b8c2-6f2ded908108%7E3&requestid=20270101080737635254540006&token=31850C%7CMIXED&pt=1&slot=2' },
       { slot: 'fold8-charger', label: '45W 고속 충전기', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9743213009&itemId=29164364937&vendorItemId=96459093766&traceid=V0-153-f3be4b76f2f0d9c8&clickBeacon=c101e9f0-023f-11f2-91d9-d89d941a3fbd%7E3&requestid=20261228065204524169768921&token=31850C%7CMIXED&pt=1&slot=1' },
-      { slot: 'fold8-film', label: '폴드8 보호필름', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9618106306&itemId=28719521691&vendorItemId=95683831337&traceid=V0-153-53dfcf3dd1f37328&clickBeacon=c17ff390-023f-11f2-9c79-e00f55037364%7E3&requestid=20261228065205325024442336&token=31850C%7CMIXED&pt=1&slot=5' },
+      { slot: 'fold8-film', label: '폴드8 보호필름', network: 'coupang', kind: 'accessory', targetUrl: 'https://link.coupang.com/re/AFFSDP?lptag=AF3904190&pageKey=9651315124&itemId=28847170420&vendorItemId=95781243177&traceid=V0-153-572e32342187357b&clickBeacon=f97d3320-056e-11f2-9aeb-fe8157741e00%7E3&requestid=20270101080739133116400247&token=31850C%7CMIXED&pt=1&slot=5' },
     ],
   },
 
@@ -219,7 +219,7 @@ export const galaxyZFold8: HubConfig = {
 
   schema: {
     brand: 'Samsung',
-    price: 2141400,
+    price: 2050200,
     currency: 'KRW',
     releaseDate: '2026-08-07',
   },
